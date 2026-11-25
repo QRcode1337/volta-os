@@ -1,6 +1,6 @@
 import 'server-only';
 import fs from 'node:fs';
-import { Readable } from 'node:stream';
+import { gzipSync } from 'node:zlib';
 import { NextResponse } from 'next/server';
 import { HttpError } from './http-error';
 import { rejectNonLocalMutation, rejectNonLocalRead } from './local-only';
@@ -58,11 +58,26 @@ export function route<P extends Record<string, string> = Record<string, never>>(
       const params = ((await ctx?.params) ?? {}) as P;
       const out = await handler({ req, params, body, url: new URL(req.url) });
       if (out instanceof Response) return out;
-      return NextResponse.json(opts.redact ? redactDeep(out) : out, { headers: NO_STORE });
+      return jsonResponse(req, opts.redact ? redactDeep(out) : out);
     } catch (err) {
       return errorResponse(err, opts.tag);
     }
   };
+}
+
+/** Payloads above this are gzipped when the client accepts it (`next start` doesn't compress route handlers). */
+const GZIP_MIN_BYTES = 8 * 1024;
+
+function jsonResponse(req: Request, value: unknown): Response {
+  const text = JSON.stringify(value);
+  if (text === undefined) return NextResponse.json(null, { headers: NO_STORE });
+  const raw = Buffer.from(text, 'utf8');
+  const headers: Record<string, string> = { ...NO_STORE, 'Content-Type': 'application/json', Vary: 'Accept-Encoding' };
+  if (raw.length < GZIP_MIN_BYTES || !/\bgzip\b/.test(req.headers.get('accept-encoding') ?? '')) {
+    return new NextResponse(raw, { headers: { ...headers, 'Content-Length': String(raw.length) } });
+  }
+  const gz = gzipSync(raw, { level: 5 });
+  return new NextResponse(gz, { headers: { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': String(gz.length) } });
 }
 
 async function readJsonObject(req: Request, maxBytes: number): Promise<Record<string, unknown>> {
@@ -140,7 +155,59 @@ export async function streamFile(req: Request, file: string, opts: StreamFileOpt
   const status = range ? 206 : 200;
   const headers = { ...base, 'Content-Length': String(st.size === 0 ? 0 : end - start + 1), ...(range ? { 'Content-Range': `bytes ${start}-${end}/${st.size}` } : {}) };
   if (req.method === 'HEAD' || st.size === 0) return new NextResponse(null, { status, headers });
-  const nodeStream = fs.createReadStream(file, { start, end });
-  req.signal.addEventListener('abort', () => nodeStream.destroy(), { once: true });
-  return new NextResponse(Readable.toWeb(nodeStream) as ReadableStream, { status, headers });
+  const body = fileRangeStream(file, start, end);
+  req.signal.addEventListener('abort', () => void body.cancel().catch(() => {}), { once: true });
+  return new NextResponse(body, { status, headers });
+}
+
+/**
+ * A byte range of a file as a web stream. Replaces Readable.toWeb(), which throws an uncaught
+ * "Controller is already closed" when the client aborts mid-file (every video seek does): here every
+ * enqueue/close/error is guarded, and back-pressure pauses the file read.
+ */
+function fileRangeStream(file: string, start: number, end: number): ReadableStream<Uint8Array> {
+  const node = fs.createReadStream(file, { start, end });
+  let done = false;
+  const finish = () => {
+    done = true;
+    node.destroy();
+  };
+  return new ReadableStream<Uint8Array>({
+    start(ctrl) {
+      node.on('data', (chunk) => {
+        if (done) return;
+        try {
+          ctrl.enqueue(chunk as Buffer);
+        } catch {
+          finish();
+          return;
+        }
+        if ((ctrl.desiredSize ?? 1) <= 0) node.pause();
+      });
+      node.on('end', () => {
+        if (done) return;
+        done = true;
+        try {
+          ctrl.close();
+        } catch {
+          // the consumer already went away
+        }
+      });
+      node.on('error', (err) => {
+        if (done) return;
+        done = true;
+        try {
+          ctrl.error(err);
+        } catch {
+          // the consumer already went away
+        }
+      });
+    },
+    pull() {
+      if (!done) node.resume();
+    },
+    cancel() {
+      finish();
+    },
+  });
 }

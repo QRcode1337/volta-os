@@ -15,13 +15,16 @@ import type { SearchHit } from './types';
 // - Walks nothing itself: the file list is the shared vaultSnapshot() (lib/server/vaults.ts), so totals and skip
 //   rules agree with /api/vaults. iCloud-evicted placeholders (reading one forces a download) and files over 2 MB
 //   are not read; they still match by title/path.
-// - Dropped after IDLE_DROP_MS without a search to give the memory back; rebuilt on the next search.
+// - Built at server start (src/instrumentation.ts). Dropped after IDLE_DROP_MS without a search to give the memory
+//   back; rebuilt on the next search. While it builds, searches match titles and paths only (titleOnlySearch).
 
 const MAX_READ_BYTES = 2 * 1024 * 1024;
 const MAX_INDEX_CHARS = 512 * 1024; // per note; longer notes are indexed up to here
 const REFRESH_MS = 2 * 60_000;
-const IDLE_DROP_MS = 20 * 60_000;
+const IDLE_DROP_MS = 6 * 60 * 60_000; // ~148 MB kept for 6 h: a rebuild costs 60–70 s
 const READ_CONCURRENCY = 8;
+/** How long a search waits for a missing index before falling back to title/path matches. */
+const BUILD_WAIT_MS = 1_200;
 
 type SkipReason = 'icloud' | 'large' | 'unreadable';
 
@@ -172,6 +175,8 @@ export interface NotesSearchResult {
   hits: SearchHit[];
   total: number;
   note: string;
+  /** 'partial' while the full-text index builds (title/path matches only). */
+  status?: 'partial';
 }
 
 /**
@@ -179,8 +184,11 @@ export interface NotesSearchResult {
  * text ≫ term frequency, plus a small boost for notes edited in the last 30 days.
  */
 export async function searchNotes(pq: ParsedQuery, limit: number): Promise<NotesSearchResult> {
-  const idx = await getNotesIndex();
   if (!pq.terms.length) return { hits: [], total: 0, note: '' };
+  const pending = getNotesIndex();
+  // No index yet (first search after a restart or an idle drop): wait briefly, then answer from titles and paths.
+  const idx = state.index ?? (await Promise.race([pending, new Promise<null>((r) => setTimeout(() => r(null), BUILD_WAIT_MS))]));
+  if (!idx) return titleOnlySearch(pq, limit);
   const termBufs = pq.terms.map((t) => Buffer.from(t, 'utf8'));
   const phraseBuf = Buffer.from(pq.phrase, 'utf8');
   const multi = pq.terms.length > 1;
@@ -250,5 +258,60 @@ export async function searchNotes(pq: ParsedQuery, limit: number): Promise<Notes
     hits,
     total: scored.length,
     note: `${fmt(idx.notes.length)} notes indexed (${(idx.indexedBytes / 1048576).toFixed(1)} MB, refreshed ${ageS < 60 ? `${ageS}s` : `${Math.round(ageS / 60)}m`} ago)${skippedNote ? ` · title-only: ${skippedNote}` : ''}`,
+  };
+}
+
+/** Title/path matches from the vault file list alone, for searches made while the full-text index builds. */
+async function titleOnlySearch(pq: ParsedQuery, limit: number): Promise<NotesSearchResult> {
+  const snap = await vaultSnapshot();
+  const now = Date.now();
+  const scored: { vaultId: string; vault: string; rel: string; mtimeMs: number; score: number }[] = [];
+  for (const { vault: v, files } of snap.vaults) {
+    for (const f of files) {
+      const title = path.basename(f.rel, '.md').toLowerCase();
+      const rel = f.rel.toLowerCase();
+      let score = 0;
+      let ok = true;
+      for (const t of pq.terms) {
+        if (title.includes(t)) score += 20;
+        else if (rel.includes(t)) score += 6;
+        else {
+          ok = false;
+          break;
+        }
+      }
+      if (!ok) continue;
+      if (title === pq.phrase) score += 120;
+      else if (title.startsWith(pq.phrase)) score += 70;
+      else if (title.includes(pq.phrase)) score += 45;
+      const ageDays = (now - f.mtimeMs) / 86_400_000;
+      if (ageDays < 30) score += 6 * (1 - ageDays / 30);
+      scored.push({ vaultId: v.id, vault: v.name, rel: f.rel, mtimeMs: f.mtimeMs, score });
+    }
+  }
+  scored.sort((a, b) => b.score - a.score || b.mtimeMs - a.mtimeMs);
+  const p = notesIndexProgress();
+  const hits = scored.slice(0, limit).map((n): SearchHit => {
+    const title = makeTitle(path.basename(n.rel, '.md'), pq);
+    const nodeId = `${n.vaultId}:${n.rel}`;
+    return {
+      id: nodeId,
+      source: 'notes',
+      title: title.text,
+      titleHighlights: title.highlights,
+      snippet: 'Matched by title/path while the full-text index builds.',
+      highlights: [],
+      when: new Date(n.mtimeMs).toISOString(),
+      href: `/second-brain?view=map&node=${encodeURIComponent(nodeId)}`,
+      external: false,
+      secondary: { href: obsidianUrl(n.vaultId, n.rel), label: 'Open in Obsidian', external: true },
+      meta: [n.vault, n.rel.includes('/') ? n.rel.slice(0, n.rel.lastIndexOf('/')) : '(root)'],
+    };
+  });
+  return {
+    hits,
+    total: scored.length,
+    status: 'partial',
+    note: `Titles and paths only: the full-text index is building (${fmt(p.done)} / ${fmt(p.total)} notes read); search again in a minute for text matches`,
   };
 }

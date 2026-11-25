@@ -107,16 +107,32 @@ function prunedCounts(db: DatabaseSyncT): LtmStatus['pruned'] {
   return { total, duplicate: by('duplicate'), watching: by('watching'), other: total - by('duplicate') - by('watching') };
 }
 
+// The status query scans the whole capture table (synchronously, on the Windsor drive) and is shown in several
+// places at once, so it is memoised: counts for STATUS_TTL_MS, the slower distinct-app count for APPS_TTL_MS.
+const STATUS_TTL_MS = 15_000;
+const APPS_TTL_MS = 10 * 60_000;
+const statusMemo = (g as unknown as { __ltmStatus?: { at: number; value: LtmStatus; appsAt: number } });
+
 export function getStatus(): LtmStatus {
+  const now = Date.now();
+  const memo = statusMemo.__ltmStatus;
+  if (memo && now - memo.at < STATUS_TTL_MS) return memo.value;
   const base = { dbPath: LTM_DB_PATH, framesDir: LTM_FRAMES_DIR, framesAvailable: fs.existsSync(LTM_FRAMES_DIR) };
   try {
     return withDb((db) => {
-      const r = db
-        .prepare('SELECT COUNT(*) AS total, MIN(timestamp) AS first, MAX(timestamp) AS last, COUNT(DISTINCT app_name) AS apps FROM memory')
-        .get() as { total: number; first: string | null; last: string | null; apps: number };
-      return { available: true, ...base, total: r.total, first: r.first, last: r.last, apps: r.apps, pruned: prunedCounts(db) };
+      const r = db.prepare('SELECT COUNT(*) AS total, MIN(timestamp) AS first, MAX(timestamp) AS last FROM memory').get() as {
+        total: number;
+        first: string | null;
+        last: string | null;
+      };
+      const appsFresh = memo?.value.available && now - memo.appsAt < APPS_TTL_MS;
+      const apps = appsFresh ? memo.value.apps : (db.prepare('SELECT COUNT(DISTINCT app_name) AS apps FROM memory').get() as { apps: number }).apps;
+      const value: LtmStatus = { available: true, ...base, total: r.total, first: r.first, last: r.last, apps, pruned: prunedCounts(db) };
+      statusMemo.__ltmStatus = { at: now, value, appsAt: appsFresh ? memo.appsAt : now };
+      return value;
     });
   } catch (err) {
+    statusMemo.__ltmStatus = undefined;
     return { available: false, reason: (err as Error).message, ...base, total: 0, first: null, last: null, apps: 0, pruned: null };
   }
 }

@@ -3,6 +3,9 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent a
 import { createPortal } from 'react-dom';
 import { usePathname, useRouter } from 'next/navigation';
 import { ArrowRight, History, LoaderCircle, Search } from 'lucide-react';
+import { MicroAppIcon } from '@/components/dashboard/widgets/MicroAppIcon';
+import { APP_GROUPS, MICRO_APPS } from '@/lib/mock-data';
+import type { MicroAppItem } from '@/types/os';
 import type { SearchHit } from '@/lib/server/search/types';
 import { cn } from '@/lib/cn';
 import { formatInt } from '@/lib/format';
@@ -14,7 +17,18 @@ import { SearchHitRow } from './SearchHitRow';
 const PALETTE_LIMIT = 4;
 const SEARCH_PAGE = '/apps/search';
 
-type Item = { kind: 'hit'; hit: SearchHit } | { kind: 'all' } | { kind: 'recent'; q: string };
+type Item = { kind: 'hit'; hit: SearchHit } | { kind: 'all' } | { kind: 'recent'; q: string } | { kind: 'app'; app: MicroAppItem };
+
+const GROUP_LABEL = new Map(APP_GROUPS.map((g) => [g.id, g.label]));
+/** Apps in launcher order; with a query, those whose name, id or subtitle contains it (name matches first). */
+function matchApps(q: string): MicroAppItem[] {
+  const ordered = APP_GROUPS.flatMap((g) => MICRO_APPS.filter((a) => a.group === g.id));
+  const t = q.toLowerCase();
+  if (!t) return ordered;
+  const name = ordered.filter((a) => a.name.toLowerCase().includes(t) || a.id.includes(t));
+  const rest = ordered.filter((a) => !name.includes(a) && a.subtitle.toLowerCase().includes(t));
+  return [...name, ...rest].slice(0, 5);
+}
 
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
 
@@ -118,10 +132,12 @@ export function SearchPalette() {
   }, [data]);
 
   const groups = useMemo(() => (data?.sources ?? []).filter((s) => s.hits.length), [data]);
+  const apps = useMemo(() => matchApps(query), [query]);
   const items = useMemo<Item[]>(() => {
-    if (query.length < MIN_QUERY_CHARS) return recent.map((q) => ({ kind: 'recent', q }));
-    return [...groups.flatMap((s) => s.hits.map((hit): Item => ({ kind: 'hit', hit }))), { kind: 'all' }];
-  }, [query, recent, groups]);
+    const appItems = apps.map((app): Item => ({ kind: 'app', app }));
+    if (query.length < MIN_QUERY_CHARS) return [...recent.map((q): Item => ({ kind: 'recent', q })), ...appItems];
+    return [...appItems, ...groups.flatMap((s) => s.hits.map((hit): Item => ({ kind: 'hit', hit }))), { kind: 'all' }];
+  }, [query, recent, groups, apps]);
 
   useEffect(() => setActive(0), [items]);
   useEffect(() => {
@@ -142,6 +158,11 @@ export function SearchPalette() {
     }
     if (item.kind === 'all') {
       seeAll();
+      return;
+    }
+    if (item.kind === 'app') {
+      router.push(item.app.route);
+      close();
       return;
     }
     if (openHit(item.hit, router, secondary)) {
@@ -175,6 +196,37 @@ export function SearchPalette() {
 
   let index = -1;
   const sources = data?.sources ?? [];
+  // Called inline where the section renders, so option indexes follow the same order as `items`.
+  const renderApps = () =>
+    apps.length ? (
+    <section className="mb-1">
+      <p className="hud-label px-2 pb-0.5 pt-1.5 text-[10px]">Apps</p>
+      {apps.map((app) => {
+        index++;
+        const i = index;
+        return (
+          <div
+            key={app.id}
+            id={`palette-item-${i}`}
+            role="option"
+            aria-selected={i === active}
+            onMouseMove={() => setActive(i)}
+            onClick={() => choose({ kind: 'app', app }, false)}
+            className={cn(
+              'flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-1.5',
+              i === active ? 'border-orange/45 bg-orange/[0.07]' : 'border-transparent',
+            )}
+          >
+            <MicroAppIcon type={app.iconType} color={app.accentColor} size={22} />
+            <span className="min-w-0 flex-1 truncate text-[13px] text-paper">
+              {app.name} <span className="text-[11px] text-muted">· {app.subtitle}</span>
+            </span>
+            <span className="shrink-0 font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted">{GROUP_LABEL.get(app.group)}</span>
+          </div>
+        );
+      })}
+    </section>
+    ) : null;
 
   return createPortal(
     <div
@@ -200,7 +252,7 @@ export function SearchPalette() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Search LTM, notes, claude-mem, Notion, skills…"
+            placeholder="Search memory, or jump to an app…"
             aria-label="Search every memory source"
             role="combobox"
             aria-expanded={items.length > 0}
@@ -215,7 +267,8 @@ export function SearchPalette() {
 
         <div id="palette-results" role="listbox" aria-label="Results" className={cn('hud-scroll min-h-0 flex-1 overflow-y-auto p-2', !current && query.length >= MIN_QUERY_CHARS && 'opacity-70')}>
           {query.length < MIN_QUERY_CHARS ? (
-            recent.length ? (
+            <>
+              {recent.length ? (
               <>
                 <p className="hud-label px-2 pb-1 pt-1">Recent searches</p>
                 {recent.map((r) => {
@@ -240,14 +293,20 @@ export function SearchPalette() {
                 })}
               </>
             ) : (
-              <p className="px-3 py-6 text-center text-[12px] text-muted">Type to search screen captures, notes, claude-mem, Notion, skills, routines and MCP servers.</p>
-            )
+              <p className="px-3 pb-2 pt-3 text-center text-[12px] text-muted">Type to search screen captures, notes, claude-mem, Notion, skills, routines and MCP servers, or open an app.</p>
+              )}
+              {renderApps()}
+            </>
           ) : !data ? (
-            <p className="flex items-center justify-center gap-2 px-3 py-6 font-mono text-[11px] text-muted">
-              <LoaderCircle className="h-3.5 w-3.5 robo-spin" /> Searching…
-            </p>
+            <>
+              {renderApps()}
+              <p className="flex items-center justify-center gap-2 px-3 py-6 font-mono text-[11px] text-muted">
+                <LoaderCircle className="h-3.5 w-3.5 robo-spin" /> Searching…
+              </p>
+            </>
           ) : (
             <>
+              {renderApps()}
               {groups.map((s) => {
                 const meta = SOURCE_META[s.source];
                 return (
@@ -323,7 +382,7 @@ export function SearchPalette() {
               ))}
             </span>
           ) : (
-            <span>8 sources · read-only</span>
+            <span>{Object.keys(SOURCE_META).length} sources · read-only</span>
           )}
           <span className="ml-auto">↑↓ select · ↵ open · ⌘↵ secondary · esc close</span>
         </footer>

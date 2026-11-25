@@ -223,6 +223,16 @@ export function TasksApp() {
     );
   };
 
+  // Deep link from the home Needs-you row: /apps/tasks?lane=awaiting scrolls to that column once the board is loaded.
+  const laneJumped = useRef(false);
+  useEffect(() => {
+    if (!data || laneJumped.current) return;
+    laneJumped.current = true;
+    const lane = new URLSearchParams(window.location.search).get('lane') as ActionStatus | null;
+    if (lane && ACTION_STATUSES.includes(lane)) jumpTo(lane);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on the first load
+  }, [data]);
+
   const remote = useRemoteClient();
   const [notePath, setNotePath] = useState<string | null>(null);
   const closeNote = useCallback(() => setNotePath(null), []);

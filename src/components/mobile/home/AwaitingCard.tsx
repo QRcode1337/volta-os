@@ -12,7 +12,7 @@ import { DEFAULT_STALE_DAYS, isStale, type ActionsResponse } from '@/components/
 import { cleanActionText } from './data';
 import { Chip, MCard, OfflineNote, Skel, StaleNote } from './parts';
 
-const TASKS_HREF = '/apps/tasks';
+const TASKS_HREF = '/apps/tasks?lane=awaiting';
 const SHOWN = 3;
 
 export function AwaitingCard() {

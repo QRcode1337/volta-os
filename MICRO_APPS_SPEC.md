@@ -14,7 +14,7 @@
 | LTM | `/apps/ltm` | Screen-memory timeline, search, screenshots | unvolta LTM SQLite (read-only) | partial: locked-DB 500s, no phone layout |
 | Sessions | `/apps/sessions` | Claude Code projects, sessions, tokens | `~/.claude/projects` transcripts | partial: phone, metadata-only search |
 | Search | `/apps/search` + ⌘K | One search across memory sources, JEV re-rank | all sources | working; add Sessions, Research |
-| Second Brain | `/second-brain` | Graph of vault, LTM timeline, routines, skills, MCP, workspace | `/api/workspace` + real sources | partial: workspace layer still seeded with template data |
+| Second Brain | `/second-brain` | Graph of vault, LTM timeline, routines, skills, MCP | real sources (`/api/workspace` removed 2026-11-25: no caller) | partial |
 
 ### Agents and systems
 | App | Route | Does | Reads | Status |
@@ -35,7 +35,7 @@
 |---|---|---|---|---|
 | Scripts | `/apps/scripts` | Notion outlines, source ledgers, teleprompter; push cues to Editor | Notion Video Production | phone broken |
 | Carousels | `/apps/carousels` | Shorts decks from Notion: review, pin, approve, export PNG | Notion | desktop only |
-| Generations | `/apps/generations` | xAI image/video, ElevenLabs voice; quote → confirm → daily budget; Promote to `/thumb` | `/api/media/*`, writes `workspace/skills/thumb/SKILL.md` | working |
+| Generations | `/apps/generations` | xAI image/video, ElevenLabs voice; quote → confirm → daily budget | `/api/media/*` (the unwired `/api/media/promote` was removed 2026-11-25) | working |
 | Studio | `/apps/studio` | Render queue: HyperFrames, Remotion, ffmpeg presets; Flow tab | `config/studio-projects.json` | partial: evicted project files |
 | Editor | `/apps/editor` | Review mode (spatial pins, dictation, compiled agent prompt, Apply & teach) + Edit mode (NLE) | Studio renders, Generations, Notion episodes; writes `workspace/skills/{cut,animate}/SKILL.md` | partial: NLE state on iCloud |
 | Music | `/apps/music` | VANTA VECTOR library, player, lyrics/credits; Suno panel | `config/music.json`, Windsor meta, suno-api `:3010` | partial: tracks not local, Suno pending |

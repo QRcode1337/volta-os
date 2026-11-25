@@ -1,22 +1,22 @@
 [
  {
+  "applet": "Google Docs → Dropbox",
+  "failures": 261,
+  "last_failure": "2026-11-23"
+ },
+ {
+  "applet": "Strangest Times link post → Discord",
+  "failures": 6,
+  "last_failure": "2026-11-02"
+ },
+ {
   "applet": "Facebook photo backups",
-  "failures": 15,
+  "failures": 13,
   "last_failure": "2026-10-29"
  },
  {
-  "applet": "Strangest Times link post \u2192 Discord",
-  "failures": 7,
-  "last_failure": "2026-10-29"
- },
- {
-  "applet": "Google Docs \u2192 Dropbox",
-  "failures": 8,
-  "last_failure": "2026-10-29"
- },
- {
-  "applet": "X @American_zero1 \u2192 Discord",
-  "failures": 2,
-  "last_failure": "2026-10-16"
+  "applet": "X posts → Google Sheets",
+  "failures": 1,
+  "last_failure": "2026-11-16"
  }
 ]

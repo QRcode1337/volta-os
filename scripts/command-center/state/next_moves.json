@@ -3,42 +3,42 @@
   "rank": 1,
   "area": "Strangest Times",
   "move": "Post the \"Four Files, One Sky\" trailer on TikTok",
-  "why": "The final render with your voice has been done since Oct 30 and the Oct 29 slot passed. Posting it starts day 0 of your 90-day video test and is the first upload toward 8 a week.",
+  "why": "The final render with your voice has been done since Oct 30, 25 days ago, and nothing has been uploaded since Nov 2. Posting it starts day 0 of your 90-day video test and is the first upload toward 8 a week.",
   "minutes": 15
  },
  {
   "rank": 2,
   "area": "EPSILON",
   "move": "Pick one niche and one metro for the first 30 days",
-  "why": "Every other EPSILON step (site, 50-prospect list, outreach drafts) waits on this choice. Home services in MD/DC/NoVA is the drafted default.",
+  "why": "Waiting 27 days. Every other EPSILON step (site, 50-prospect list, outreach drafts) waits on this choice; home services in MD/DC/NoVA is the drafted default.",
   "minutes": 15
  },
  {
   "rank": 3,
-  "area": "Security",
-  "move": "Rotate the OpenCode Console-linked API keys",
-  "why": "The breach was published Oct 19 and this has waited 12 days. Agents cannot do it for you.",
-  "minutes": 30
- },
- {
-  "rank": 4,
-  "area": "EPSILON",
-  "move": "Decide on the VA MOSAIC Data Access RFI",
-  "why": "Due Nov 4, four days out. A yes is a real ARGUS/EPSILON proposal; a no clears it.",
-  "minutes": 10
- },
- {
-  "rank": 5,
   "area": "EPSILON",
   "move": "Have an agent run the AI Visibility Audit on epsilonsec.ai",
   "why": "Your first proof asset for outreach, and it shows what the live site still gets wrong.",
   "minutes": 5
  },
  {
+  "rank": 4,
+  "area": "EPSILON",
+  "move": "Say yes or no to NGA BIG-ST Topic 7 (lidar) for ARGUS",
+  "why": "New on Nov 23. Offers are due Dec 21, 27 days from now, so a yes needs to come early enough to write one. Agents will not submit or spend without your answer.",
+  "minutes": 15
+ },
+ {
+  "rank": 5,
+  "area": "EPSILON",
+  "move": "Drop or keep watching the GSA CapX GEOINT AI topic",
+  "why": "Waiting 14 days since Nov 10. The Nov 19 lookup found the latest notice is canceled and it is not a live solicitation, so there is nothing to submit now; the choice is drop it or watch for a funded CSO before the Dec 31 listing date.",
+  "minutes": 5
+ },
+ {
   "rank": 6,
-  "area": "Strangest Times",
-  "move": "Confirm the YouTube channel handle",
-  "why": "Analytics, the sponsor kit and YPP tracking on this page all need it.",
-  "minutes": 2
+  "area": "Security",
+  "move": "Rotate the OpenCode Console-linked API keys",
+  "why": "The breach was published Oct 19 and this has waited 36 days, the oldest item on your list. Agents cannot do it for you.",
+  "minutes": 30
  }
 ]

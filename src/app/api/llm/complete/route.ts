@@ -32,22 +32,38 @@ export const POST = route(
     const first = await gen.next().catch(llmHttp);
     const enc = new TextEncoder();
     const line = (o: unknown) => enc.encode(`data: ${JSON.stringify(o)}\n\n`);
+    // `cancelled`: the client went away; nothing may be enqueued or closed after that (it throws).
+    let cancelled = false;
     const stream = new ReadableStream<Uint8Array>({
       async start(controller) {
+        const send = (o: unknown) => {
+          if (!cancelled) controller.enqueue(line(o));
+        };
         try {
           let r = first;
-          while (!r.done) {
-            controller.enqueue(line(r.value));
+          while (!r.done && !cancelled) {
+            send(r.value);
             r = await gen.next();
           }
         } catch (err) {
           const msg = err instanceof TaskError ? err.message : 'stream failed';
-          controller.enqueue(line({ type: 'error', error: msg, attempts: err instanceof TaskError ? err.attempts : undefined }));
+          try {
+            send({ type: 'error', error: msg, attempts: err instanceof TaskError ? err.attempts : undefined });
+          } catch {
+            cancelled = true;
+          }
         } finally {
-          controller.close();
+          if (!cancelled) {
+            try {
+              controller.close();
+            } catch {
+              // already closed
+            }
+          }
         }
       },
       cancel() {
+        cancelled = true;
         void gen.return(undefined);
       },
     });

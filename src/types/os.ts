@@ -15,6 +15,8 @@ export type Department =
   | 'applications'
   | 'memory';
 
+export type MicroAppGroup = 'memory' | 'agents' | 'creative' | 'platform';
+
 export interface MicroAppItem {
   id: string;
   name: string;
@@ -23,6 +25,8 @@ export interface MicroAppItem {
   port: number;
   iconType: 'ltm' | 'research' | 'tasks' | 'feeds' | 'launchpad' | 'music' | 'podcast' | 'systems' | 'sessions' | 'search' | 'editor' | 'scripts' | 'generations' | 'studio' | 'recos' | 'brain' | 'excalidraw' | 'elements' | 'carousels';
   accentColor: string;
+  /** Launcher / ⌘K section (APP_GROUPS in lib/mock-data.ts). */
+  group: MicroAppGroup;
   /** True for tool apps that still run on sample content rather than the user's real data. */
   sample?: boolean;
 }

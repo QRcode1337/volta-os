@@ -42,7 +42,7 @@ export function AwaitingBadge({ className }: { className?: string }) {
   const hot = n !== null && n > 0;
   return (
     <Link
-      href="/apps/tasks"
+      href="/apps/tasks?lane=awaiting"
       title={failed ? 'Could not read the action pipeline' : 'Items waiting on you in the OpenClaw action pipeline'}
       className={cn(
         'inline-flex h-7 items-center gap-1.5 rounded-full border px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors',

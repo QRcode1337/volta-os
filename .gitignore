@@ -7,3 +7,6 @@ next-env.d.ts
 .DS_Store
 .next-verify/
 .next-prod/
+.next-staging/
+.next-prev/
+.next-failed/

@@ -28,7 +28,7 @@ export interface BrainData {
   skills: SkillCardItem[];
   routines: RoutineItem[];
   totalFiles: number;
-  scannedFiles: number | null; // null until /api/workspace answers
+  scannedFiles: number | null;
   live: boolean;
 }
 

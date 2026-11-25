@@ -16,7 +16,8 @@ import { getVolumes, peekSizes } from './storage';
 // GET /api/systems: every probe in parallel with short timeouts, cached 15 s (directory sizes separately, 10 min).
 
 const CORE_TTL_MS = 15_000;
-const CORE_MAX_STALE_MS = 25_000;
+// Longer than the Systems page's 30 s poll, so a poll gets the cached report at once and refreshes it in the background.
+const CORE_MAX_STALE_MS = 90_000;
 const VOLTA_PORT = Number(process.env.PORT) || 50000;
 /** The user's documented disk-cleanup playbook script (dry-run unless --apply). */
 const CLEANUP_SCRIPT = path.join(HOME, 'bin', 'disk-cleanup.sh');

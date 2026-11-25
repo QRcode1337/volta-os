@@ -99,11 +99,12 @@ export async function search(opts: { q: string; sources?: SearchSourceId[]; limi
     terms: pq.terms,
     tookMs: Math.round(performance.now() - t0),
     sources,
-    retry: sources.some((s) => s.status === 'timeout' && !!SOURCES[s.source].warms),
+    // Timed-out warming sources, and notes answered from titles only while the index builds, fill in on a retry.
+    retry: sources.some((s) => (s.status === 'timeout' && !!SOURCES[s.source].warms) || (s.source === 'notes' && s.status === 'partial')),
     generatedAt: new Date().toISOString(),
   };
   // A client abort (every new keystroke) fails the sources that were using its signal: never cache that.
-  if (!ctx.signal.aborted && !sources.some((s) => s.status === 'timeout')) {
+  if (!ctx.signal.aborted && !value.retry && !sources.some((s) => s.status === 'timeout')) {
     results.delete(key);
     results.set(key, { at: Date.now(), value });
     while (results.size > RESULT_MAX) results.delete(results.keys().next().value as string);

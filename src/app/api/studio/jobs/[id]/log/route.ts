@@ -20,7 +20,11 @@ export const GET = route<{ id: string }>(async ({ req, params: { id }, url }) =>
       let closed = false;
       let unsub = () => {};
       const hb = setInterval(() => {
-        if (!closed) ctrl.enqueue(enc.encode(': hb\n\n'));
+        try {
+          if (!closed) ctrl.enqueue(enc.encode(': hb\n\n'));
+        } catch {
+          close(); // the consumer went away without an abort signal
+        }
       }, 15_000);
       const close = () => {
         if (closed) return;
@@ -36,7 +40,11 @@ export const GET = route<{ id: string }>(async ({ req, params: { id }, url }) =>
       cleanup = close;
       const send = (event: string, data: unknown, evId?: number) => {
         if (closed) return;
-        ctrl.enqueue(enc.encode(`${evId !== undefined ? `id: ${evId}\n` : ''}event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+        try {
+          ctrl.enqueue(enc.encode(`${evId !== undefined ? `id: ${evId}\n` : ''}event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+        } catch {
+          close();
+        }
       };
       req.signal.addEventListener('abort', close);
 

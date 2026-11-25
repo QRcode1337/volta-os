@@ -255,18 +255,19 @@ Open <http://127.0.0.1:50000>.
 | `npm run build` | Production build into `.next/` |
 | `npm run start` | Serve the production build on `127.0.0.1:50000` |
 | `npm run serve` | Build and start into `.next-prod/`, so it never collides with a running dev server |
+| `npm run deploy` | Build beside the running server, swap it in, restart the LaunchAgent, roll back if it doesn't answer |
 | `npm run typecheck` | `tsc --noEmit` |
 
 <details>
 <summary><b>Keep it running (LaunchAgent)</b></summary>
 
-On the author's Mac the dev server runs as the LaunchAgent `com.epsilon.volta-os`, logging to `~/Library/Logs/volta-os.log`. Restart it with:
+On the author's Mac the production build runs as the LaunchAgent `com.epsilon.volta-os` (`next start`), logging to `~/Library/Logs/volta-os.log`. Ship changes with `npm run deploy`. Restart it with:
 
 ```bash
 launchctl kickstart -k gui/$(id -u)/com.epsilon.volta-os
 ```
 
-Because it hot-reloads, don't run `next build` into `.next/` beside it; use `npm run serve` or a separate `NEXT_DIST_DIR`.
+Don't run `next build` into `.next/` beside it: the live server reads that folder. `npm run deploy` builds into `.next-staging/` and swaps.
 
 </details>
 

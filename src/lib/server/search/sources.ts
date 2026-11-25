@@ -63,7 +63,7 @@ export async function searchLtm({ pq, limit }: SourceContext): Promise<SourceOut
 
 export async function searchVaultNotes({ pq, limit }: SourceContext): Promise<SourceOutput> {
   const r = await searchNotes(pq, limit);
-  return { hits: r.hits, total: r.total, note: r.note };
+  return { hits: r.hits, total: r.total, note: r.note, status: r.status };
 }
 
 // ───────── claude-mem worker ─────────

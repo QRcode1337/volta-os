@@ -86,7 +86,7 @@ function systemsRow(q: SharedJson<SystemsSummary>): NeedsYouRow {
 
 function tasksRow(q: SharedJson<ActionsResponse>): NeedsYouRow {
   const s = base(q);
-  const row = { id: 'tasks' as const, label: 'Tasks', href: '/apps/tasks', ...s };
+  const row = { id: 'tasks' as const, label: 'Tasks', href: '/apps/tasks?lane=awaiting', ...s };
   if (!q.data || q.data.available === false) {
     const msg = q.data ? `Unavailable · ${q.data.reason ?? 'actions.md could not be read'}` : s.failed ? `Unavailable · ${errorText(q.error)}` : 'Reading actions.md…';
     return { ...row, failed: !!q.data || s.failed, loading: !q.data && s.loading, count: null, tone: 'unknown', detail: msg, tip: msg };
@@ -108,7 +108,7 @@ function tasksRow(q: SharedJson<ActionsResponse>): NeedsYouRow {
 
 function feedsRow(q: SharedJson<FeedListResponse>): NeedsYouRow {
   const s = base(q);
-  const row = { id: 'feeds' as const, label: 'Feeds', href: '/apps/feeds', ...s };
+  const row = { id: 'feeds' as const, label: 'Feeds', href: '/apps/feeds?needs=1', ...s };
   if (!q.data) {
     const msg = s.failed ? `Unavailable · ${errorText(q.error)}` : 'Reading job outputs…';
     return { ...row, count: null, tone: 'unknown', detail: msg, tip: msg };

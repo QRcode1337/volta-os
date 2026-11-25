@@ -50,6 +50,14 @@ export function FeedsApp() {
   const queryRef = useRef(query);
   queryRef.current = query;
 
+  // Deep link from the home Needs-you row: /apps/feeds?needs=1 opens on the unread items that need action.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('needs') === '1') {
+      setNeedsAction(true);
+      setUnreadOnly(true);
+    }
+  }, []);
+
   // debounce the search box
   useEffect(() => {
     const t = window.setTimeout(() => setQ(qInput), 250);

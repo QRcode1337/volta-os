@@ -34,7 +34,7 @@ const TABS: Tab[] = [
     label: 'Memory',
     href: '/apps/ltm',
     icon: Brain,
-    match: (p) => under(p, '/apps/ltm') || under(p, '/apps/honcho') || under(p, '/second-brain'),
+    match: (p) => under(p, '/apps/ltm') || under(p, '/second-brain'),
   },
   {
     id: 'systems',

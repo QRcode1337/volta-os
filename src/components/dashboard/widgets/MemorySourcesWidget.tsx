@@ -18,8 +18,8 @@ const TONE_CLS: Record<FactTone, string> = { ok: 'text-green', warn: 'text-amber
  * 60s poll, paused while the tab is hidden). One 22px line per source (8 rows ≈ 184px of body):
  * dot · name · [detail | setup hint] · headline · ⌄. The middle slot shows the setup hint (offline /
  * not-connected / stale) or, when the panel is wide enough (container ≥ 24rem), the detail. The chevron
- * expands one row in place to show its full detail plus any extra facts the server sends (Honcho counts,
- * claude-mem latest, ingest backlog, …; read defensively by sourceFacts). The tooltip carries everything too.
+ * expands one row in place to show its full detail plus any extra facts the server sends (claude-mem
+ * latest, ingest backlog, …; read defensively by sourceFacts). The tooltip carries everything too.
  * Opening a row never grows the panel: the list is capped at its collapsed height (measured on the first open)
  * and scrolls inside it, so MICRO APPS above keeps its space and the left column doesn't jump.
  */

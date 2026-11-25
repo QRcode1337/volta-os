@@ -11,7 +11,7 @@ You're picking up **VOLTA OS**: the owner's local dashboard over their whole dig
 
 ## Hard rules
 - **Security:** every private route goes through `src/lib/server/local-only.ts`. GETs use `rejectNonLocalRead` or the `localJson` wrapper in `route-helpers.ts`. Mutations use `rejectNonLocalMutation`, which requires JSON and same-origin. Mask secrets with `src/lib/server/redact.ts`.
-- **Read-only:** treat the user's data sources as read-only (LTM SQLite, vaults, Notion, OpenClaw DBs, Honcho). Writes go only to `./workspace`, `config/`, or `/Volumes/Windsor/VOLTA/**`.
+- **Read-only:** treat the user's data sources as read-only (LTM SQLite, vaults, Notion, OpenClaw DBs, claude-mem). Writes go only to `./workspace`, `config/`, or `/Volumes/Windsor/VOLTA/**`.
 - **Keys:** all keys live in `~/Volta-OS/.env.local` (git-ignored) and are read server-side only. Never print them and never send them to the client. Present: XAI, ELEVENLABS, NOTION_TOKEN, MANUS, NETLIFY, RUNWAY, TYPESAFE_JEV/PRODUCTION, GITHUB_TOKEN, REPLICATE_API_TOKEN, OMNIROUTE_API_KEY (a new VOLTA key may have been minted), GEMINI_API_KEY, PODCAST_FEED_TOKEN (if the podcast finished).
 - **No API billing for LLM text:** route through OmniRoute combos (`src/lib/server/llm/*`, `config/llm-routes.json`) or the local LM Studio model `qwen/qwen3.5-9b` at `127.0.0.1:1234/v1`. `claude -p` is acceptable (Max plan). Paid media APIs (xAI, ElevenLabs, Runway, Replicate) need a confirm-before-spend quote step.
 - **Honest data:** no invented numbers. Label estimates. Write hydration-safe React. Poll no faster than every 60s, and pause polling when the tab is hidden.
@@ -22,7 +22,7 @@ You're picking up **VOLTA OS**: the owner's local dashboard over their whole dig
 - **Home:** LTM heatmap, Today, Memory Sources, real routines, skills deck, recent-notes ring, an "Awaiting you: N" badge (from Tasks), and a usage bar.
 - **Second Brain:** vault wikilink graph, LTM timeline, routines, skills, MCP.
 - **Apps** (`src/app/apps/*`):
-  - **Capture and memory:** ltm, honcho (streaming chat), search (⌘K across all sources, JEV re-rank), sessions (Claude Code transcripts).
+  - **Capture and memory:** ltm, search (⌘K across all sources, JEV re-rank), sessions (Claude Code transcripts).
   - **Systems and agents:** systems (services, models, storage), tasks (OpenClaw `actions.md`), feeds (cron outputs, JEV triage).
   - **Research:** phase 1. Inventory of Science/AI/Q/GRIMIORE plus Voltamachine Stage A summaries, syntheses and graphify threads.
   - **Creative:**
@@ -34,7 +34,8 @@ You're picking up **VOLTA OS**: the owner's local dashboard over their whole dig
   - **Links:** launchpad (OmniRoute, OpenClaw, Netlify, git repos, Notion pins), elements (design system).
 - **JEV** (Typesafe classifier): `src/lib/server/jev/*`. Telemetry goes to `/Volumes/Windsor/VOLTA/jev/telemetry.json`.
 - **Suno:** `gcui-art/suno-api` runs on `127.0.0.1:3010` (LaunchAgent `com.epsilon.suno-api`, installed at `/Volumes/Windsor/VOLTA/services/suno-api`). **It's waiting on the user** to paste `SUNO_COOKIE` and `TWOCAPTCHA_KEY` into that folder's `.env`.
-- **Local LLM:** llmster, the LM Studio app and Honcho all share port `:1234` and a single `qwen/qwen3.5-9b` model (6 GB). Honcho config is in `~/ErisMorn/projects/honcho/.env`.
+- **Local LLM:** llmster and the LM Studio app share port `:1234` and a single `qwen/qwen3.5-9b` model (6 GB); Ollama serves every other local model.
+- **Memory:** claude-mem and unvolta LTM are the memory stack. Honcho was removed on 2026-11-25.
 
 ## In flight when this was written (check `git status` / `git log`)
 1. **Daily Briefing podcast:** `src/*/podcast/**`, `scripts/podcast-*`, `config/podcast.json`.

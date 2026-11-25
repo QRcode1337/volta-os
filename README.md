@@ -45,7 +45,7 @@ VOLTA is a single Next.js server on your Mac that turns everything you already r
 <td width="33%" valign="top">
 
 ### 🧠 Remember
-Screen-memory timeline (LTM), Honcho peer memory, Claude Code sessions, Obsidian and Pieces vaults, and a 3D Second Brain graph over all of them, with one ⌘K search across every source.
+Screen-memory timeline (LTM), Claude Code sessions, Obsidian and Pieces vaults, and a 3D Second Brain graph over all of them, with one ⌘K search across every source.
 
 </td>
 <td width="33%" valign="top">
@@ -123,7 +123,6 @@ Every app is a route of the same server (`src/app/apps/<id>`), with its UI in `s
 | **Second Brain** | `/second-brain` | 3D orb and 2D map of vault wikilinks, LTM timeline, routines, skills, MCP servers and applications. |
 | **Search** | `/apps/search` · <kbd>⌘K</kbd> | One search across every memory source, re-ranked by the JEV classifier. |
 | **LTM** | `/apps/ltm` | Screen-memory timeline, search and screenshots from the unvolta LTM SQLite (read-only). |
-| **Honcho** | `/apps/honcho` | Peer memory: cards, sessions, conclusions and streaming chat against Honcho on `:8000`. |
 | **Sessions** | `/apps/sessions` | Claude Code projects, sessions and token counts from `~/.claude/projects`. |
 
 #### Agents and systems
@@ -178,7 +177,6 @@ flowchart LR
   subgraph Local["Local services"]
     OR["OmniRoute gateway<br/>:20128"]
     LMS["LM Studio · qwen<br/>:1234"]
-    HON["Honcho :8000"]
     OC["OpenClaw · Hermes<br/>gateways"]
     SUNO["suno-api :3010"]
     CC["Claude Code<br/>Terminal · claude -p · --chrome"]
@@ -200,7 +198,7 @@ flowchart LR
   SRV --> LLM --> OR
   LLM -. "last resort" .-> LMS
   SRV --> CL --> CC
-  SRV --> HON & OC & SUNO
+  SRV --> OC & SUNO
   SRV --> LTM & V & N & T
   SRV --> WS & WIN
 ```
@@ -305,7 +303,7 @@ Private routes accept the tailnet host only when `tailscale serve` vouches for t
 | Access | `VOLTA_TAILNET_HOST`, `VOLTA_TAILNET_USERS` |
 | LLM | `OMNIROUTE_API_KEY`, `OMNIROUTE_BASE_URL`, `VOLTA_CLAUDE_BIN`, `RUBRIC_CLAUDE_LIVE` |
 | Media spend | `XAI_API_KEY`, `ELEVENLABS_API_KEY`, `GEMINI_API_KEY`, `VOLTA_GEN_DAILY_USD`, `VOLTA_GEN_MAX_USD` |
-| Sources | `NOTION_TOKEN`, `LTM_DB_PATH`, `LTM_FRAMES_DIR`, `PIECES_VAULT_DIR`, `HONCHO_API_URL`, `CLAUDE_MEM_URL`, `GOOGLE_CALENDAR_ICS_URL`, `YOUTUBE_API_KEY`, `YOUTUBE_CHANNEL_ID` |
+| Sources | `NOTION_TOKEN`, `LTM_DB_PATH`, `LTM_FRAMES_DIR`, `PIECES_VAULT_DIR`, `CLAUDE_MEM_URL`, `GOOGLE_CALENDAR_ICS_URL`, `YOUTUBE_API_KEY`, `YOUTUBE_CHANNEL_ID` |
 | Services | `SUNO_API_URL`, `OPENCLAW_BIN`, `OMNIROUTE_BIN`, `HERMES_GATEWAY_PORT`, `NETLIFY_API_KEY` |
 | Classifier | `TYPESAFE_JEV_API_KEY`, `TYPESAFE_BASE_URL`, `VOLTA_JEV_MODEL` |
 | Storage | `VOLTA_WINDSOR` (external drive mount, default `/Volumes/Windsor`) |
@@ -319,7 +317,7 @@ VOLTA sits on top of screen captures, private notes and paid APIs, so the rules 
 
 - **Local-only routes.** Every private route passes through `src/lib/server/local-only.ts`: the `Host` must be loopback (or the allow-listed tailnet login), cross-site and cross-origin requests are refused, and mutations additionally require a same-origin `application/json` body. This blocks LAN access, DNS rebinding and drive-by form posts.
 - **Secrets never leave the server.** Keys live in `.env.local` and are read server-side only. Output that might carry a secret (logs, command output, transcripts) is passed through `redact.ts`; integrations report only *whether* a key is set, never its value.
-- **Your sources are read-only.** LTM, vaults, Notion, OpenClaw and Honcho are only read. VOLTA writes to `./workspace`, `config/` and its own folder on the external drive.
+- **Your sources are read-only.** LTM, vaults, Notion, OpenClaw and claude-mem are only read. VOLTA writes to `./workspace`, `config/` and its own folder on the external drive.
 - **Nothing spends without a confirm.** Paid media calls go through a review step that shows a server-made quote (valid for five minutes) before anything is generated. The server refuses any single request above `VOLTA_GEN_MAX_USD` (default $5) and any request that would push the day's spend past `VOLTA_GEN_DAILY_USD` (default $20), checked at quote time and again at generate time. Suno song creation spends credits only inside an interactive Claude in Chrome session you watch; importing the results spends nothing.
 - **Agents stay interactive.** "Fix with agent" never runs a command from the browser: the server re-derives each fix from a fresh probe and opens Claude Code in Terminal, where your normal permission prompts apply.
 - **No API billing for text.** LLM text goes through subscription-scoped OmniRoute combos, local LM Studio or `claude -p` on the Max plan.

@@ -6,7 +6,7 @@ export type SourceStatus = 'live' | 'idle' | 'offline' | 'stale' | 'not-connecte
 
 /** One row of the home "Memory Sources" panel. */
 export interface MemorySource {
-  id: 'ltm' | 'honcho' | 'claude-mem' | 'pieces-vault' | 'obsidian' | 'notion' | 'calendar' | 'youtube';
+  id: 'ltm' | 'claude-mem' | 'pieces-vault' | 'obsidian' | 'notion' | 'calendar' | 'youtube';
   name: string;
   status: SourceStatus;
   headline: string; // "12,475 captures"
@@ -14,7 +14,7 @@ export interface MemorySource {
   href?: string; // in-app route or external link
   external?: boolean; // href opens outside the OS (obsidian://, http://localhost:37777, notion.so)
   setupHint?: string; // shown when offline / not connected
-  /** Real counts behind the headline (e.g. Honcho workspaces/peers/sessions), for chips or tooltips. */
+  /** Real counts behind the headline (e.g. claude-mem observations/sessions), for chips or tooltips. */
   metrics?: SourceMetric[];
   /** When the slow part of this row (network/filesystem probes) was last measured (ISO). */
   checkedAt?: string;

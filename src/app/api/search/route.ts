@@ -5,7 +5,7 @@ import { MAX_QUERY_CHARS } from '@/lib/server/search/text';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-// GET /api/search?q=text&sources=ltm,notes,claude-mem,honcho,notion,skills,routines,mcp&limit=8
+// GET /api/search?q=text&sources=ltm,notes,claude-mem,notion,skills,routines,mcp&limit=8
 // Read-only fan-out across every memory source (see src/lib/server/search). An empty q only warms the lazy
 // indexes (notes, skills) and returns no results — the palette calls it when it opens.
 export const GET = route(async ({ req, url }) => {

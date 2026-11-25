@@ -7,7 +7,7 @@ import { redactSecrets } from '../src/lib/server/redact.ts';
 const kept = (s) => assert.equal(redactSecrets(s), s, `masked a non-secret: ${s}`);
 const masked = (s) => assert.ok(redactSecrets(s).includes('••••'), `left a secret visible: ${s}`);
 
-test('keeps a word-prefixed UUID (Honcho openclawSessionKey)', () => {
+test('keeps a word-prefixed UUID (openclaw session key)', () => {
   kept('agent:openclaw:openclaw-5253d45e-dac1-4c19-ba8c-fe47c03ff896');
 });
 

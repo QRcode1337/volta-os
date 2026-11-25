@@ -4,7 +4,6 @@ import { arr, httpGet, num, obj, str, type HttpResult } from './run';
 
 // Local model runtimes: Ollama (:11434) and the LM Studio API, served either by the LM Studio app (:1234) or by
 // the headless `llmster` server — both on :1234 (they can't run at once; com.epsilon.llmster-autostart starts llmster).
-// Honcho's LLM points at :1234, so whichever one is running serves it.
 
 export interface RuntimeProbe {
   runtime: ModelRuntime;

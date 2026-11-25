@@ -200,7 +200,7 @@ export function SearchPalette() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Search LTM, notes, claude-mem, Honcho, Notion, skills…"
+            placeholder="Search LTM, notes, claude-mem, Notion, skills…"
             aria-label="Search every memory source"
             role="combobox"
             aria-expanded={items.length > 0}
@@ -240,7 +240,7 @@ export function SearchPalette() {
                 })}
               </>
             ) : (
-              <p className="px-3 py-6 text-center text-[12px] text-muted">Type to search screen captures, notes, claude-mem, Honcho, Notion, skills, routines and MCP servers.</p>
+              <p className="px-3 py-6 text-center text-[12px] text-muted">Type to search screen captures, notes, claude-mem, Notion, skills, routines and MCP servers.</p>
             )
           ) : !data ? (
             <p className="flex items-center justify-center gap-2 px-3 py-6 font-mono text-[11px] text-muted">

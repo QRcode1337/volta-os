@@ -1,5 +1,4 @@
 import 'server-only';
-import { HonchoOfflineError } from '../honcho';
 import { isLtmUnavailable } from '../ltm';
 import { cached } from '../sources/cache';
 import { getSkills } from '../sources/skills';
@@ -7,7 +6,6 @@ import { getNotesIndex, notesIndexProgress } from './notes-index';
 import {
   SourceOffline,
   searchClaudeMem,
-  searchHoncho,
   searchLtm,
   searchMcp,
   searchNotion,
@@ -24,7 +22,7 @@ import { SEARCH_SOURCE_IDS, type SearchMode, type SearchResponse, type SearchSou
 
 export const SOURCE_TIMEOUT_MS = 2_500;
 export const MIN_QUERY_CHARS = 2;
-/** claude-mem and Honcho message search run embeddings per query: only for 3+ characters. */
+/** claude-mem semantic search runs embeddings per query: only for 3+ characters. */
 export const SEMANTIC_MIN_CHARS = 3;
 export const MAX_LIMIT = 50;
 
@@ -32,7 +30,6 @@ const SOURCES: Record<SearchSourceId, { label: string; mode: SearchMode; semanti
   ltm: { label: 'LTM captures', mode: 'phrase', run: searchLtm },
   notes: { label: 'Obsidian notes', mode: 'substring', warms: 'building the notes index', run: searchVaultNotes },
   'claude-mem': { label: 'claude-mem', mode: 'semantic', semantic: true, run: searchClaudeMem },
-  honcho: { label: 'Honcho', mode: 'semantic', run: searchHoncho },
   notion: { label: 'Notion', mode: 'name', warms: 'loading Notion titles', run: searchNotion },
   skills: { label: 'Skills', mode: 'name', warms: 'scanning transcripts for skill usage', run: searchSkills },
   routines: { label: 'Routines', mode: 'name', warms: 'loading the routine list', run: searchRoutines },
@@ -62,7 +59,7 @@ async function runSource(id: SearchSourceId, ctx: SourceContext): Promise<Search
       } else if (def.warms) note = `${note} — ${def.warms}; it keeps running and the next search uses it`;
       return { ...base, status: 'timeout', ms: ms(), total: null, hits: [], note };
     }
-    if (err instanceof SourceOffline || isLtmUnavailable(err) || err instanceof HonchoOfflineError) {
+    if (err instanceof SourceOffline || isLtmUnavailable(err)) {
       return { ...base, status: 'offline', ms: ms(), total: null, hits: [], note: err.message };
     }
     if (!ctx.signal.aborted) console.error(`[volta search] ${id} failed`, err);

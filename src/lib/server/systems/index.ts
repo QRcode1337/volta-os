@@ -4,14 +4,13 @@ import path from 'node:path';
 import type { AttentionItem, ServiceCheck, StorageReport, SystemsReport, SystemsSummary } from '@/types/systems';
 import { cached } from '@/lib/server/sources/cache';
 import { getStatus as ltmStatus } from '@/lib/server/ltm';
-import { getHonchoLlmDeps } from './honcho-deps';
 import { launchdList, listeners, plistFacts, processes } from './host';
 import { getMemory } from './memory';
 import { probeLmStudio, probeOllama } from './models';
 import { HERMES_DEFAULT_PORT, healthUrl, service, withPort } from '@/lib/server/services';
 import { GiB } from '@/lib/server/storage';
 import { HOME, httpGet, type HttpResult } from './run';
-import { ALL_AGENT_LABELS, claudeMem, dockerHoncho, getMeta, hermes, hermesState, honcho, lmStudioService, ltmDaemon, ollama, omniroute, openclaw, volta, type Ctx } from './services';
+import { ALL_AGENT_LABELS, claudeMem, getMeta, hermes, hermesState, lmStudioService, ltmDaemon, ollama, omniroute, openclaw, volta, type Ctx } from './services';
 import { getVolumes, peekSizes } from './storage';
 
 // GET /api/systems: every probe in parallel with short timeouts, cached 15 s (directory sizes separately, 10 min).
@@ -27,7 +26,7 @@ type Core = Omit<SystemsReport, 'storage'> & { volumes: StorageReport['volumes']
 async function loadCore(): Promise<Core> {
   const t0 = Date.now();
   // Phase 1 — everything independent.
-  const [ls, ld, plists, meta, self, oc, omni, cmem, hon, docker, hst, oll, lms, llm, memory, volumes, honchoDeps] = await Promise.all([
+  const [ls, ld, plists, meta, self, oc, omni, cmem, hst, oll, lms, llm, memory, volumes] = await Promise.all([
     listeners(),
     launchdList(),
     plistFacts(ALL_AGENT_LABELS),
@@ -36,15 +35,12 @@ async function loadCore(): Promise<Core> {
     httpGet(healthUrl('openclaw')),
     httpGet(healthUrl('omniroute')),
     httpGet(healthUrl('claude-mem')),
-    httpGet(healthUrl('honcho')),
-    dockerHoncho(),
     hermesState(),
     probeOllama(),
     probeLmStudio('lmstudio', 'LM Studio', 1234),
     probeLmStudio('llmster', 'llmster', 1234),
     getMemory(),
     getVolumes(),
-    getHonchoLlmDeps(),
   ]);
 
   // Phase 2 — the Hermes A2A port (a listener owned by the gateway pid, else the default) + one `ps` for every PID.
@@ -55,16 +51,15 @@ async function loadCore(): Promise<Core> {
 
   const ltm = ltmStatus(); // synchronous SQLite read (~20 ms) — after the HTTP probes so it can't skew their latency
   const ctx: Ctx = { listeners: ls, launchd: ld, plists, procs, meta, now: Date.now() };
-  const llmsterSvc = lmStudioService(ctx, llm, lms, honchoDeps);
-  const lmsSvc = lmStudioService(ctx, lms, llm, honchoDeps);
+  const llmsterSvc = lmStudioService(ctx, llm, lms);
+  const lmsSvc = lmStudioService(ctx, lms, llm);
   const services: ServiceCheck[] = [
     openclaw(ctx, oc),
     hermes(ctx, hst, hermesHttp, hermesPort),
     omniroute(ctx, omni),
-    honcho(ctx, hon, docker, [oll.runtime, llm.runtime, lms.runtime], honchoDeps),
     claudeMem(ctx, cmem),
     ltmDaemon(ctx, ltm),
-    ollama(ctx, oll, honchoDeps),
+    ollama(ctx, oll),
     // LM Studio and llmster are kept off (Ollama serves every local model, to keep CPU down), so they only show up
     // when one is running again.
     ...[llmsterSvc, lmsSvc].filter((s) => s.status !== 'down'),

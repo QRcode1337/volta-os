@@ -4,7 +4,6 @@ import type { ObsidianVault } from '@/types/ltm';
 import { LTM_LIVE_MINUTES, type MemorySource, type NotionPage, type SourceMetric } from '@/types/sources';
 import type { CalendarEvent, CalendarFeed } from '@/types/calendar';
 import type { YouTubeChannel } from '@/types/youtube';
-import { HONCHO_START_COMMAND, HONCHO_URL, health as honchoHealth, listPeers, listSessions, listWorkspaces } from '../honcho';
 import { calendarConfigured, getCalendar } from '../calendar';
 import { capturesAfter, getStatus as getLtmStatus } from '../ltm';
 import { listVaults } from '../vaults';
@@ -15,13 +14,11 @@ import { getNotionPages } from './notion';
 import { getLtmIngestAgent, getLtmSummaryWatermark, LTM_INGEST_LABEL, type LtmIngestAgent, type LtmSummaryWatermark } from './pieces';
 
 // Status rows for the home "Memory Sources" panel and the Second Brain Applications view.
-// The slow probes (Honcho, claude-mem, vault walk, Notion, ltm-ingest, Calendar, YouTube) are one shared, cached fan-out
+// The slow probes (claude-mem, vault walk, Notion, ltm-ingest, Calendar, YouTube) are one shared, cached fan-out
 // (stale-while-revalidate), so every widget and tab reuses it; the LTM numbers are read fresh per request
 // (one cheap SQLite query) so this row never drifts from /api/ltm/status.
 
 const SLOW_TTL_MS = 30_000;
-const HONCHO_COUNTS_TTL_MS = 5 * 60_000; // workspace/peer/session totals change slowly
-const MAX_HONCHO_WORKSPACES = 20;
 /** ltm_ingest holds a session back until it has settled (≤ 90 min span + 20 min settle + 30 min interval). */
 const INGEST_BEHIND_MS = 3 * 3_600_000;
 
@@ -36,36 +33,7 @@ function ago(iso: string | null, nowMs = Date.now()): string {
 const n = (x: number) => x.toLocaleString('en-US');
 const plural = (x: number, word: string) => `${n(x)} ${word}${x === 1 ? '' : 's'}`;
 
-interface HonchoCounts {
-  workspaces: number;
-  peers: number;
-  sessions: number;
-  /** More workspaces than MAX_HONCHO_WORKSPACES, or a count failed → peers/sessions are lower bounds. */
-  partial: boolean;
-}
-
-/** Totals from size=1 list pages (Honcho has no count endpoint): 1 + 2 calls per workspace. */
-async function loadHonchoCounts(): Promise<HonchoCounts> {
-  const ws = await listWorkspaces(1, 100);
-  let partial = ws.total > Math.min(ws.items.length, MAX_HONCHO_WORKSPACES);
-  const per = await Promise.all(
-    ws.items.slice(0, MAX_HONCHO_WORKSPACES).map(async (w) => {
-      const [p, s] = await Promise.all([listPeers(w.id, 1, 1).catch(() => null), listSessions(w.id, 1, 1).catch(() => null)]);
-      if (!p || !s) partial = true;
-      return { peers: p?.total ?? 0, sessions: s?.total ?? 0 };
-    }),
-  );
-  return {
-    workspaces: ws.total,
-    peers: per.reduce((a, x) => a + x.peers, 0),
-    sessions: per.reduce((a, x) => a + x.sessions, 0),
-    partial,
-  };
-}
-
 interface SlowProbes {
-  honchoUp: boolean;
-  honchoCounts: HonchoCounts | null;
   mem: ClaudeMemStats;
   vaults: ObsidianVault[];
   /** null = LTM offline (visits are ranked from LTM window titles) */
@@ -81,12 +49,7 @@ interface SlowProbes {
 }
 
 async function loadSlow(): Promise<SlowProbes> {
-  const honchoUp = await honchoHealth().then(
-    () => true,
-    () => false,
-  );
-  const [honchoCounts, mem, vaults, notion, watermark, ingest, youtube, calendar] = await Promise.all([
-    honchoUp ? cached('sources:honcho-counts', HONCHO_COUNTS_TTL_MS, loadHonchoCounts).catch(() => null) : Promise.resolve(null),
+  const [mem, vaults, notion, watermark, ingest, youtube, calendar] = await Promise.all([
     getClaudeMemStats(),
     listVaults().catch(() => []),
     getLtmStatus().available ? getNotionPages(3).catch(() => []) : Promise.resolve(null),
@@ -95,33 +58,7 @@ async function loadSlow(): Promise<SlowProbes> {
     youtubeConfig() ? getYouTubeChannel().catch((err: unknown) => ({ error: (err as Error).message || 'failed' })) : Promise.resolve(null),
     calendarConfigured() ? getCalendar().catch((err: unknown) => ({ error: (err as Error).message || 'failed' })) : Promise.resolve(null),
   ]);
-  return { honchoUp, honchoCounts, mem, vaults, notion, watermark, ingest, youtube, calendar, checkedAt: new Date().toISOString() };
-}
-
-function honchoRow(s: SlowProbes): MemorySource {
-  const c = s.honchoCounts;
-  const lb = c?.partial ? 'lower bound' : undefined;
-  return {
-    id: 'honcho',
-    name: 'Honcho',
-    status: s.honchoUp ? 'live' : 'offline',
-    headline: !s.honchoUp ? 'Offline' : c ? plural(c.workspaces, 'workspace') : 'API online',
-    detail: !s.honchoUp
-      ? 'Docker stack not running'
-      : c
-        ? `${c.partial ? '≥ ' : ''}${plural(c.peers, 'peer')} · ${c.partial ? '≥ ' : ''}${plural(c.sessions, 'session')} · ${HONCHO_URL.replace(/^https?:\/\//, '')}`
-        : `${HONCHO_URL.replace(/^https?:\/\//, '')} · counts unavailable`,
-    href: '/apps/honcho',
-    setupHint: s.honchoUp ? undefined : HONCHO_START_COMMAND,
-    metrics: c
-      ? [
-          { label: 'workspaces', value: c.workspaces },
-          { label: 'peers', value: c.peers, note: lb },
-          { label: 'sessions', value: c.sessions, note: lb },
-        ]
-      : undefined,
-    checkedAt: s.checkedAt,
-  };
+  return { mem, vaults, notion, watermark, ingest, youtube, calendar, checkedAt: new Date().toISOString() };
 }
 
 function claudeMemRow(s: SlowProbes): MemorySource {
@@ -363,7 +300,6 @@ export async function getMemorySources(): Promise<MemorySource[]> {
       setupHint: ltm.available ? undefined : 'Mount the Windsor drive',
       metrics: ltm.available ? [{ label: 'captures', value: ltm.total }, { label: 'apps', value: ltm.apps }] : undefined,
     },
-    honchoRow(s),
     claudeMemRow(s),
     piecesRow(s, ltm.available),
     {

@@ -27,7 +27,7 @@ function countLabel(s: SearchSourceResult): string {
   return s.total != null ? formatInt(s.total) : String(s.hits.length);
 }
 
-/** VOLTA Search — one query across LTM, Obsidian, claude-mem, Honcho, Notion, skills, routines and MCP servers. */
+/** VOLTA Search — one query across LTM, Obsidian, claude-mem, Notion, skills, routines and MCP servers. */
 export function SearchApp() {
   const router = useRouter();
   const [input, setInput] = useState('');
@@ -170,7 +170,7 @@ export function SearchApp() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={onInputKey}
-              placeholder="Search LTM, notes, claude-mem, Honcho, Notion, skills, routines…"
+              placeholder="Search LTM, notes, claude-mem, Notion, skills, routines…"
               aria-label="Search every memory source"
               aria-controls="search-results"
               aria-activedescendant={flat.length ? `search-hit-${active}` : undefined}
@@ -383,7 +383,6 @@ const SOURCE_HELP: Record<SearchSourceId, string> = {
   ltm: 'screen OCR + window titles (exact phrase), opens the capture in VOLTA LTM',
   notes: 'titles, paths and text of the Obsidian vaults (every word must appear)',
   'claude-mem': 'observations + session summaries via the worker’s semantic search (3+ characters)',
-  honcho: 'message search (semantic, 3+ characters) plus peer and session ids',
   notion: 'Notion page titles seen in LTM window titles',
   skills: 'installed skill names and descriptions',
   routines: 'OpenClaw cron jobs and LaunchAgents by name and schedule',

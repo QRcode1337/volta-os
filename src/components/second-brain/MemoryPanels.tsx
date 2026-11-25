@@ -1,13 +1,12 @@
 'use client';
 // Beside the vault graph: the Memory sources rail (every memory store, live counts, which ones "Ask" searches)
-// and the Agent memory dock (what each Honcho agent heard lately + one box to search across the enabled sources).
+// and the Ask dock (one box to search across the enabled sources).
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ChevronDown, ChevronUp, ExternalLink, Loader2, RefreshCw, Search, X } from 'lucide-react';
 import type { MemorySource } from '@/types/sources';
 import type { SearchSourceId } from '@/lib/server/search/types';
-import type { AgentsPayload } from '@/app/api/brain/agents/route';
 import { cn } from '@/lib/cn';
 import { MIN_QUERY_CHARS, SOURCE_META, openHit, openHref, useSearch, whenLabel } from '@/components/search/search-client';
 import { relTime, useApi } from './analytics-shared';
@@ -17,7 +16,6 @@ import { relTime, useApi } from './analytics-shared';
 /** Memory source → the search index that covers it (calendar / YouTube have none). */
 const SEARCH_ID: Partial<Record<MemorySource['id'], SearchSourceId>> = {
   ltm: 'ltm',
-  honcho: 'honcho',
   'claude-mem': 'claude-mem',
   'pieces-vault': 'notes',
   obsidian: 'notes',
@@ -30,7 +28,6 @@ const alpha = (color: string, pct: number) => `color-mix(in srgb, ${color} ${pct
 /** Theme tokens (globals.css), so the panels follow the rest of the OS. */
 const SOURCE_COLOR: Record<MemorySource['id'], string> = {
   ltm: 'var(--accent-orange)',
-  honcho: 'var(--accent-teal)',
   'claude-mem': 'var(--accent-amber)',
   'pieces-vault': 'var(--dept-apps)',
   obsidian: 'var(--accent-purple)',
@@ -41,8 +38,6 @@ const SOURCE_COLOR: Record<MemorySource['id'], string> = {
 
 const TOGGLES_KEY = 'volta.secondBrain.memoryToggles.v1';
 const DOCK_KEY = 'volta.secondBrain.agentDock.v1';
-/** Fired by Refresh all once the server re-read Honcho, so the dock reloads at once. */
-const AGENTS_REFRESHED = 'volta:brain-agents-refreshed';
 
 export interface MemoryToggles {
   off: ReadonlySet<string>;
@@ -128,9 +123,8 @@ export function MemorySourcesRail({
   const refreshAll = async () => {
     setRefreshing(true);
     try {
-      await Promise.allSettled([fetch('/api/vaults?refresh=1', { cache: 'no-store' }), fetch('/api/brain/agents?refresh=1', { cache: 'no-store' })]);
+      await fetch('/api/vaults?refresh=1', { cache: 'no-store' }).catch(() => undefined);
       reload();
-      window.dispatchEvent(new Event(AGENTS_REFRESHED));
       onRefreshAll();
     } finally {
       setRefreshing(false);
@@ -236,8 +230,6 @@ export function MemorySourcesRail({
 
 // ───────── Bottom dock: agent memory ─────────
 
-const AGENT_TINT = ['var(--accent-teal)', 'var(--accent-purple)', 'var(--accent-amber)', 'var(--dept-product)', 'var(--accent-orange)'];
-
 function useDockOpen(): [boolean, () => void] {
   const [open, setOpen] = useState(true);
   useEffect(() => {
@@ -260,26 +252,9 @@ function useDockOpen(): [boolean, () => void] {
   return [open, toggle];
 }
 
-function clock(iso: string, nowMs: number | null): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
-  const hm = d.toLocaleTimeString([], {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-  if (nowMs !== null && nowMs - d.getTime() < 20 * 3600_000) return hm;
-  return `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${hm}`;
-}
-
 export function AgentMemoryDock({ toggles, nowMs }: { toggles: MemoryToggles; nowMs: number | null }) {
   const router = useRouter();
   const [open, toggleOpen] = useDockOpen();
-  const { data, loading, error, reload } = useApi<AgentsPayload>('/api/brain/agents', 60_000);
-  useEffect(() => {
-    window.addEventListener(AGENTS_REFRESHED, reload);
-    return () => window.removeEventListener(AGENTS_REFRESHED, reload);
-  }, [reload]);
   const [ask, setAsk] = useState('');
   const search = useSearch(ask, {
     limit: 4,
@@ -287,19 +262,9 @@ export function AgentMemoryDock({ toggles, nowMs }: { toggles: MemoryToggles; no
     sources: toggles.searchSources,
   });
 
-  const agents = data?.agents ?? [];
-  const names = agents.map((a) => a.id);
   const hits = useMemo(() => (search.data?.sources ?? []).flatMap((s) => s.hits).slice(0, 8), [search.data]);
-  const chips = useMemo(() => [...new Set([...names.slice(0, 3), 'decision', 'todo'])], [names]);
+  const chips = ['decision', 'todo'];
   const offCount = toggles.off.size;
-  const status: { label: string; dot: string } =
-    !data && error
-      ? { label: 'UNAVAILABLE', dot: 'bg-red-400' }
-      : !data
-        ? { label: 'CONNECTING…', dot: 'bg-highlight' }
-        : !data.online
-          ? { label: 'HONCHO OFFLINE', dot: 'bg-amber' }
-          : { label: `LIVE · SYNCED ${relTime(data.fetchedAt, nowMs).toUpperCase()}`, dot: 'bg-green shadow-[0_0_6px_rgba(34,197,94,0.8)]' };
 
   return (
     <section aria-labelledby="agent-dock-title" className="relative z-20 shrink-0 border-t border-subtle bg-panel/90 backdrop-blur">
@@ -310,101 +275,17 @@ export function AgentMemoryDock({ toggles, nowMs }: { toggles: MemoryToggles; no
         aria-expanded={open}
         aria-controls="agent-dock-body"
       >
-        <span className="flex items-center gap-1.5 font-mono text-[9.5px] font-semibold tracking-[0.14em] text-secondary">
-          <span className={cn('h-1.5 w-1.5 rounded-full', status.dot)} />
-          {status.label}
-        </span>
         <span id="agent-dock-title" className="min-w-0 flex-1 truncate text-[14px] font-bold tracking-tight text-paper">
-          Everything your agents heard
-          <span className="ml-2 hidden font-normal text-[11.5px] text-secondary md:inline">
-            {names.length ? `${names.join(', ')} in one memory. Ask it anything they said.` : ''}
-          </span>
+          Ask your memory
+          <span className="ml-2 hidden font-normal text-[11.5px] text-secondary md:inline">One search across every enabled memory source.</span>
         </span>
         {open ? <ChevronDown size={15} className="text-muted" /> : <ChevronUp size={15} className="text-muted" />}
       </button>
 
       {open && (
         <div id="agent-dock-body" className="max-h-[36vh] overflow-y-auto px-4 pb-4 [scrollbar-width:thin]">
-          {loading && !data && (
-            <div className="flex items-center gap-2 py-3 font-mono text-[10.5px] text-muted">
-              <Loader2 size={12} className="robo-spin" /> reading Honcho…
-            </div>
-          )}
-          {error && !data && <div className="py-3 font-mono text-[10.5px] text-red-400">/api/brain/agents failed: {error}</div>}
-          {data?.online === false && (
-            <div className="py-2 font-mono text-[10.5px] text-muted">
-              Honcho isn't running on 127.0.0.1:8000, so there are no agent chats to show.
-            </div>
-          )}
-
-          {data?.online && agents.length === 0 && (
-            <div className="py-2 font-mono text-[10.5px] text-muted">Honcho is up but has no agent workspaces yet.</div>
-          )}
-          {agents.length > 0 && (
-            <div className="grid gap-2.5 [grid-template-columns:repeat(auto-fill,minmax(260px,1fr))]">
-              {agents.map((a, i) => {
-                const tint = AGENT_TINT[i % AGENT_TINT.length];
-                return (
-                  <div
-                    key={a.id}
-                    className="rounded-xl border border-subtle p-3"
-                    style={{
-                      background: `linear-gradient(140deg, ${alpha(tint, 8)}, transparent 65%), var(--bg-panel-elevated)`,
-                    }}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="flex h-8 w-8 items-center justify-center rounded-full border font-doto text-[13px] font-bold"
-                        style={{
-                          borderColor: alpha(tint, 50),
-                          color: tint,
-                          background: alpha(tint, 10),
-                        }}
-                      >
-                        {a.id.slice(0, 1).toUpperCase()}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="truncate text-[13px] font-semibold text-paper">{a.id}</div>
-                        <div className="font-mono text-[9.5px] text-secondary">
-                          {a.sessions} session{a.sessions === 1 ? '' : 's'} · {a.lastActive ? relTime(a.lastActive, nowMs) : 'nothing yet'}
-                        </div>
-                      </div>
-                    </div>
-                    {a.error ? (
-                      <div className="mt-2.5 font-mono text-[10.5px] text-red-400">Couldn't read this agent: {a.error}</div>
-                    ) : a.lines.length === 0 ? (
-                      <div className="mt-2.5 text-[11.5px] text-secondary">Nothing saved yet.</div>
-                    ) : (
-                      <ul className="mt-2.5 space-y-1.5">
-                        {a.lines.map((l) => (
-                          <li key={l.id}>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                router.push(`/apps/honcho?${new URLSearchParams({ w: a.id, session: l.sessionId, message: l.id, at: l.at })}`)
-                              }
-                              className="flex w-full gap-2 rounded px-1 py-0.5 text-left hover:bg-panel-hover/60"
-                              title={`${l.peer} · ${new Date(l.at).toLocaleString()}`}
-                            >
-                              <span className="mt-px shrink-0 rounded px-1 font-mono text-[9.5px] text-paper" style={{ background: alpha(tint, 20) }}>
-                                {clock(l.at, nowMs)}
-                              </span>
-                              <span className="line-clamp-2 text-[11.5px] leading-snug text-secondary">
-                                <span className="font-semibold text-paper">{l.peer}</span> {l.text}
-                              </span>
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
           {/* Ask across the enabled memory sources */}
-          <label className="group relative mt-3 flex h-10 items-center">
+          <label className="group relative flex h-10 items-center">
             <Search size={14} className="pointer-events-none absolute left-3.5 text-muted group-focus-within:text-orange" />
             <span className="sr-only">Ask your memory</span>
             <input
@@ -412,7 +293,7 @@ export function AgentMemoryDock({ toggles, nowMs }: { toggles: MemoryToggles; no
               aria-describedby={offCount ? 'ask-scope' : undefined}
               value={ask}
               onChange={(e) => setAsk(e.target.value)}
-              placeholder={`Ask your memory: what did ${names[0] ?? 'Hermes'} say about…`}
+              placeholder="Ask your memory: notes, claude-mem, screen captures…"
               className="h-full w-full rounded-full border border-subtle bg-obsidian pl-9 pr-9 text-[12.5px] text-paper placeholder:text-muted focus:border-orange/60 focus:outline-none"
             />
             {search.loading ? (

@@ -12,7 +12,6 @@
 | App | Route | Does | Reads | Status |
 |---|---|---|---|---|
 | LTM | `/apps/ltm` | Screen-memory timeline, search, screenshots | unvolta LTM SQLite (read-only) | partial: locked-DB 500s, no phone layout |
-| Honcho | `/apps/honcho` | Peer memory: cards, sessions, conclusions, streaming chat | Honcho `:8000` | partial: phone |
 | Sessions | `/apps/sessions` | Claude Code projects, sessions, tokens | `~/.claude/projects` transcripts | partial: phone, metadata-only search |
 | Search | `/apps/search` + ⌘K | One search across memory sources, JEV re-rank | all sources | working; add Sessions, Research |
 | Second Brain | `/second-brain` | Graph of vault, LTM timeline, routines, skills, MCP, workspace | `/api/workspace` + real sources | partial: workspace layer still seeded with template data |
@@ -66,6 +65,6 @@
 | P4 | **Agent console** — 1:1 chat via OmniRoute, agent status cards, cron Run-now/Pause with confirm | HANDOFF #8 (Orchestra OS ports); open question on cron controls | Systems or new app |
 | P5 | **Channel desk** — calendar + analytics for The Strangest Times / OMNI_VEO / Shorts | Notion OMNI_VEO 90-day plan, Shorts Batch 1; vidIQ connector available | new app or Scripts tab |
 | P6 | **Skill teacher** — Apply & teach writes to the live `~/.claude/skills/<skill>` (with diff + confirm) instead of a workspace copy; map /cut→`documentary-video-editing`, /animate→`hyperframes-animation`/`animated-documentary-motion` | `apply-feedback/route.ts` notes it only writes the copy | Editor + Generations |
-| P7 | **Dreams** journal view | Notion "Dreams" pinned; `/api/notion/dreams` exists, only used in the Honcho rail | new app or Honcho tab |
+| P7 | **Dreams** journal view | Notion "Dreams" pinned; `/api/notion/dreams` exists, only used in the Scripts catalog rail | new app or Notion tab |
 | P8 | **Research assistant** (phase 3: cited answers over the corpus) | HANDOFF #4 | Research |
 | P9 | **Ventures board** (ARGUS/EPSILON status, deadlines) — only if the owner confirms ventures are active | actions.md 2026-10-28 positioning items | Launchpad tab |

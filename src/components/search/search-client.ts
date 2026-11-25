@@ -2,7 +2,7 @@
 // Client side of VOLTA Search: the debounced/abortable query hook, source metadata, recent searches and link opening.
 import { useEffect, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { BookUser, Brain, CalendarClock, FileText, NotebookText, ScanText, Server, Sparkles } from 'lucide-react';
+import { Brain, CalendarClock, FileText, NotebookText, ScanText, Server, Sparkles } from 'lucide-react';
 import type { SearchHit, SearchResponse, SearchSourceId, SearchSourceState } from '@/lib/server/search/types';
 
 export const MIN_QUERY_CHARS = 2;
@@ -11,7 +11,6 @@ export const SOURCE_META: Record<SearchSourceId, { label: string; short: string;
   ltm: { label: 'LTM captures', short: 'LTM', icon: ScanText, color: '#FF5500' },
   notes: { label: 'Obsidian notes', short: 'Notes', icon: NotebookText, color: '#A855F7' },
   'claude-mem': { label: 'claude-mem', short: 'claude-mem', icon: Brain, color: '#F5A623' },
-  honcho: { label: 'Honcho', short: 'Honcho', icon: BookUser, color: '#14B8A6' },
   notion: { label: 'Notion', short: 'Notion', icon: FileText, color: '#E8E4DA' },
   skills: { label: 'Skills', short: 'Skills', icon: Sparkles, color: '#3B82F6' },
   routines: { label: 'Routines', short: 'Routines', icon: CalendarClock, color: '#F5A623' },
@@ -131,7 +130,7 @@ export interface Navigator {
 }
 
 /**
- * Apps that follow their query string after mount (useSearchParams). LTM, Honcho and Search read their deep-link
+ * Apps that follow their query string after mount (useSearchParams). LTM and Search read their deep-link
  * params once on mount, so a link to the page that is already open is loaded fresh instead of pushed.
  */
 const LIVE_PARAM_PATHS = new Set(['/second-brain']);

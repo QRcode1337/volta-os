@@ -2,18 +2,15 @@ import 'server-only';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import type { ContainerInfo, LaunchAgentState, ModelRuntime, ServiceCheck, ServiceProcess } from '@/types/systems';
+import type { LaunchAgentState, ServiceCheck, ServiceProcess } from '@/types/systems';
 import type { LtmStatus } from '@/types/ltm';
 import { cached } from '@/lib/server/sources/cache';
-import { HONCHO_START_COMMAND, HONCHO_URL } from '@/lib/server/honcho';
 import { LTM_LIVE_MINUTES } from '@/types/sources';
 import { agentState, bindOf, type AgentOpts, type LaunchdEntry, type Listener, type PlistMap } from './host';
-import type { HonchoLlmDeps, HonchoLlmTarget } from './honcho-deps';
 import type { RuntimeProbe } from './models';
 import { redactSecrets } from '../redact';
 import { HERMES_DEFAULT_PORT, portOf, service } from '@/lib/server/services';
 import { GiB, tilde } from '@/lib/server/storage';
-import { BIN, run } from '../proc';
 import { HOME, arr, num, obj, str, type HttpResult } from './run';
 
 // One builder per service. Inputs are gathered once per probe cycle (index.ts); builders only interpret them.
@@ -43,7 +40,6 @@ export const AGENT_LABELS = {
     ['ollama.environment', 'sets OLLAMA_MODELS'],
   ],
   llmster: [['com.epsilon.llmster-autostart', 'autostart at login']],
-  docker: [['application.com.docker.docker.*', 'engine (app-managed job)', { name: 'Docker Desktop' }]],
   ltm: [
     ['com.unvolta.ltm-daemon', 'capture daemon'],
     ['com.unvolta.ltm-ingest', 'ingest → Pieces-Vault'],
@@ -99,40 +95,6 @@ async function loadMeta(): Promise<Meta> {
 }
 
 export const getMeta = () => cached('systems:meta', 5 * 60_000, loadMeta);
-
-// ── Docker (Honcho containers) ──
-
-export interface DockerResult {
-  /** up = CLI answered · down = engine not running · error = CLI failed or hung for another reason (state unknown). */
-  daemon: 'up' | 'down' | 'error' | 'no-cli';
-  containers: ContainerInfo[];
-  error: string | null;
-}
-
-export async function dockerHoncho(): Promise<DockerResult> {
-  if (BIN.docker === 'docker' && !process.env.PATH?.split(':').some((d) => fs.existsSync(path.join(d, 'docker')))) {
-    return { daemon: 'no-cli', containers: [], error: 'docker CLI not found' };
-  }
-  const fmt = '{{.Names}}\t{{.State}}\t{{.Status}}\t{{.Image}}\t{{.Label "com.docker.compose.service"}}';
-  const r = await run(BIN.docker, ['ps', '-a', '--filter', 'label=com.docker.compose.project=honcho', '--format', fmt], { timeoutMs: 5_000 });
-  if (r.code !== 0) {
-    // A timeout (code null) or any other CLI failure says nothing about the engine — report it, never assume "up".
-    const daemonDown = r.code !== null && /cannot connect|docker daemon|docker\.sock|is the docker daemon running/i.test(r.stderr + (r.error ?? ''));
-    const error = (r.error ?? (r.code === null ? 'docker did not start' : `docker exited ${r.code}`)).split(HOME).join('~');
-    return { daemon: daemonDown ? 'down' : 'error', containers: [], error };
-  }
-  const containers = r.stdout
-    .trim()
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => {
-      const [name, state, status, image, service] = line.split('\t');
-      const health: ContainerInfo['health'] = /\(healthy\)/.test(status) ? 'healthy' : /unhealthy/.test(status) ? 'unhealthy' : /health: starting/.test(status) ? 'starting' : null;
-      return { name, state, status, image, service: service || name, health };
-    })
-    .sort((a, b) => a.service.localeCompare(b.service));
-  return { daemon: 'up', containers, error: null };
-}
 
 // ── Hermes gateway state file ──
 
@@ -365,98 +327,6 @@ export function claudeMem(ctx: Ctx, r: HttpResult): ServiceCheck {
   return s;
 }
 
-const runtimeName: Record<ModelRuntime['id'], string> = { llmster: 'llmster', lmstudio: 'LM Studio', ollama: 'Ollama' };
-
-/** The local runtime(s) Honcho's LLM clients use (from its .env), or the last known one labelled as an assumption. */
-function honchoLlmTargets(deps: HonchoLlmDeps): { targets: HonchoLlmTarget[]; assumed: boolean } {
-  if (deps.source) return { targets: deps.targets, assumed: false };
-  return { targets: [{ hostPort: 'host.docker.internal:1234', runtime: 'lmstudio', local: true, roles: [] }], assumed: true };
-}
-
-/** "host.docker.internal:1234" when Honcho (per its .env) uses this runtime, else null. */
-export function honchoUses(deps: HonchoLlmDeps, id: ModelRuntime['id']): string | null {
-  return deps.targets.find((t) => t.runtime === id)?.hostPort ?? null;
-}
-
-export function honcho(ctx: Ctx, r: HttpResult, docker: DockerResult, runtimes: ModelRuntime[], deps: HonchoLlmDeps): ServiceCheck {
-  const s = base('honcho', 'Honcho', 'memory · docker', true);
-  s.launchAgents = agents(ctx, 'docker');
-  let port = 8000;
-  let pathName = '/health';
-  try {
-    const u = new URL(HONCHO_URL);
-    port = Number(u.port) || (u.protocol === 'https:' ? 443 : 80);
-    pathName = `${u.pathname.replace(/\/$/, '')}/health`;
-  } catch {
-    // keep defaults
-  }
-  http(s, ctx, port, pathName, r);
-  s.process = null; // the port belongs to Docker's port-forwarder, not Honcho
-  s.containers = docker.containers;
-  const running = docker.containers.filter((c) => c.state === 'running');
-  const unhealthy = docker.containers.filter((c) => c.state !== 'running' || c.health === 'unhealthy');
-
-  // LLM dependency: only a runtime named by Honcho's own config can make it degraded.
-  const { targets, assumed } = honchoLlmTargets(deps);
-  const rt = (id: ModelRuntime['id'] | null) => (id ? runtimes.find((x) => x.id === id) : undefined);
-  const downDeps = assumed ? [] : targets.filter((t) => t.runtime && rt(t.runtime)?.status !== 'up');
-
-  const j = obj(r.json);
-  if (r.ok && str(j.status) === 'ok') {
-    const dockerBad = docker.daemon === 'error';
-    s.status = (docker.daemon === 'up' && unhealthy.length) || downDeps.length || dockerBad ? 'degraded' : 'up';
-    if (downDeps.length && !unhealthy.length && !dockerBad) s.blockedBy = downDeps[0].runtime ?? undefined;
-    const parts = [downDeps.length ? 'API ok, LLM backend down' : dockerBad ? 'API ok, Docker not responding' : 'ok'];
-    if (docker.containers.length) parts.push(`${running.length}/${docker.containers.length} containers running`);
-    s.summary = parts.join(' · ');
-  } else if (r.reachable) {
-    s.status = 'degraded';
-    s.summary = `answered ${r.status}`;
-  } else {
-    s.status = 'down';
-    s.summary = docker.daemon === 'down' ? 'Docker engine not running' : docker.daemon === 'error' ? `Docker not responding (${docker.error})` : (r.error ?? 'not answering');
-  }
-  s.facts.push({
-    label: 'Docker',
-    value: docker.daemon === 'up' ? 'engine running' : docker.daemon === 'down' ? 'engine not running' : docker.daemon === 'error' ? `not responding · ${docker.error}` : 'CLI not found',
-    tone: docker.daemon === 'up' ? 'ok' : docker.daemon === 'error' && r.ok ? 'warn' : 'critical',
-  });
-  if (docker.daemon === 'up') {
-    s.facts.push({
-      label: 'containers',
-      value: docker.containers.length ? `${running.length}/${docker.containers.length} running${unhealthy.length ? ` · ${unhealthy.length} need attention` : ''}` : 'none found for compose project "honcho"',
-      tone: !docker.containers.length || unhealthy.length ? 'warn' : 'ok',
-    });
-  }
-  if (docker.error) s.notes.push(`docker: ${docker.error}`);
-  if (docker.daemon === 'error') s.notes.push('Container state is unknown while the Docker CLI fails — Docker Desktop may be hung (restart it from its menu-bar icon).');
-
-  for (const t of targets) {
-    const x = rt(t.runtime);
-    const name = t.runtime ? `${runtimeName[t.runtime]} :${t.hostPort.split(':').pop()}` : t.hostPort;
-    s.facts.push({
-      label: assumed ? 'LLM (assumed)' : t.roles.length && targets.length > 1 ? `LLM · ${t.roles.join(', ')}` : 'LLM',
-      value: x ? `${name} — ${x.status}` : t.local ? `${name} — not probed` : `${name} — remote, not probed`,
-      tone: x ? (x.status === 'up' ? 'ok' : assumed ? 'warn' : 'critical') : 'muted',
-    });
-  }
-  if (!targets.length) s.facts.push({ label: 'LLM', value: 'no *_BASE_URL in .env — config.toml / defaults apply (not checked)', tone: 'muted' });
-  if (assumed) s.notes.push(`${deps.error ?? 'Honcho .env not read'} — LLM endpoint assumed to be :1234 (last known); not used for status.`);
-  for (const t of downDeps) {
-    const who = t.roles.length ? `${t.roles.join(', ')} model${t.roles.length === 1 ? ' points' : 's point'}` : 'models point';
-    s.notes.unshift(`Its ${who} at ${t.hostPort} (${t.runtime ? runtimeName[t.runtime] : t.hostPort}, per ${deps.source}), which is not answering — new memory isn't being derived.`);
-  }
-  s.command =
-    docker.daemon === 'down'
-      ? {
-          label: 'Start Docker',
-          command: 'open -a Docker',
-          note: `Docker Desktop may ask for admin authorization (privileged port mapping) before the engine starts. Then: ${HONCHO_START_COMMAND}`,
-        }
-      : { label: 'Start command', command: HONCHO_START_COMMAND };
-  return s;
-}
-
 export function hermes(ctx: Ctx, st: HermesState, r: HttpResult | null, port: number): ServiceCheck {
   const s = base('hermes', 'Hermes gateway', 'agent gateway', true);
   s.launchAgents = agents(ctx, 'hermes');
@@ -508,9 +378,8 @@ export function hermes(ctx: Ctx, st: HermesState, r: HttpResult | null, port: nu
   return s;
 }
 
-export function ollama(ctx: Ctx, p: RuntimeProbe, deps: HonchoLlmDeps): ServiceCheck {
-  const used = honchoUses(deps, 'ollama');
-  const s = base('ollama', 'Ollama', 'local models', Boolean(used));
+export function ollama(ctx: Ctx, p: RuntimeProbe): ServiceCheck {
+  const s = base('ollama', 'Ollama', 'local models', false);
   s.launchAgents = agents(ctx, 'ollama');
   http(s, ctx, p.runtime.port, '/api/version', p.http);
   s.status = p.runtime.status;
@@ -523,13 +392,12 @@ export function ollama(ctx: Ctx, p: RuntimeProbe, deps: HonchoLlmDeps): ServiceC
   s.facts.push({ label: 'installed', value: `${p.runtime.available.length + n} local${cloud.length ? ` · ${cloud.length} cloud` : ''}` });
   if (cloudInUse.length) s.facts.push({ label: 'cloud in use', value: cloudInUse.map((m) => m.id).join(', '), tone: 'muted' });
   if (cloud.length) s.notes.push(`${cloud.length} cloud model${cloud.length > 1 ? 's run' : ' runs'} on ${cloud[0].remoteHost ?? 'ollama.com'} — no local disk or memory.`);
-  if (used) s.facts.push({ label: 'used by', value: `Honcho (${used})` });
   if (s.status !== 'down' && !n) s.notes.push('No model resident — the first request (e.g. ltm-ingest summaries) pays the load time.');
   s.command = { label: 'Start command', command: 'open -a Ollama' };
   return s;
 }
 
-export function lmStudioService(ctx: Ctx, p: RuntimeProbe, sibling: RuntimeProbe, deps: HonchoLlmDeps): ServiceCheck {
+export function lmStudioService(ctx: Ctx, p: RuntimeProbe, sibling: RuntimeProbe): ServiceCheck {
   const isLlmster = p.runtime.id === 'llmster';
   // Optional: Ollama serves every local model, so LM Studio / llmster being off is never a fault.
   const s = base(p.runtime.id, isLlmster ? 'llmster (headless LM Studio)' : 'LM Studio API', 'local models', false);
@@ -544,8 +412,6 @@ export function lmStudioService(ctx: Ctx, p: RuntimeProbe, sibling: RuntimeProbe
   if (owner) s.facts.push({ label: 'served by', value: owner });
   s.facts.push({ label: 'models', value: `${n} loaded · ${p.runtime.available.length + n} available` });
   const siblingOwner = ctx.listeners.get(sibling.runtime.port)?.name ?? null;
-  const used = honchoUses(deps, p.runtime.id);
-  if (used) s.facts.push({ label: 'used by', value: `Honcho (${used})` });
   if (isLlmster) {
     // llmster and the LM Studio app share :1234 and can't run at once; the port's owner says which one is live.
     if (s.status !== 'down' && owner && owner !== 'llmster') {

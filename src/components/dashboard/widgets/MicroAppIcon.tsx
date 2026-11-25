@@ -6,7 +6,6 @@ const GLYPHS: Record<MicroAppItem['iconType'], string[]> = {
   // eye (screen memory)
   ltm: ['0000000', '0011100', '0100010', '1001001', '0100010', '0011100', '0000000'],
   // linked memory nodes
-  honcho: ['1000001', '0100010', '0011100', '0010100', '0011100', '0100010', '1000001'],
   // ringed constellation
   research: ['0011100', '0100010', '1000001', '1010101', '1000001', '0100010', '0011100'],
   // checklist

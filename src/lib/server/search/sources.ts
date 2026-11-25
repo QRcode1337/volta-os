@@ -1,7 +1,6 @@
 import 'server-only';
-import { HonchoApiError, HonchoOfflineError, listPeers, listSessions, listWorkspaces, searchWorkspace } from '../honcho';
 import { getCaptures, listCaptures } from '../ltm';
-import { breaker, cached } from '../sources/cache';
+import { cached } from '../sources/cache';
 import { CLAUDE_MEM_URL } from '../sources/claude-mem';
 import { getMcpServers } from '../sources/mcp';
 import { getNotionPages } from '../sources/notion';
@@ -9,7 +8,7 @@ import { getRoutines } from '../sources/routines';
 import { getSkills } from '../sources/skills';
 import { searchNotes } from './notes-index';
 import { redactSecrets } from '../redact';
-import { SourceTimeout, allTermsIn, makeSnippet, makeTitle, nameScore, withTimeout, type ParsedQuery } from './text';
+import { allTermsIn, makeSnippet, makeTitle, nameScore, type ParsedQuery } from './text';
 import type { SearchHit, SearchSourceId, SearchSourceState } from './types';
 
 // One read-only search function per memory source. Each returns hits already masked and highlighted.
@@ -127,131 +126,6 @@ export async function searchClaudeMem({ pq, limit, signal }: SourceContext): Pro
     hits: [...obs, ...sessions].slice(0, limit),
     total: null,
     note: 'Semantic search by the claude-mem worker: hits are related by meaning and may not contain your words (prompts not included)',
-  };
-}
-
-// ───────── Honcho ─────────
-
-interface HonchoIds {
-  workspace: string;
-  peers: { id: string; created_at: string }[];
-  sessions: { id: string; created_at: string; active: boolean }[];
-  peersTotal: number;
-  sessionsTotal: number;
-}
-
-/** Peer + session ids per workspace (first 100 of each), cached 5 min. */
-const honchoIds = () =>
-  cached('search:honcho-ids', 5 * 60_000, async (): Promise<HonchoIds[]> => {
-    const ws = (await listWorkspaces(1, 100)).items;
-    return Promise.all(
-      ws.map(async (w) => {
-        const [peers, sessions] = await Promise.all([listPeers(w.id, 1, 100), listSessions(w.id, 1, 100)]);
-        return {
-          workspace: w.id,
-          peers: peers.items.map((p) => ({ id: p.id, created_at: p.created_at })),
-          sessions: sessions.items.map((s) => ({ id: s.id, created_at: s.created_at, active: s.is_active })),
-          peersTotal: peers.total,
-          sessionsTotal: sessions.total,
-        };
-      }),
-    );
-  });
-
-/** Message search that just failed upstream is not retried for 5 min (each attempt costs an embedding call). */
-const messageSearch = breaker('search:honcho-messages', { failures: 1, coolMs: 5 * 60_000 });
-
-const honchoHref = (w: string, p: Record<string, string>) => `/apps/honcho?${new URLSearchParams({ w, ...p }).toString()}`;
-
-export async function searchHoncho({ pq, limit }: SourceContext, semanticOk: boolean): Promise<SourceOutput> {
-  let idx: HonchoIds[];
-  try {
-    idx = await honchoIds();
-  } catch (err) {
-    if (err instanceof HonchoOfflineError) throw new SourceOffline(err.message);
-    throw err;
-  }
-  const hits: SearchHit[] = [];
-  const problems: string[] = [];
-
-  // Message search (Honcho's own /search; embedding-backed), one call per workspace, under its own budget so
-  // the id matches below still return when it is slow.
-  const messageRuns = semanticOk
-    ? idx.map(async ({ workspace }) => {
-        const open = messageSearch.state(workspace);
-        if (open.open) {
-          problems.push(`${workspace}: ${open.reason} — retry in ${Math.ceil(open.retryInMs / 60_000)}m`);
-          return;
-        }
-        try {
-          const msgs = await withTimeout(searchWorkspace(workspace, pq.q, limit), 2_000);
-          messageSearch.ok(workspace);
-          for (const m of msgs)
-            hits.push(
-              hit('honcho', `msg:${workspace}:${m.id}`, pq, {
-                title: `${m.peer_id} · ${m.session_id}`,
-                text: m.content,
-                when: m.created_at,
-                // HonchoApp deep link: opens the thread around the message and highlights the query.
-                href: honchoHref(workspace, { tab: 'sessions', session: m.session_id, message: m.id, at: m.created_at, q: pq.q }),
-                external: false,
-                secondary: null,
-                meta: [workspace, 'message'],
-              }),
-            );
-        } catch (err) {
-          if (err instanceof SourceTimeout) problems.push(`${workspace}: message search timed out`);
-          else if (err instanceof HonchoApiError) {
-            const reason = `message search failed (HTTP ${err.status})`;
-            messageSearch.fail(workspace, reason);
-            problems.push(`${workspace}: ${reason}`);
-          } else problems.push(`${workspace}: ${(err as Error).message}`);
-        }
-      })
-    : [];
-
-  // Peer / session ids that contain every term.
-  const idHits: SearchHit[] = [];
-  for (const w of idx) {
-    for (const p of w.peers)
-      if (allTermsIn(pq.terms, p.id.toLowerCase()))
-        idHits.push(
-          hit('honcho', `peer:${w.workspace}:${p.id}`, pq, {
-            title: p.id,
-            text: `Peer in workspace ${w.workspace}`,
-            when: p.created_at,
-            href: honchoHref(w.workspace, { tab: 'peers', peer: p.id }),
-            external: false,
-            secondary: null,
-            meta: [w.workspace, 'peer'],
-          }),
-        );
-    for (const s of w.sessions)
-      if (allTermsIn(pq.terms, s.id.toLowerCase()))
-        idHits.push(
-          hit('honcho', `session:${w.workspace}:${s.id}`, pq, {
-            title: s.id,
-            text: `Session in workspace ${w.workspace}${s.active ? ' · active' : ''}`,
-            when: s.created_at,
-            href: honchoHref(w.workspace, { tab: 'sessions', session: s.id }),
-            external: false,
-            secondary: null,
-            meta: [w.workspace, 'session'],
-          }),
-        );
-  }
-  await Promise.all(messageRuns);
-  const capped = idx.some((w) => w.peersTotal > w.peers.length || w.sessionsTotal > w.sessions.length);
-  const notes = [
-    semanticOk ? 'Messages by Honcho search (semantic)' : 'Message search needs 3+ characters',
-    `peer/session ids by name across ${idx.length} workspace${idx.length === 1 ? '' : 's'}${capped ? ' (first 100 of each)' : ''}`,
-  ];
-  if (problems.length) notes.push(problems.join('; '));
-  return {
-    hits: [...idHits, ...hits].slice(0, limit),
-    total: null,
-    status: problems.length && semanticOk ? 'partial' : 'ok',
-    note: notes.join(' · '),
   };
 }
 

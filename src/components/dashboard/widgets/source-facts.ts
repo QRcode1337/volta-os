@@ -1,14 +1,14 @@
 // Extra facts on a Memory Sources row, read defensively.
 //
 // The base MemorySource contract is id/name/status/headline/detail/href/external/setupHint, plus the optional
-// `metrics` (SourceMetric[]: Honcho workspaces/peers/sessions, claude-mem observations/sessions/summaries,
+// `metrics` (SourceMetric[]: claude-mem observations/sessions/summaries,
 // Pieces-Vault notes / captures waiting / summarized-through id, LTM captures/apps) and `checkedAt`, both read
 // explicitly below. Any other extra field a row carries is still shown, without depending on its exact name:
 //   - number / string / boolean      → one fact ("messages 1,879")
 //   - ISO timestamp string            → a fact rendered relative to the client clock ("12m ago")
 //   - [{ label, value, tone? }]       → one fact per item (tone: ok | warn | bad)
 //   - array of primitives             → one fact, values joined with " · "
-//   - plain object                    → its fields, one level deep ("honcho messages", or just "messages" under
+//   - plain object                    → its fields, one level deep ("claude-mem sessions", or just "messages" under
 //                                       a generic container key such as `stats` / `counts` / `details`)
 // Extra-field keys that look like credentials/config (token, key, secret, password, pwd, dsn, connection string,
 // auth, cookie, env, args, headers, …) are never shown; the server's own `metrics[].label` is not name-filtered,

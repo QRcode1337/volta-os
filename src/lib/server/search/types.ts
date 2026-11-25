@@ -1,8 +1,8 @@
 // VOLTA Search contracts (GET /api/search). Types only: safe to `import type` from client components.
 
-export type SearchSourceId = 'ltm' | 'notes' | 'claude-mem' | 'honcho' | 'notion' | 'skills' | 'routines' | 'mcp';
+export type SearchSourceId = 'ltm' | 'notes' | 'claude-mem' | 'notion' | 'skills' | 'routines' | 'mcp';
 
-export const SEARCH_SOURCE_IDS: SearchSourceId[] = ['ltm', 'notes', 'claude-mem', 'honcho', 'notion', 'skills', 'routines', 'mcp'];
+export const SEARCH_SOURCE_IDS: SearchSourceId[] = ['ltm', 'notes', 'claude-mem', 'notion', 'skills', 'routines', 'mcp'];
 
 /**
  * ok = answered (possibly 0 hits) · partial = answered, but part of the source failed (see `note`) ·

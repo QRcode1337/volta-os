@@ -1,6 +1,6 @@
 // Shared (client + server) shapes for VOLTA Tasks. Pure types and helpers: no server-only imports.
 
-/** Checkbox legend of ~/.openclaw/wiki/main/actions.md: [ ] todo, [>] progress, [x] done, [!] blocked, [@] awaiting Owner. */
+/** Checkbox legend of ~/.openclaw/wiki/main/actions.md: [ ] todo, [>] progress, [x] done, [!] blocked, [@] awaiting the user. */
 export type ActionStatus = 'todo' | 'progress' | 'done' | 'blocked' | 'awaiting';
 
 export const ACTION_STATUSES: ActionStatus[] = ['awaiting', 'blocked', 'progress', 'todo', 'done'];
@@ -27,7 +27,7 @@ export interface ActionItem {
   sectionLine: number;
   /** 1-based line of the checkbox in actions.md. */
   line: number;
-  /** Who it is waiting on / who owns it: "Owner" for [@], an explicit claim for [>], otherwise "OpenClaw" (the pipeline). */
+  /** Who it is waiting on / who owns it: OWNER_NAME for [@], an explicit claim for [>], otherwise "OpenClaw" (the pipeline). */
   agent: string;
   /** Capture date: the trailing [[YYYY-MM-DD]] wikilink. */
   created: string | null;

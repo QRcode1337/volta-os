@@ -17,6 +17,6 @@ Image, video and voice generation used by VOLTA Generations, the podcast and doc
 | Runway, Replicate | Occasional video/image models | Studio presets, ad hoc |
 
 - Keys: env var **names** only, in `~/Volta-OS/.env.local` (server-side).
-- Every paid call returns a quote first; confirm above $0.50; daily cap enforced server-side. Owner's OK before spend.
+- Every paid call returns a quote first; confirm above $0.50; daily cap enforced server-side. The owner's OK before spend.
 - Outputs go to `/Volumes/Windsor/VOLTA/**`, never the SSD.
-- For The Strangest Times, Owner's own narration is preferred over TTS (VIDEO_1 decision).
+- For The Strangest Times, the owner's own narration is preferred over TTS (VIDEO_1 decision).

@@ -36,6 +36,6 @@ Every brief of 5 concepts includes exactly **1 WILDCARD** that uses no archetype
 median CTR twice becomes a new archetype row.
 
 ## Learned Preferences (RL Log)
-<!-- Appended by VOLTA Editor / Generations / Recos. Newest last. Entries dated before 2026-10-28 came from the template sample project ("Claude 5.5 Agentic OS" master cut) — treat them as generic motion/pacing defaults, not Owner-specific taste. -->
+<!-- Appended by VOLTA Editor / Generations / Recos. Newest last. Entries dated before 2026-10-28 came from the template sample project ("Claude 5.5 Agentic OS" master cut) — treat them as generic motion/pacing defaults, not the owner-specific taste. -->
 - 2026-10-12 · Prefer real dashboard screenshots over mockups; mockups lost 3 of 3 A/B tests.
 - 2026-10-21 · Tag text in Outfit 700, not Doto, when there is also a face in frame.

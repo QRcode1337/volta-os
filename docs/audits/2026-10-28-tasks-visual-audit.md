@@ -7,7 +7,7 @@ Captured live on 2026-10-28 at 1440×900 (board + detail drawer) and 375×812 (p
 **Summary:** The board reads as a coherent part of VOLTA (mono labels, warm neutrals, orange brand), and the Awaiting column correctly owns the eye. It is let down by a stale "read-only" header that now contradicts the drawer, a muted-text token that fails AA everywhere it's used, an ad-hoc type scale of 9 sizes under 13px, and accent colors that mean two things at once.
 
 ## Squint Test Results
-- **Primary focus:** The Awaiting Owner column (orange border, orange header, 13 orange STALE badges). Correct target, but every card in it is equally loud, so no single card stands out.
+- **Primary focus:** The Awaiting the owner column (orange border, orange header, 13 orange STALE badges). Correct target, but every card in it is equally loud, so no single card stands out.
 - **Reading order:** Clear left→right on desktop. On the phone, the header and filters take 252px of the 756px above the tab bar (33%) before the first card.
 - **Visual noise:** Medium on the board, medium-high in the drawer's Act panel (three accent hues in one box).
 
@@ -56,7 +56,7 @@ Captured live on 2026-10-28 at 1440×900 (board + detail drawer) and 375×812 (p
 | Element | Foreground | Background | Ratio | Pass AA |
 |---|---|---|---|---|
 | Card body text | #F5F2EB | #1C1B19 | ~15:1 | Yes |
-| Secondary text / chips ("Owner", "All agents") | #A39E93 | #1C1B19 | 6.4:1 | Yes |
+| Secondary text / chips ("the owner", "All agents") | #A39E93 | #1C1B19 | 6.4:1 | Yes |
 | Muted: ages, `L21`, subtitle, field labels | #6E6A61 | #141413 | 3.4:1 | **No** |
 | Muted on card/awaiting tint | #6E6A61 | ~#1C1B19 | 3.2:1 | **No** |
 | Awaiting header / STALE badge | #FF5500 | ~#1C1B19 | 5.3:1 | Yes |

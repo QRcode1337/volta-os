@@ -15,8 +15,8 @@
 - Standing · Never advance pipeline state on backend failure (Voltamachine Stage A rule). · ErisMorn MEMORY
 - Standing · Use `/Volumes/Voltamachina` for cache offload, not `/Volumes/FLIP`. · ErisMorn MEMORY
 - Standing · Failing MCP entries are deleted, not debugged. · MY-RULES
-- 2026-10-28 · Timezone is America/New_York. · Owner
-- 2026-10-28 · Top business priority: first paying clients for EPSILON LLC (AI optimization + digital marketing). · Owner
-- 2026-10-28 · The Strangest Times YouTube goal: ad revenue and sponsors. · Owner
-- 2026-10-28 · ARGUS (argusweb.bond) is active. · Owner
-- 2026-10-28 · Workspace template content (Jay E / RoboNuggets) replaced with Owner's; Community department removed; Research and Agent fleet added. · Owner (approved swap)
+- 2026-10-28 · Timezone is America/New_York. · the owner
+- 2026-10-28 · Top business priority: first paying clients for EPSILON LLC (AI optimization + digital marketing). · the owner
+- 2026-10-28 · The Strangest Times YouTube goal: ad revenue and sponsors. · the owner
+- 2026-10-28 · ARGUS (argusweb.bond) is active. · the owner
+- 2026-10-28 · Workspace template content (Jay E / RoboNuggets) replaced with the owner's; Community department removed; Research and Agent fleet added. · the owner (approved swap)

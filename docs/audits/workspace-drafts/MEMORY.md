@@ -5,7 +5,7 @@
 > Cards below are seeded from real files that exist today; paths outside `./workspace` are absolute or `~`-relative.
 
 ## Context
-- 2026-10-28 · `context/profile.md` · Who Owner is, timezone, working rules (TODO fields marked)
+- 2026-10-28 · `context/profile.md` · Who the owner is, timezone, working rules (TODO fields marked)
 - 2026-10-28 · `context/priorities.md` · Current priorities from OpenClaw actions.md and VOLTA HANDOFF
 - 2026-10-28 · `context/decisions.md` · Permanent decisions (billing, memory layer, storage, CASCADE archived)
 - 2026-10-28 · `context/glossary.md` · Names: ErisMorn, ARGUS, EPSILON, JEV, Windsor, GRIMIORE, VANTA VECTOR…
@@ -31,7 +31,7 @@
 - 2026-10-25 · `~/Volta-OS/docs/HANDOFF.md` · VOLTA run/rules/next-up handoff
 
 ## Ventures
-- 2026-10-28 · `departments/business.md` · Epsilon LLC, ARGUS, EPSILON positioning (TODO: Owner to confirm scope)
+- 2026-10-28 · `departments/business.md` · Epsilon LLC, ARGUS, EPSILON positioning (TODO: the owner to confirm scope)
 
 ## Personal
 - 2026-10-28 · Notion "Dreams", "My Life Wiki" · Pinned in Launchpad; read-only via VOLTA Notion API

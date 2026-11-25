@@ -4,7 +4,7 @@
 > `CLAUDE.md` is the source of truth. If they disagree, follow `CLAUDE.md` and add a drift card to `MEMORY.md`.
 
 ## Who you are working for
-the owner · EPSILON LLC (epsilonsec.ai) · America/New_York. Designer, filmmaker and software builder running a personal
+Owner: EPSILON LLC (epsilonsec.ai) · America/New_York. Designer, filmmaker and software builder running a personal
 agentic OS (VOLTA) over his memory systems, research corpus, video tools and agent fleet. See `context/profile.md`.
 **Top priority:** first paying clients for EPSILON's AI optimization + digital marketing offer (`business/epsilon.md`).
 **Second:** The Strangest Times YouTube channel to ad revenue and sponsors (`content/channels.md`).
@@ -41,7 +41,7 @@ Generations Promote, Recos and `/calibrate` may append to a `## Learned Preferen
 2. No secrets in files. Env var names at most.
 3. VOLTA bridge writes stay inside `./workspace`, `config/`, or `/Volumes/Windsor/VOLTA/**`.
 4. No API billing for LLM text (OmniRoute or local model). Paid media needs a quote and an OK.
-5. Drafts only for any outreach or social post; nothing is sent or posted without Owner saying "send".
+5. Drafts only for any outreach or social post; nothing is sent or posted without the owner saying "send".
 6. No invented numbers, clients or testimonials.
 7. On compaction, follow `CLAUDE.md` §6 exactly.
 8. Every artifact or decision → one index card line in `MEMORY.md`.

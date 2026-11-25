@@ -1,6 +1,6 @@
 # Venture and build portfolio
 
-> Everything Owner has built or run besides EPSILON's client work and ARGUS, one line each. Status as of the latest source date.
+> Everything the owner has built or run besides EPSILON's client work and ARGUS, one line each. Status as of the latest source date.
 > Sources: P = Pieces-Vault dossiers (machine-written, low reliability), CM = claude-mem, N = Notion, EM = `~/ErisMorn/MEMORY.md`.
 > Use this when pitching ("what have you built?") — verify a line before quoting it publicly.
 
@@ -26,4 +26,4 @@
 | universal-consciousness-p1 | AI documentary short | xAI images, ElevenLabs | → 2026-09-30 | Complete | CM |
 | vedacycle | Kids' interactive question book | — | — | Live on Vercel | N, P |
 | Spooky Nerds | Planned digital-products brand (prompt packs, templates) | — | — | Idea | N (1 src) |
-| automaker | — | — | — | TODO Owner | — |
+| automaker | — | — | — | TODO owner | — |

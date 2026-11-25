@@ -1,3 +1,4 @@
+import { OWNER_NAME } from '@/lib/owner';
 import 'server-only';
 // Reads the OpenClaw action pipeline (~/.openclaw/wiki/main/actions.md) and turns it into board items. Writes (status
 // moves and notes, the same inline edits Tier 2 makes) live in actions-write.ts.
@@ -86,7 +87,7 @@ function extractLinks(raw: string): ActionLink[] {
 }
 
 function agentFor(status: ActionStatus, text: string): string {
-  if (status === 'awaiting') return 'Owner';
+  if (status === 'awaiting') return OWNER_NAME;
   const claim = status === 'done' ? null : CLAIM_RE.exec(text);
   if (claim && claim[1].toLowerCase() !== 'agent') return claim[1];
   return DEFAULT_AGENT;

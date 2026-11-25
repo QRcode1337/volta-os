@@ -4,7 +4,7 @@
   "description": "A daily two-host briefing on AI, UAP, quantum and breakthrough computing, and cutting-edge physics, weighted toward neuromorphic computing, brain-computer interfaces, quantum memristors and photonics. Every claim is cited in the show notes.",
   "author": "VOLTA OS",
   "language": "en-us",
-  "publicBaseUrl": "https://mac-name.tailnet.ts.net:8447",
+  "publicBaseUrl": "",
   "externalFeed": {
     "url": "https://muse.ai/podcasts/feed/1261035840429864/bf5e984e-1fd3-4e47-802a-3738818c9f76"
   },

@@ -1,12 +1,12 @@
 # VOLTA OS — Agent Handoff (2026-10-25)
 
-You're picking up **VOLTA OS**: Owner's local dashboard over his whole digital life: memory systems, research corpus, creative/video tools, agent fleet. Read this whole file before touching code.
+You're picking up **VOLTA OS**: the owner's local dashboard over their whole digital life: memory systems, research corpus, creative/video tools, agent fleet. Read this whole file before touching code.
 
 ## Run & repo
 - **Location:** `~/Volta-OS` (moved out of iCloud-synced `~/Documents`). Next.js 15 App Router, TypeScript, Tailwind v4, React 19, three, d3, lucide-react.
 - **Git:** private remote https://github.com/QRcode1337/volta-os, branch `main`. Commit with clear messages and **no attribution lines**. Never commit `.env.local`.
 - **Server:** runs under LaunchAgent `com.epsilon.volta-os` (`next dev --turbopack -H 127.0.0.1 -p 50000`), log `~/Library/Logs/volta-os.log`. Restart with `launchctl kickstart -k gui/$(id -u)/com.epsilon.volta-os`. It hot-reloads, so don't run `next build` beside it. For a check build use `NEXT_DIST_DIR=.next-verify next build`, then delete `.next-verify`.
-- **iPhone access:** `tailscale serve --https=8447` → https://mac-name.tailnet.ts.net:8447. Private routes allow the tailnet host only when `Tailscale-User-Login` matches `VOLTA_TAILNET_USERS` (env in the LaunchAgent plist).
+- **iPhone access:** `tailscale serve --https=8447` → https://<mac-name>.<tailnet>.ts.net:8447. Private routes allow the tailnet host only when `Tailscale-User-Login` matches `VOLTA_TAILNET_USERS` (env in the LaunchAgent plist).
 - **Verify:** `npx tsc --noEmit -p . 2>&1 | grep -v certificate` (the certificate lines are sandbox noise). curl pages and APIs on `http://localhost:50000`.
 
 ## Hard rules

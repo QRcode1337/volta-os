@@ -1,8 +1,9 @@
 'use client';
 // "Create in Suno": a song (lyrics + style tags) or a speech clip (script + tone) -> an interactive `claude --chrome` session
-// that fills in suno.com/create in Owner's own Chrome and downloads the MP3s -> "Import from Downloads" moves them into
+// that fills in suno.com/create in the user's own Chrome and downloads the MP3s -> "Import from Downloads" moves them into
 // the Suno library folder on Windsor. Every creation spends Suno credits, so it always goes through a confirm step.
 // The local suno-api service only shows credits now; when it is down or its cookie is stale, creating still works.
+import { OWNER_NAME } from '@/lib/owner';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Check, Copy, Download, Loader2, RefreshCw, Sparkles, Terminal } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -116,7 +117,7 @@ export function SunoPanel({ onSaved, onCopy, onToast }: SunoPanelProps) {
   }, [draft]);
 
   const isSong = draft.mode === 'song';
-  const credits: SunoCredit[] = SUNO_CREDIT_CHOICES.filter((c) => c === 'Owner' || c === 'Suno' || (c === 'Seraphim of the Void' && draft.seraphim));
+  const credits: SunoCredit[] = SUNO_CREDIT_CHOICES.filter((c) => c === OWNER_NAME || c === 'Suno' || (c === 'Seraphim of the Void' && draft.seraphim));
   const ctx: SunoSaveContext = {
     mode: draft.mode,
     title: draft.title.trim(),

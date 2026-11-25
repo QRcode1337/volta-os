@@ -9,7 +9,7 @@
   (Ep 1 Discordia · Ep 2 Tyler · Ep 3 CAIMEO · Ep 4 NRO SENTIENT), EPSILON YouTube packet, playbooks.
 - **Studio presets** `~/Volta-OS/config/studio-projects.json`: Hermes Video Pipeline, Hermes Remotion Promo, OpenMontage Composer,
   Dialectics Video, Remotion Animation Workflow, TikTok Four Files, TikTok Warm Grain Grid, Universal Consciousness P1, ffmpeg Tools.
-- **Music** `~/Volta-OS/config/music.json` (VANTA VECTOR); Suno via local `suno-api` on `:3010` (waiting on Owner's cookie).
+- **Music** `~/Volta-OS/config/music.json` (VANTA VECTOR); Suno via local `suno-api` on `:3010` (waiting on the owner's cookie).
 - **Podcast** `~/Volta-OS/config/podcast.json`: VOLTA Daily Briefing, hosts Mira & Dex, output on Windsor.
 
 ## Files here
@@ -26,5 +26,5 @@ Studio render queue → VOLTA Editor review pins → "Apply & teach" RL entries 
 ## Rules
 - Claims in documentaries carry a source in the ledger; label speculation as speculation (UAP topics especially).
 - Renders and audio go to `/Volumes/Windsor/VOLTA/**`, never the SSD.
-- Every thumbnail batch: 4 corpus-aligned + 1 wildcard (keep — matches Owner's "ambitious, experimental" preference).
+- Every thumbnail batch: 4 corpus-aligned + 1 wildcard (keep — matches the owner's "ambitious, experimental" preference).
 - Paid generation needs a quote and an OK; daily budget applies.

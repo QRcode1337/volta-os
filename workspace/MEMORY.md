@@ -5,7 +5,7 @@
 > Cards below are seeded from real files that exist today; paths outside `./workspace` are absolute or `~`-relative.
 
 ## Context
-- 2026-10-28 · `context/profile.md` · Who Owner is: history, skills, socials, sources (TODOs marked)
+- 2026-10-28 · `context/profile.md` · Who the owner is: history, skills, socials, sources (TODOs marked)
 - 2026-10-28 · `context/priorities.md` · Current priorities from OpenClaw actions.md and VOLTA HANDOFF
 - 2026-10-28 · `context/decisions.md` · Permanent decisions (billing, memory layer, storage, CASCADE archived)
 - 2026-10-28 · `context/glossary.md` · Names: ErisMorn, ARGUS, EPSILON, JEV, Windsor, GRIMIORE, VANTA VECTOR…
@@ -41,7 +41,7 @@
 - 2026-10-28 · `business/ventures/portfolio.md` · Every other venture and past build
 
 ## Personal
-- 2026-10-28 · `personal/goals-2026.md` · Goals (TODO Owner to fill)
+- 2026-10-28 · `personal/goals-2026.md` · Goals (TODO owner to fill)
 - 2026-10-28 · Notion "Dreams", "My Life Wiki" · Pinned in Launchpad; read-only via VOLTA Notion API
 
 ## Drift / open

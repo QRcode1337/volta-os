@@ -4,7 +4,7 @@
 > `CLAUDE.md` is the source of truth. If they disagree, follow `CLAUDE.md` and add a drift card to `MEMORY.md`.
 
 ## Who you are working for
-Owner · Epsilon LLC · US Eastern. Builds a personal agentic OS (VOLTA) over his memory systems, research corpus,
+The owner · Epsilon LLC · US Eastern. Builds a personal agentic OS (VOLTA) over their memory systems, research corpus,
 creative/video tools and agent fleet. Projects: faceless documentary channels and Shorts, VANTA VECTOR music,
 the VOLTA Daily Briefing podcast, ARGUS geospatial intelligence, EPSILON GovCon positioning. See `context/profile.md`.
 

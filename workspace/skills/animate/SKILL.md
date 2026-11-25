@@ -42,7 +42,7 @@ title cards. Built as HyperFrames HTML compositions or Remotion scenes, rendered
 4. Register the clip in `videos/clips/README.md`.
 
 ## Learned Preferences (RL Log)
-<!-- Appended by VOLTA Editor / Generations / Recos. Newest last. Entries dated before 2026-10-28 came from the template sample project ("Claude 5.5 Agentic OS" master cut) — treat them as generic motion/pacing defaults, not Owner-specific taste. -->
+<!-- Appended by VOLTA Editor / Generations / Recos. Newest last. Entries dated before 2026-10-28 came from the template sample project ("Claude 5.5 Agentic OS" master cut) — treat them as generic motion/pacing defaults, not the owner-specific taste. -->
 - 2026-10-21 · Ring zoom transitions run at 1.5x default speed; matched node glow intensity +40%.
 - 2026-10-21 · Orb rotation slows ~30% while the voiceover says "every dot".
 

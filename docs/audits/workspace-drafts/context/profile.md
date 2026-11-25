@@ -1,10 +1,10 @@
-# Profile — Owner
+# Profile — owner
 
 > DRAFT 2026-10-28. Stable facts and working preferences. Sources: `~/.claude/CLAUDE.md`, `~/.claude-mem/MY-RULES.md`,
-> `~/ErisMorn/MEMORY.md`, VOLTA `docs/HANDOFF.md`, OpenClaw cron timezones. `TODO` = Owner must fill in or confirm.
+> `~/ErisMorn/MEMORY.md`, VOLTA `docs/HANDOFF.md`, OpenClaw cron timezones. `TODO` = the owner must fill in or confirm.
 
 ## Identity
-- Name: Owner · Org: Epsilon LLC · GitHub: `QRcode1337`
+- Name: the owner · Org: Epsilon LLC · GitHub: `QRcode1337`
 - Timezone: America/New_York <!-- TODO confirm (host clock and every OpenClaw cron use ET; the old template said Sydney) -->
 - Machine: MacBook Pro, near-full SSD; external volumes Windsor (VOLTA bulk) and Voltamachina (research, cache offload)
 - Phone/iPad reach VOLTA over Tailscale (`:8447`)
@@ -20,7 +20,7 @@
 6. **EPSILON** — GovCon capability statement and federal AI positioning (dormant per ErisMorn, active in actions.md 2026-10-28).
 - Archived: CASCADE (2026-05-29). Other repos in Launchpad: liminal_backrooms, automaker, ErisMorn. TODO: which of paperclip, PNEUMA, Orchestra OS, Kalshi bot/phantom are live?
 
-## How Owner wants agents to work
+## How the owner wants agents to work
 - Evidence over assumptions; verify by opening sources; dated and in the requested format.
 - Build now, fix resource problems along the way; extend existing systems before building duplicates.
 - Find earlier work and apply it rather than asking or guessing.

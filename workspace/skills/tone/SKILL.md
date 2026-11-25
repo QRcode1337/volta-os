@@ -8,7 +8,7 @@ category: database
 
 # /tone
 
-Writing-voice database: 80% corpus-aligned phrasing, 20% wildcard. **Needs Owner's corpus:** rebuild the signature moves
+Writing-voice database: 80% corpus-aligned phrasing, 20% wildcard. **Needs the owner's corpus:** rebuild the signature moves
 from his Notion scripts (VOLTA Scripts), X @American_zero1 posts (IFTTT Sheets archive) and EPSILON copy. Until then the
 rules below are starting defaults. Apply to any prose that leaves the building.
 
@@ -33,8 +33,8 @@ rules below are starting defaults. Apply to any prose that leaves the building.
 | Business  | EPSILON outreach, proposals | No slang, no hype words, lead with the specific finding + outcome + next step. |
 | Social    | X, Telegram QUANTUM_VAULT  | Short, link-first, one line of why it matters. |
 
-## Signature moves (TODO: rebuild from Owner's corpus)
-- "Make it real, make it weird, make it work." (Owner's stated motto — Notion WhoAmI)
+## Signature moves (TODO: rebuild from the owner's corpus)
+- "Make it real, make it weird, make it work." (the owner's stated motto — Notion WhoAmI)
 - Open on the document or the finding, not on "in this video".
 - Rule of three for features, rule of one for the CTA.
 

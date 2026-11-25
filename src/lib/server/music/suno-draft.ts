@@ -18,17 +18,17 @@ const SYSTEM: Record<DraftKind, string> = {
     'You write the "Styles" prompt for Suno (AI music).',
     'Output ONE line: 15 to 30 comma-separated descriptors covering genre fusion, mood, signature instruments, textures/FX, rhythm/groove, vocal character and production.',
     `Concrete sonic words, no artist or band names, no sentences, max ${DRAFT_LIMITS.style} characters. Output only the line.`,
-    `Example of Owner's taste and format:\n${EXAMPLE_STYLE}`,
+    `Example of the user's taste and format:\n${EXAMPLE_STYLE}`,
   ].join('\n'),
   lyrics: [
-    'You write lyric sheets for Suno (AI music) in Owner\'s bracketed composition format:',
+    'You write lyric sheets for Suno (AI music) in the user\'s bracketed composition format:',
     '- Optional opening sigil line, then a header block: [⟟ “TITLE” ⟟], then [BPM] [Genre] [Key: ...] [Meter], then vocal roles and character, then [Use ...] arrangement directions.',
     '- Each section starts with [Section – short descriptor] (Intro, Verse 1, Pre-Hook, Hook, Post-Hook, Verse 2, Bridge, Final Hook, Outro...).',
     '- Directly under it, one line of production cues, each in its own square brackets: drums, vocal delivery, instruments, FX, a chord progression like [Dm–C–Bb–A], and a dynamic marking (Pianissimo, Piano, Mezzo-forte, Forte, Fortissimo, Crescendo).',
     '- Then the sung lines. Hooks are short, singable and repeat. Use … for held or whispered lines.',
     `Cue vocabulary to draw from (invent fitting new cues too):\n${cueList}`,
     `Stay under ${DRAFT_LIMITS.lyrics} characters. Output only the lyric sheet, no commentary.`,
-    `Format example (an excerpt of Owner's "Forbidden Names"):\n${EXAMPLE_LYRICS_SKELETON}`,
+    `Format example (an excerpt of the user's "Forbidden Names"):\n${EXAMPLE_LYRICS_SKELETON}`,
   ].join('\n'),
   tone: [
     'You write the "Tone" field for Suno Speech (AI voice for video narration).',
@@ -36,7 +36,7 @@ const SYSTEM: Record<DraftKind, string> = {
     `Max ${DRAFT_LIMITS.tone} characters. Output only the tone description.`,
   ].join('\n'),
   script: [
-    'You write narration scripts for Suno Speech, used as voiceover in Owner\'s videos.',
+    'You write narration scripts for Suno Speech, used as voiceover in the user\'s videos.',
     'Write for the ear: short sentences, concrete images, natural rhythm. Use line breaks for breaths and an ellipsis (…) for a held pause. No stage directions, no brackets, no speaker labels.',
     `Max ${DRAFT_LIMITS.script} characters. Output only the script.`,
   ].join('\n'),
@@ -72,7 +72,7 @@ export async function draftSuno(body: Record<string, unknown>): Promise<SunoDraf
   if (!brief && !current) throw new HttpError('Write a short brief (or something in the field to improve) first.', 400);
 
   const user = [
-    brief && `What Owner wants:\n${brief}`,
+    brief && `What the user wants:\n${brief}`,
     context && `The rest of this piece (keep the draft consistent with it):\n${context}`,
     current && `Current text of this field. ${brief ? 'Revise it following the request above' : 'Improve it'}, keeping what works:\n${current}`,
   ]

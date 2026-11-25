@@ -95,7 +95,7 @@ export function buildAgentPrompt(items: Reco[], weekLabel: string, now: Date): s
   const lines: string[] = [
     `# VOLTA Recos: weekly fix list (${weekLabel})`,
     '',
-    `You are Claude Code on Owner's Mac. Work through the ${items.length} item${items.length === 1 ? '' : 's'} below **in order**. Every item comes from a live signal (Notion, launchd/OpenClaw, VOLTA Systems, memory sources); its source link is given so you can re-check it.`,
+    `You are Claude Code on the user's Mac. Work through the ${items.length} item${items.length === 1 ? '' : 's'} below **in order**. Every item comes from a live signal (Notion, launchd/OpenClaw, VOLTA Systems, memory sources); its source link is given so you can re-check it.`,
     '',
     '## Ground rules',
     ...[...AGENT_GROUND_RULES, ...RECOS_RULES].map((r) => `- ${r}`),

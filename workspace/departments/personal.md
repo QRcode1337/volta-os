@@ -8,5 +8,5 @@
 - Notion **Dreams** and **My Life Wiki** (pinned in Launchpad; read-only via VOLTA `/api/notion/*`). Don't copy their content here.
 
 ## Rules
-- Read-only for agents unless Owner asks for an edit.
+- Read-only for agents unless the owner asks for an edit.
 - No personal data in prompts sent to paid or third-party APIs.

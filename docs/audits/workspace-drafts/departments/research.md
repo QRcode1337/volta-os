@@ -24,4 +24,4 @@
 
 ## Rules
 - Open the source before citing it; date every claim; separate "verified", "contested", "speculative".
-- Corpus is read-only. Indexes, embeddings and dossiers go to Windsor. Hydration of iCloud files needs Owner's OK and a disk cap.
+- Corpus is read-only. Indexes, embeddings and dossiers go to Windsor. Hydration of iCloud files needs the owner's OK and a disk cap.

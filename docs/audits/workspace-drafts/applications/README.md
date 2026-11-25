@@ -28,9 +28,9 @@
 ## MCP (preload context every session — audit usage)
 User: blender, chrome-devtools, hexstrike-ai, heygen (needs auth), MCP_DOCKER, pieces-vault-memory, rea, stitch, unvolta_ltm.
 Project: aperture, cmem, exa, jev. Plugin: mcp-search (claude-mem), notion, playwright, supermemory.
-**Failing on 2026-10-28** (delete per Owner's rule, or fix if still wanted): agent-cards (401), auggie (binary missing),
+**Failing on 2026-10-28** (delete per the owner's rule, or fix if still wanted): agent-cards (401), auggie (binary missing),
 funes (not on PATH), jetbrains (refused), my-pieces-memory (refused; Pieces OS was shut down 2026-10-15).
 
 ## Template connectors this replaces
 cli-aws, cli-premiere, api-mfp, mcp-slack, mcp-excalidraw → remove (no evidence of use).
-mcp-gmail, mcp-gcal → TODO Owner: are email/calendar in scope for agents? If yes, keep with "drafts only".
+mcp-gmail, mcp-gcal → TODO owner: are email/calendar in scope for agents? If yes, keep with "drafts only".

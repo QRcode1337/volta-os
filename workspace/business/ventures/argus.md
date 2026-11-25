@@ -1,6 +1,6 @@
 # ARGUS — venture note
 
-> argusweb.bond · **active** (Owner, 2026-10-28). `[1 src]` = single source.
+> argusweb.bond · **active** (the owner, 2026-10-28). `[1 src]` = single source.
 
 | Field | Value |
 |---|---|
@@ -9,7 +9,7 @@
 | Repo | `QRcode1337/argus` (public; created ~2026-02-27; last push 2026-10-18; ~20 open issues) [Pieces, claude-mem] |
 | Stack | Cesium globe, Next.js/JS front end, FastAPI, PostGIS, Docker/Nginx; DigitalOcean VPS + Vercel + Cloudflare Workers; LLM options Gemini / Ollama / RAG; Rust "Phantom" anomaly sidecar [Pieces, claude-mem] |
 | Data feeds mentioned | GDELT digests, OpenSky flights, satellite orbits, NASA FIRMS hotspots, "Fly To" coordinates, ThreatRadar [Pieces, claude-mem, Notion Daily Reports Apr–May 2026] |
-| Users | None recorded. TODO Owner |
+| Users | None recorded. TODO owner |
 | On the EPSILON site | Listed as a free, open-source path [1 src: Notion Ledger, 2026-10-27] |
 
 ## Timeline
@@ -21,11 +21,11 @@
 - Eval planning: `~/.openclaw/wiki/main/concepts/argus-evaluation-planning.md` · OpenClaw ARGUS health job · dashboard repo `~/Documents/PROJECTS/argus-pneuma`.
 
 ## Role in the business
-- Credibility asset for EPSILON (shows research, data engineering and AI depth). TODO Owner: client demo, separate product, or open-source portfolio piece?
+- Credibility asset for EPSILON (shows research, data engineering and AI depth). TODO owner: client demo, separate product, or open-source portfolio piece?
 
 ## Conflicts
 - Last activity: Pieces says 2026-08-20 but its coverage stops ~2026-10-06; claude-mem shows a push on 2026-10-18 (use claude-mem).
 
 ## Sources
-Owner (2026-10-28) · Notion "Who Am I" (2026-10-15), portfolio page, Daily Reports (Apr–May 2026), Ledger Status Board (2026-10-27) ·
+The owner (2026-10-28) · Notion "Who Am I" (2026-10-15), portfolio page, Daily Reports (Apr–May 2026), Ledger Status Board (2026-10-27) ·
 Pieces-Vault dossiers: ARGUS, PNEUMA, Zerve deploy (2026-02 → 06) · claude-mem: Argus repo metadata and site check (2026-10-18/21) · OpenClaw `actions.md` (2026-10-28).

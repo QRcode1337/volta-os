@@ -1,4 +1,6 @@
-// Shared (client + server) shapes for the "Create in Suno" panel. No runtime imports so both sides can use it.
+// Shared (client + server) shapes for the "Create in Suno" panel. Its only runtime import (lib/owner) is safe on both sides.
+import { OWNER_NAME } from '@/lib/owner';
+
 
 /** Env vars the local suno-api service needs before it can read credits. */
 export type SunoMissing = 'SUNO_COOKIE';
@@ -40,8 +42,9 @@ export interface SunoStatus {
   windsorMounted: boolean;
 }
 
-export type SunoCredit = 'Owner' | 'Suno' | 'Seraphim of the Void';
-export const SUNO_CREDIT_CHOICES: SunoCredit[] = ['Owner', 'Suno', 'Seraphim of the Void'];
+/** Credit names: the owner (OWNER_NAME), Suno, and optionally Seraphim of the Void. */
+export type SunoCredit = string;
+export const SUNO_CREDIT_CHOICES: SunoCredit[] = [OWNER_NAME, 'Suno', 'Seraphim of the Void'];
 
 /** Suno's Create page tabs: Songs, Speech and Sounds. */
 export type SunoMode = 'song' | 'speech' | 'sound';
@@ -75,7 +78,7 @@ export interface SunoCreateBody {
 
 export interface SunoDraftBody {
   kind: 'style' | 'lyrics' | 'tone' | 'script' | 'sound';
-  /** What Owner wants, in his words. */
+  /** What the user wants, in their words. */
   brief: string;
   /** The field's current text, to revise rather than start over. */
   current: string;

@@ -9,7 +9,7 @@
 - **Voltamachine** Stage A summaries and syntheses; graphify threads (many are iCloud placeholders: never read, offer `brctl download`).
 - **OpenClaw wiki** `~/.openclaw/wiki/main/` — concepts (ARGUS eval planning, knowledge extraction), syntheses, reports.
 - **Signals**: Sentinel (07/13/19 ET), Scout (11:30), Curator (18:45), Social Monitor (Moltbook/X), Discord archive,
-  Quantum_VAULT Telegram archive (Owner's channel t.me/QuantumVault) → all surface in VOLTA Feeds.
+  Quantum_VAULT Telegram archive (the owner's channel t.me/QuantumVault) → all surface in VOLTA Feeds.
 - **X likes capture**: IFTTT saves @American_zero1 likes to Google Docs and Evernote (`applications/ifttt.md`) — a research inbox.
 - **Podcast topics** (`config/podcast.json`): neuromorphic computing, BCIs, quantum memristors, photonics, AI,
   quantum/breakthrough computing, cutting-edge physics, UAP.
@@ -24,4 +24,4 @@
 
 ## Rules
 - Open the source before citing it; date every claim; separate "verified", "contested", "speculative".
-- Corpus is read-only. Indexes, embeddings and dossiers go to Windsor. Hydration of iCloud files needs Owner's OK and a disk cap.
+- Corpus is read-only. Indexes, embeddings and dossiers go to Windsor. Hydration of iCloud files needs the owner's OK and a disk cap.

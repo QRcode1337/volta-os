@@ -68,4 +68,4 @@
 | P6 | **Skill teacher** — Apply & teach writes to the live `~/.claude/skills/<skill>` (with diff + confirm) instead of a workspace copy; map /cut→`documentary-video-editing`, /animate→`hyperframes-animation`/`animated-documentary-motion` | `apply-feedback/route.ts` notes it only writes the copy | Editor + Generations |
 | P7 | **Dreams** journal view | Notion "Dreams" pinned; `/api/notion/dreams` exists, only used in the Honcho rail | new app or Honcho tab |
 | P8 | **Research assistant** (phase 3: cited answers over the corpus) | HANDOFF #4 | Research |
-| P9 | **Ventures board** (ARGUS/EPSILON status, deadlines) — only if Owner confirms ventures are active | actions.md 2026-10-28 positioning items | Launchpad tab |
+| P9 | **Ventures board** (ARGUS/EPSILON status, deadlines) — only if the owner confirms ventures are active | actions.md 2026-10-28 positioning items | Launchpad tab |

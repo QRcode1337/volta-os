@@ -63,7 +63,7 @@ tail of `~/Library/Logs/volta-os.log`. Nothing was POSTed and no fix, run or ref
 ## Tasks — working (read-only by design)
 
 **Evidence**
-- `GET /apps/tasks` 200. `GET /api/actions` 200 (39 KB): 78 items. Awaiting 19 (all owned by "Owner"), blocked 3, todo 5, done 51, progress 0. Oldest open item is 31 days old. Source `~/.openclaw/wiki/main/actions.md`, modified 2026-10-27 11:30Z. `GET /api/actions?counts=1` 200 (411 B).
+- `GET /apps/tasks` 200. `GET /api/actions` 200 (39 KB): 78 items. Awaiting 19 (all owned by "the owner"), blocked 3, todo 5, done 51, progress 0. Oldest open item is 31 days old. Source `~/.openclaw/wiki/main/actions.md`, modified 2026-10-27 11:30Z. `GET /api/actions?counts=1` 200 (411 B).
 - Filters (search, agent, section, stale-after-N-days persisted in localStorage), polling, an error banner that keeps the last good data, and an `available:false` banner (`TasksApp.tsx:260-271`) all exist.
 
 **Broken / missing**

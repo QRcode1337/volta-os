@@ -1,3 +1,4 @@
+import { OWNER_NAME } from '@/lib/owner';
 import 'server-only';
 // Acting on the OpenClaw action pipeline from VOLTA Tasks. actions.md's own legend says "Tier 2 updates status
 // inline", so VOLTA makes the same edits a person would: flip one item's [marker], bump its (YYYY-MM-DD) date, or add
@@ -23,7 +24,7 @@ const KEEP_BACKUPS = 30;
 const MAX_NOTE = 1_000;
 
 const MARKER: Record<ActionStatus, string> = { todo: ' ', progress: '>', done: 'x', blocked: '!', awaiting: '@' };
-const LABEL: Record<ActionStatus, string> = { todo: 'open', progress: 'in progress', done: 'done', blocked: 'blocked', awaiting: 'awaiting Owner' };
+const LABEL: Record<ActionStatus, string> = { todo: 'open', progress: 'in progress', done: 'done', blocked: 'blocked', awaiting: `awaiting ${OWNER_NAME}` };
 const ITEM_RE = /^- \[[ >xX!@]\]\s+/;
 const CREATED_RE = /\s*\[\[\d{4}-\d{2}-\d{2}\]\]\s*$/;
 const UPDATED_RE = /\s*\(\d{4}-\d{2}-\d{2}\)\s*$/;
@@ -94,7 +95,7 @@ export async function addActionNote(id: string, line: number | undefined, note: 
   // after the item and the indented note lines that belong to it
   let at = item.line;
   while (at < lines.length && /^\s+\S/.test(lines[at])) at++;
-  lines.splice(at, 0, `  - Owner (${today()}): ${text}`);
+  lines.splice(at, 0, `  - ${OWNER_NAME} (${today()}): ${text}`);
   await commit(file, lines.join('\n'), { op: 'note', id, text: item.text, note: text });
   return { ok: true };
 }
@@ -104,7 +105,7 @@ export async function actionAgentHandoff(id: string, line: number | undefined, o
   const file = await readFile();
   const item = findItem(file.content, id, line);
   const body = [
-    `You're helping Owner resolve an item from his OpenClaw action pipeline.`,
+    `You're helping the user resolve an item from their OpenClaw action pipeline.`,
     '',
     `Item (${ACTIONS_DISPLAY_PATH}, line ${item.line}, section "## ${item.section || '(none)'}", status: ${LABEL[item.status]}):`,
     `  ${item.text}`,
@@ -114,9 +115,9 @@ export async function actionAgentHandoff(id: string, line: number | undefined, o
     'What to do:',
     '1. Read the item, its notes and any linked wiki notes (wiki paths are under ~/.openclaw/) to understand what is being asked.',
     item.status === 'awaiting'
-      ? '2. This item is waiting on a decision or action from Owner. Lay out the options and what you recommend, and wait for his answer before acting.'
+      ? '2. This item is waiting on a decision or action from the user. Lay out the options and what you recommend, and wait for their answer before acting.'
       : '2. Propose a concrete plan before acting.',
-    '3. Carry out the work with Owner approving each step; change nothing outside this task.',
+    '3. Carry out the work with the user approving each step; change nothing outside this task.',
     `4. When it is resolved, update only this item inline in ${ACTIONS_DISPLAY_PATH}, following its status legend: change the marker ([x] done, [!] blocked, [>] in progress), set the trailing (YYYY-MM-DD) date to today, and add an indented "  - " note under it saying what was done.`,
   ].join('\n');
   return handoffToClaude({ tag: 'task', cwd: path.join(os.homedir(), '.openclaw'), body, open, log: { id, text: item.text } });

@@ -43,7 +43,7 @@ Each row is marked: **V** = verified on an official page this session; **V2** = 
 | Claude Code on a subscription | Included in Pro and Max. VOLTA's decision log says "Claude Max via OAuth; never direct-API billing". | Max (already paid) | V2 + local evidence |
 | Output ownership | The Consumer Terms assign outputs to the user. | — | V2 (terms effective 2025-10-08) |
 
-**What this means:** "Claude does video without Remotion/HyperFrames" is true only in the sense that Claude Motion is a built-in code-to-MP4 engine. That engine is the same idea as HyperFrames, and Owner's plan cannot use it. In Claude Code, Claude makes video by writing HyperFrames, Remotion, Manim or ffmpeg code. That is exactly what the installed skills do.
+**What this means:** "Claude does video without Remotion/HyperFrames" is true only in the sense that Claude Motion is a built-in code-to-MP4 engine. That engine is the same idea as HyperFrames, and the owner's plan cannot use it. In Claude Code, Claude makes video by writing HyperFrames, Remotion, Manim or ffmpeg code. That is exactly what the installed skills do.
 
 ### 1b. OpenAI / Codex / ChatGPT
 
@@ -58,7 +58,7 @@ Each row is marked: **V** = verified on an official page this session; **V2** = 
 | TTS | gpt-4o-mini-tts: $0.60 per 1M input tokens and $12 per 1M output tokens. tts-1: $15 per 1M characters. API only and metered. Voice in Codex Desktop costs $0.05/min from the Codex budget. | API | V2 / **V** |
 | Output ownership | OpenAI assigns outputs to the user. | — | S (terms page returned 403) |
 
-**What this means:** "Codex has image AND video AND music" is true only for **images**. That image capability is the one real, subscription-included creative feature Owner is not using in VOLTA today.
+**What this means:** "Codex has image AND video AND music" is true only for **images**. That image capability is the one real, subscription-included creative feature the owner is not using in VOLTA today.
 
 ### 1c. Comparison providers (official pricing pages)
 
@@ -112,7 +112,7 @@ Sources: the `~/.hermes/` listing, `config.yaml` (non-secret keys) and the env-v
 
 ---
 
-## 3. Fit analysis: job → best tool for Owner now
+## 3. Fit analysis: job → best tool for the owner now
 
 **Cost key:**
 - **SUB** means it reuses a subscription he already pays for: Claude Max, ChatGPT (plan tier U), or OmniRoute OAuth.
@@ -171,7 +171,7 @@ Sources: the `~/.hermes/` listing, `config.yaml` (non-secret keys) and the env-v
    - `src/lib/server/podcast/tts.ts` already prices and chunks gemini-3.8-flash-tts and logs cost into the daily cap.
    - Expose it as a Generations "voice" provider beside ElevenLabs. This reuses that code and adds no new provider.
    - **Effort:** M. **Recurring:** about $0.01 per minute of VO; the price rises on 2027-01-01.
-   - Alternative: upgrade ElevenLabs to Starter (S, about $6/mo) if Owner prefers 11L voices for published work.
+   - Alternative: upgrade ElevenLabs to Starter (S, about $6/mo) if the owner prefers 11L voices for published work.
 3. **Music: retire the Suno bridge and add Lyria to Generations** with the already-configured Gemini key, at $0.08 per song or $0.04 per 30 s clip.
    - It writes into the Music library roots, so the library picks the tracks up automatically.
    - Keep Suno as a manual app (commercial use needs Pro/Premier). Its downloads already index.
@@ -192,7 +192,7 @@ Sources: the `~/.hermes/` listing, `config.yaml` (non-secret keys) and the env-v
 
 ---
 
-## 5. Questions for Owner
+## 5. Questions for the owner
 
 1. **Which ChatGPT plan** do you pay for (Plus $20, Pro $100/$200/$500, or Business)? This decides how many Codex image generations fit before credits kick in.
 2. **ElevenLabs:** the account is on the **free** tier. Are any published or monetized videos voiced with it? If so, upgrade to Starter, or should Gemini TTS become the default?

@@ -1,6 +1,7 @@
 // VOLTA Agentic OS — shared seed data. Owned by Phase 0 (lead). Sub-agents import, never edit.
 // Everything here is deterministic (no Math.random) so server and client renders match.
 
+import { OWNER_NAME } from '@/lib/owner';
 import type {
   BrainNode,
   CalendarEvent,
@@ -27,8 +28,8 @@ export function seededRandom(seed: number): () => number {
 
 // ───────────────────────── Identity & constants ─────────────────────────
 
-/** Change these two strings to re-brand the OS owner everywhere. */
-export const OS_OWNER = { name: 'Owner', org: 'Epsilon LLC' } as const;
+/** Owner name comes from NEXT_PUBLIC_VOLTA_OWNER_NAME (see lib/owner.ts); change org here. */
+export const OS_OWNER = { name: OWNER_NAME, org: 'Epsilon LLC' } as const;
 export const OS_PORT = 50000;
 
 export const DEPARTMENT_COLORS: Record<Department, string> = {
@@ -44,7 +45,7 @@ export const DEPARTMENT_COLORS: Record<Department, string> = {
   memory: '#F5F2EB',
 };
 
-/** Owner's departments (2026-10-28). Slugs match `workspace/departments/<slug>.md`; labels are what the UI shows. */
+/** The user's departments (2026-10-28). Slugs match `workspace/departments/<slug>.md`; labels are what the UI shows. */
 export const DEPARTMENT_LABELS: Record<Department, string> = {
   skills: 'Skills',
   business: 'Business · EPSILON',

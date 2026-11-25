@@ -7,8 +7,8 @@ context_tokens: 0
 
 # IFTTT (cloud automations)
 
-Runs Owner's social cross-posting. Applets live in his IFTTT account, not on this Mac. Agents may **read** status and the
-activity feed; turning applets on/off or editing them changes live automations and needs Owner's OK.
+Runs the owner's social cross-posting. Applets live in their IFTTT account, not on this Mac. Agents may **read** status and the
+activity feed; turning applets on/off or editing them changes live automations and needs the owner's OK.
 
 ## Connector status (2026-10-28)
 - **Claude sessions:** an IFTTT connector is available (activity feed, IFTTT status page, data store). Use it read-only to diagnose.
@@ -28,9 +28,9 @@ activity feed; turning applets on/off or editing them changes live automations a
 | Save new Google Docs to Dropbox text file | Google Docs → Dropbox | **Trigger errors 10-05, 10-14 (twice)** |
 | Back up tagged Facebook photos to iOS Photos (2 applets) | Facebook → iOS Photos | Trigger errors 10-11, 10-21, 10-25 |
 
-Not automated (by design, per Owner): **Instagram thestrangesttimes**, TikTok @Epsilonsec, YouTube uploads.
+Not automated (by design, per the owner): **Instagram thestrangesttimes**, TikTok @Epsilonsec, YouTube uploads.
 
-## Suggested fixes (for Owner to approve)
+## Suggested fixes (for the owner to approve)
 1. Reconnect the X and Facebook services in IFTTT (most failures are "problem with the trigger" or timeouts on those services).
 2. Retire one of the two "X post → Google Sheets" applets and one of the two "likes" capture applets, or keep both on purpose.
 3. Decide whether The Strangest Times → Discord should watch the YouTube channel instead (new upload → Discord) once uploads start.

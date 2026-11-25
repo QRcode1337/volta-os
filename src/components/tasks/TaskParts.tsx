@@ -1,5 +1,6 @@
 'use client';
 // Presentational pieces for VOLTA Tasks: status styling, inline `code` rendering, cards and the detail drawer.
+import { OWNER_NAME } from '@/lib/owner';
 import { useEffect, useState, type ReactNode } from 'react';
 import { AlertTriangle, BookOpen, Bot, ChevronDown, ChevronRight, Copy, ExternalLink, FileText, Lock, Monitor, RefreshCw, Send, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -16,7 +17,7 @@ export interface StatusStyle {
 
 export const STATUS_STYLE: Record<ActionStatus, StatusStyle> = {
   // Neutral card: the Awaiting column's orange tint is the signal, so 19 orange-bordered cards don't flatten it.
-  awaiting: { label: 'Awaiting Owner', text: 'text-orange', card: 'border-subtle bg-panel hover:border-orange/60', dot: 'bg-orange' },
+  awaiting: { label: `Awaiting ${OWNER_NAME}`, text: 'text-orange', card: 'border-subtle bg-panel hover:border-orange/60', dot: 'bg-orange' },
   blocked: { label: 'Blocked', text: 'text-[#EF4444]', card: 'border-[#EF4444]/35 bg-panel hover:border-[#EF4444]/70', dot: 'bg-[#EF4444]' },
   progress: { label: 'In progress', text: 'text-purple', card: 'border-subtle bg-panel hover:border-purple/60', dot: 'bg-purple' },
   todo: { label: 'Todo', text: 'text-secondary', card: 'border-subtle bg-panel hover:border-highlight', dot: 'bg-muted' },

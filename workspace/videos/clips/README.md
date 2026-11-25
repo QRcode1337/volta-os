@@ -3,7 +3,7 @@
 Notes for VOLTA Editor's active project. Source media is **not** stored in the workspace: renders and footage live on
 `/Volumes/Windsor/VOLTA/**` (move Editor/NLE working files off iCloud — see `ops/storage.md`).
 
-Active project: **The Strangest Times — VIDEO_1** (TODO Owner: confirm; storyboard in Notion "Video Production").
+Active project: **The Strangest Times — VIDEO_1** (TODO owner: confirm; storyboard in Notion "Video Production").
 
 | # | File | Kind | Source | Duration | Status |
 |---|---|---|---|--:|---|

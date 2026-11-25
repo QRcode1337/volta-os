@@ -1,5 +1,6 @@
 'use client';
 // Track detail: file facts, actions (Studio / Editor / copy), and the notes editor (title, credits, Suno link, tags, BPM, key, lyrics).
+import { OWNER_NAME } from '@/lib/owner';
 import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Clapperboard, Cloud, Copy, ExternalLink, Film, Pause, Play, Plus, Save, Undo2, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -8,7 +9,7 @@ import { fmtBytes, fmtClock } from './format';
 import { brctlCommand } from '@/lib/media-ids';
 import type { MusicTrack, TrackMeta } from './types';
 
-const QUICK_CREDITS = ['Owner', 'Suno', 'Seraphim of the Void'];
+const QUICK_CREDITS = [OWNER_NAME, 'Suno', 'Seraphim of the Void'];
 
 interface Draft {
   title: string;

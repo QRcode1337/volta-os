@@ -2,9 +2,9 @@
 
 > Loaded automatically by every `claude -p` run VOLTA starts with `cwd = ./workspace` (Skills deck "Run").
 > It routes; it does not explain. Detail lives in the files it points to. Rebuilt 2026-10-28 from the workspace-fit audit
-> (`~/Volta-OS/docs/audits/2026-10-28-workspace-fit.md`) and Owner's answers that day.
+> (`~/Volta-OS/docs/audits/2026-10-28-workspace-fit.md`) and the owner's answers that day.
 
-Owner: **the owner** · EPSILON LLC (epsilonsec.ai) · Maryland · **America/New_York**
+Owner: EPSILON LLC (epsilonsec.ai) · Maryland · **America/New_York**
 Dashboard: VOLTA OS at `http://localhost:50000` (repo `~/Volta-OS`, LaunchAgent `com.epsilon.volta-os`).
 Framework: **ARMS**: Apps (`applications/`), Routines (`routines/`), Memory (this file, `MEMORY.md`, `context/`), Skills (`~/.claude/skills`, mapped in §2).
 
@@ -21,7 +21,7 @@ Second: grow The Strangest Times to YouTube ad revenue and sponsors. When a task
 | OpenClaw, Hermes, OmniRoute, Honcho, LTM, claude-mem, cron health, routines, IFTTT | `departments/agents.md` |
 | VOLTA OS itself, Launchpad repos, other software builds | `departments/product.md` |
 | Goals, Dreams, life wiki | `departments/personal.md` |
-| Who Owner is, priorities, decisions, names you don't recognise | `context/profile.md`, `context/priorities.md`, `context/decisions.md`, `context/glossary.md` |
+| Who the owner is, priorities, decisions, names you don't recognise | `context/profile.md`, `context/priorities.md`, `context/decisions.md`, `context/glossary.md` |
 | Disk, Windsor/Voltamachina/iCloud, secrets | `ops/storage.md` (read before any large write) |
 | "What happened / where is X?" | `MEMORY.md` (index cards only) |
 | Which connector to use | `applications/README.md` |
@@ -46,7 +46,7 @@ newest entry wins. Never rename that heading, and keep it the last `##` section 
 
 - No API billing for LLM text. Use OmniRoute combos (`config/llm-routes.json`) or local LM Studio `qwen/qwen3.5-9b` on `:1234`. `claude -p` on the Max plan is fine.
 - JEV tier-routes every dashboard skill run (HAIKU/SONNET/OPUS), and also triages feeds and ranks podcast/research items. Details: `product/jev-router.md` (the reference; don't restate it).
-- Paid media (xAI, ElevenLabs, Gemini TTS, Runway, Replicate) needs a quote and Owner's OK before spend.
+- Paid media (xAI, ElevenLabs, Gemini TTS, Runway, Replicate) needs a quote and the owner's OK before spend.
 
 ## 4. Connector policy
 
@@ -61,7 +61,7 @@ CLI → API → MCP, lightest first. Never paste secrets into any workspace file
 
 ## 6. /compact preservation rules
 
-Preserve verbatim: this router table and §2; the task goal, acceptance criteria and every number Owner gave;
+Preserve verbatim: this router table and §2; the task goal, acceptance criteria and every number the owner gave;
 every file path written this session with a 1-line note; open decisions and stated preferences; RL Log entries added.
 Drop: tool output bodies, file contents already on disk, exploratory reads, failed attempts (keep "tried X, failed because Y").
 After compacting, re-read only the active department router.
@@ -70,7 +70,7 @@ After compacting, re-read only the active department router.
 
 - Data sources are read-only: LTM SQLite, vaults, Notion, OpenClaw DBs, Honcho, iCloud placeholders (never read a dataless file; offer `brctl download`).
 - `/clean-up` reports first and asks before removing anything outside `/tmp` and known caches.
-- Drafts, never sends: email, Discord, Telegram, X, TikTok, Instagram, client outreach. Nothing goes out without Owner saying "send".
-- IFTTT applets and cron Run-now/Pause change live automations: propose, don't toggle, without Owner's OK.
+- Drafts, never sends: email, Discord, Telegram, X, TikTok, Instagram, client outreach. Nothing goes out without the owner saying "send".
+- IFTTT applets and cron Run-now/Pause change live automations: propose, don't toggle, without the owner's OK.
 - Never commit `.env*`. Never load `~/.hermes/SOUL.md` or other agent persona files into a VOLTA task.
 - Personal details (family, health, legal, finances) stay out of workspace files and out of anything public.

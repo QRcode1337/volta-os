@@ -1,6 +1,6 @@
 // POST /api/music/suno/import  { since, mode, title, tags, lyrics, instrumental, credits }
 // Moves the .mp3/.wav files downloaded since `since` from ~/Downloads into /Volumes/Windsor/VOLTA/music/suno/ (a library
-// root in config/music.json) and records the credits (Owner + Suno, optionally Seraphim of the Void) in
+// root in config/music.json) and records the credits (the user + Suno, optionally Seraphim of the Void) in
 // /Volumes/Windsor/VOLTA/music/meta.json. Idempotent: files are named by content hash, so duplicates are not copied
 // twice and existing notes are not overwritten. Spends nothing.
 import { route } from '@/lib/server/route-helpers';

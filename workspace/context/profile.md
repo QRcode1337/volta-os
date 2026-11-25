@@ -1,14 +1,14 @@
-# Profile — Owner
+# Profile — owner
 
 > Stable facts and working preferences, rebuilt 2026-10-28. Source keys are listed at the bottom; `[1 src]` marks a fact
-> found in only one source. `TODO` = Owner must fill in or confirm. Private details (family, health, legal, finances,
+> found in only one source. `TODO` = the owner must fill in or confirm. Private details (family, health, legal, finances,
 > contact info) are deliberately left out of this file.
 
 ## Identity
-- **Name:** the owner · GitHub `QRcode1337` · [Notion WhoAmI, Notion portfolio, Pieces profile]
-- **Company:** EPSILON LLC — epsilonsec.ai. Owner. No clients yet (2026-10-28). [Owner]
-- **Where / when:** Maryland · **America/New_York**. [Owner; Notion portfolio; Pieces profile; host clock and OpenClaw crons]
-- **One line:** AI systems builder, designer and documentary filmmaker; turns research and agent tooling into products and media. [Notion WhoAmI, claude-mem] — TODO Owner: confirm or rewrite in your words.
+- **Name:** kept out of the repo · GitHub `QRcode1337` · [Notion WhoAmI, Notion portfolio, Pieces profile]
+- **Company:** EPSILON LLC — epsilonsec.ai. Owner. No clients yet (2026-10-28). [owner]
+- **Where / when:** Maryland · **America/New_York**. [owner; Notion portfolio; Pieces profile; host clock and OpenClaw crons]
+- **One line:** AI systems builder, designer and documentary filmmaker; turns research and agent tooling into products and media. [Notion WhoAmI, claude-mem] — TODO owner: confirm or rewrite in your words.
 - **Education:** BA Mass Communication, Florida Atlantic University (2014). [Notion WhoAmI, Pieces profile]
 - **Certification:** CompTIA Security+. [1 src: Pieces profile]
 - **Machine:** MacBook Pro, near-full SSD; external volumes Windsor (VOLTA bulk) and Voltamachina (research, cache offload). Phone/iPad reach VOLTA over Tailscale.
@@ -22,7 +22,7 @@
 | 2016–2020 | Camera operator, NFL Films; union grip work | Notion WhoAmI, Pieces profile |
 | 2020–2022 | Software engineer, Twitter | Notion WhoAmI, Pieces profile — **start date conflicts** (Mar vs Nov 2020) |
 | 2024–2025 | Digital media operator, live sports graphics | [1 src: Pieces profile — missing from the Notion profile] |
-| 2017 or 2023 → now | Founder, EPSILON LLC | **Conflict:** resume says 2017; Notion WhoAmI frames the build-out as 2023–2026. TODO Owner |
+| 2017 or 2023 → now | Founder, EPSILON LLC | **Conflict:** resume says 2017; Notion WhoAmI frames the build-out as 2023–2026. TODO owner |
 
 Summary: 10+ years across multi-channel marketing, design and creative direction, broadcast camera work, and software
 engineering — the exact mix EPSILON's AI optimization + digital marketing offer sells. [Notion portfolio, Pieces profile]
@@ -44,7 +44,7 @@ engineering — the exact mix EPSILON's AI optimization + digital marketing offe
 
 ## Socials (handles only; automations in `applications/ifttt.md`)
 TikTok **@Epsilonsec** (his most popular account) · X **@American_zero1** · Telegram **QUANTUM_VAULT** (t.me/QuantumVault) ·
-Instagram **thestrangesttimes** (manual) · YouTube **The Strangest Times** (TODO: channel URL/handle). [Owner]
+Instagram **thestrangesttimes** (manual) · YouTube **The Strangest Times** (TODO: channel URL/handle). [owner]
 
 ## Values and tone
 - "Make it real, make it weird, make it work": synthesis across fields; strange topics handled with source discipline. [1 src: Notion WhoAmI]
@@ -52,7 +52,7 @@ Instagram **thestrangesttimes** (manual) · YouTube **The Strangest Times** (TOD
 - Recurring themes: UAP/NHI, consciousness, Gnostic and ancient texts, quantum physics, AI agency. [Notion, Pieces, claude-mem, IFTTT activity]
 - Known pattern to counter: building tooling instead of publishing/selling. The 2026-10-17 council recommended a 90-day trial with pass/fail metrics. [1 src: claude-mem]
 
-## How Owner wants agents to work
+## How the owner wants agents to work
 - Evidence over assumptions; verify by opening sources; dated and in the requested format.
 - Build now, fix resource problems along the way; extend existing systems before building duplicates.
 - Find earlier work and apply it rather than asking or guessing.
@@ -64,14 +64,14 @@ Instagram **thestrangesttimes** (manual) · YouTube **The Strangest Times** (TOD
 - Secrets never printed, passed in argv, logged, or written to plaintext config.
 - Disk is critical: check `df -h /` before installs; bulky output to Windsor; ask before > 500 MB.
 
-## Open questions for Owner
+## Open questions for the owner
 - One-line bio in your own words; EPSILON founding year (2017 vs 2023); Twitter start date.
 - Which other handles are current? Notion lists TikTok "volta.ai" and Instagram voltamachine / epsilonsec / epsilon.llc; you named @Epsilonsec and thestrangesttimes.
 - People and orgs: collaborators, partners, platforms worth listing (no credentials). The OpenClaw person directory is empty.
 
 ## Sources
-- **Owner** — answers in chat, 2026-10-28 (authoritative).
-- **Notion WhoAmI** — "Who Am I: Owner & EPSILON, LLC" (last edited 2026-10-15; an AI-filled draft with placeholders).
+- **The owner** — answers in chat, 2026-10-28 (authoritative).
+- **Notion WhoAmI** — "Who Am I: the owner & EPSILON, LLC" (last edited 2026-10-15; an AI-filled draft with placeholders).
 - **Notion portfolio** — portfolio/resume page; "My content strategy" (2026-07).
 - **Pieces profile** — Pieces-Vault "Comprehensive User Profile and Preference Summary" (2026-09-06, summarises resumes); Pieces-Vault project dossiers (machine-written from session logs, low reliability).
 - **claude-mem** — observations across Volta-OS, Argus, epsilonllc, strangesttimes and video projects (to 2026-10-28).

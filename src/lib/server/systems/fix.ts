@@ -49,7 +49,7 @@ export async function runFixCommand(id: string): Promise<FixRunResult> {
 const FIX_RULES = [
   'Typical fixes: kickstart/reload a LaunchAgent, correct a config path, start an app, restart a container; then re-check the health endpoint / `launchctl list` / log to confirm it worked.',
   "Disk-space items: don't free space yourself. Find what is large and safe to remove (~/bin/disk-cleanup.sh without --apply is fine) and recommend it.",
-  'Finish with one bullet per issue: **Fixed** / **Not fixed** / **Needs Owner** — what you found, what you did, any command left for me.',
+  'Finish with one bullet per issue: **Fixed** / **Not fixed** / **Needs the user** — what you found, what you did, any command left for me.',
 ];
 
 function describe(item: AttentionItem, report: SystemsReport): string {
@@ -70,7 +70,7 @@ function describe(item: AttentionItem, report: SystemsReport): string {
 
 function buildBody(items: AttentionItem[], report: SystemsReport): string {
   return [
-    `VOLTA Systems flagged ${items.length} issue${items.length === 1 ? '' : 's'} on Owner's Mac (zsh; probed ${report.generatedAt}). Diagnose and fix them.`,
+    `VOLTA Systems flagged ${items.length} issue${items.length === 1 ? '' : 's'} on the user's Mac (zsh; probed ${report.generatedAt}). Diagnose and fix them.`,
     ...items.map((i) => describe(i, report)),
   ].join('\n\n');
 }

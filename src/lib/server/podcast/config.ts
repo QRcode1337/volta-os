@@ -22,6 +22,10 @@ function normalize(raw: PodcastConfig): PodcastConfig {
   cfg.topics = raw.topics.map((t) => ({ ...t, weight: clamp(Math.round(num(t.weight, 3)), 0, 5) }));
   cfg.storyCount = clamp(Math.round(num(raw.storyCount, 8)), 6, 10);
   cfg.windowHours = clamp(num(raw.windowHours, 48), 12, 96);
+  // The tailnet URL names the Mac, so it lives in the environment, not in the repo: VOLTA_PODCAST_PUBLIC_BASE_URL wins,
+  // else https://$VOLTA_TAILNET_HOST:8447 (the `tailscale serve` port), else whatever the file says.
+  const host = process.env.VOLTA_TAILNET_HOST?.trim();
+  cfg.publicBaseUrl = process.env.VOLTA_PODCAST_PUBLIC_BASE_URL?.trim() || (host ? `https://${host}:8447` : raw.publicBaseUrl ?? '');
   if (!cfg.hosts || cfg.hosts.length !== 2) throw new Error('config/podcast.json: exactly two hosts are required');
   return cfg;
 }

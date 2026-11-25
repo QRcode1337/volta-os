@@ -4,7 +4,7 @@
 
 | Term | Meaning |
 |---|---|
-| VOLTA OS | Owner's local dashboard (`~/Volta-OS`, `localhost:50000`). Formerly "RUBRIC", a template name. |
+| VOLTA OS | The owner's local dashboard (`~/Volta-OS`, `localhost:50000`). Formerly "RUBRIC", a template name. |
 | ARMS | Apps · Routines · Memory · Skills: the workspace layout. |
 | ErisMorn | OpenClaw's main agent and its workspace repo `~/ErisMorn` (SOUL, MEMORY, memory lanes). |
 | OpenClaw | Agent gateway (`:18789`), cron fleet, memory wiki ("Memory Palace") at `~/.openclaw/wiki/main/`. |
@@ -25,7 +25,7 @@
 | ARGUS | Geospatial intelligence product (argusweb.bond); dashboard repo `argus-pneuma`. |
 | EPSILON | Epsilon LLC's GovCon capability statement and federal AI positioning. |
 | CASCADE | Archived SMB AI receptionist project (done 2026-05-29). |
-| VANTA VECTOR | Owner's music project; VOLTA Music app and Suno panel. |
+| VANTA VECTOR | The owner's music project; VOLTA Music app and Suno panel. |
 | The Strangest Times (TST) | Documentary YouTube project in Notion "Video Production". |
 | OMNI_VEO | 90-day channel plan in Notion. |
 | Orchestra OS | General agent dashboard (council + memory tooling) at `projects/orchestraos`. |

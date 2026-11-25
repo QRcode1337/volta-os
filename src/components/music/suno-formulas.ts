@@ -100,7 +100,7 @@ export const hasListItem = (list: string, item: string) =>
     .map((s) => s.trim().toLowerCase())
     .includes(item.toLowerCase());
 
-// ── built-in examples (Owner's own prompts) ──
+// ── built-in examples (the user's own prompts) ──
 
 export const EXAMPLE_STYLE =
   'Dark emotional 8-bit toycore, glitch hop, darksynth ambient, toy piano arpeggios, reversed bell chimes, whispered counting, deep synth thump, static pops, syncopated rhythm, fragments, VHS click, TV static, creature breath FX, half time groove, layered breakdowns, stereo glitch cuts, eerie childhood nostalgia, deep moog synth, melodic syncopated harmonies';

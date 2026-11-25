@@ -43,7 +43,7 @@
 | ai.openclaw.nocodex-revert | yearly Oct 7 | — |
 
 ## Written but not loaded
-- `com.epsilon.volta-podcast` — VOLTA Daily Briefing at 06:00. Waiting on Owner's OK.
+- `com.epsilon.volta-podcast` — VOLTA Daily Briefing at 06:00. Waiting on the owner's OK.
 
 ## Template routines this replaces
 | Template file | Fate | Real counterpart |

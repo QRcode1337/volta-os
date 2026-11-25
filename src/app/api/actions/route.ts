@@ -19,7 +19,7 @@ export const GET = route(({ url }) => {
 /**
  * POST /api/actions — act on one item (ids only; the item is re-read from actions.md server-side).
  *   {action:'status', id, line?, status} → {ok}      flip the [marker] and bump the date
- *   {action:'note',   id, line?, note}   → {ok}      add "  - Owner (date): note" under the item
+ *   {action:'note',   id, line?, note}   → {ok}      add "  - <OWNER_NAME> (date): note" under the item
  *   {action:'agent',  id, line?, open?}  → {prompt, opened, error}   Claude Code prompt; open=true starts it in Terminal
  */
 export const POST = route(

@@ -1,10 +1,10 @@
 # VOLTA workspace fit audit — 2026-10-28
 
 Scope: `~/Volta-OS/workspace/` (75 files, ~70 KB) and `~/Volta-OS/MICRO_APPS_SPEC.md`, both scaffolded from a template of
-Jay E's (RoboNuggets) Agentic OS. Question: what fits Owner, what doesn't, what's missing, and what to swap in.
+Jay E's (RoboNuggets) Agentic OS. Question: what fits the owner, what doesn't, what's missing, and what to swap in.
 Method: read-only. Code grep of `src/`, live VOLTA APIs (`/api/routines`, `/api/skills-real`, `/api/mcp`, `/api/notion/*`,
 `/api/launchpad`, `/api/studio/projects`, `/api/podcast/config`, `/api/feeds`, `/api/research/status`), OpenClaw wiki and
-`actions.md`, `~/.hermes` listing, `~/ErisMorn/{MEMORY,USER,CASCADE}.md`, Owner's `~/.claude/CLAUDE.md` and `MY-RULES.md`,
+`actions.md`, `~/.hermes` listing, `~/ErisMorn/{MEMORY,USER,CASCADE}.md`, the owner's `~/.claude/CLAUDE.md` and `MY-RULES.md`,
 `~/Documents/PROJECTS` names. No secrets were read or copied. Nothing in `workspace/` or `src/` was changed.
 Code references are from the start of this audit. A parallel refactor is editing `src/app/api/{workspace,skills/run,editor/apply-feedback}` (and deleted
 `workspace/frontmatter.ts`), so line numbers may shift. Re-check §2 and §8 after it lands.
@@ -18,17 +18,17 @@ Drafts: `docs/audits/workspace-drafts/` (same relative paths they would have in 
 1. **The template router steers live agent runs.** `src/app/api/skills/run/route.ts:123` runs `claude -p` with `cwd = workspace/`, so
    `workspace/CLAUDE.md` loads as project memory on every Skills-deck "Run". That file says *"Owner: Jay E · RoboNuggets · Sydney"*, routes to client
    proposals and pricing, and describes a Jev-picks-Haiku/Sonnet/Opus model that doesn't exist. Highest-priority swap.
-2. **No "who is Owner" layer.** Wrong owner, wrong timezone (template: Sydney; host clock and every OpenClaw cron: America/New_York), no priorities,
+2. **No "who is the owner" layer.** Wrong owner, wrong timezone (template: Sydney; host clock and every OpenClaw cron: America/New_York), no priorities,
    people, glossary or decision log. ErisMorn's `USER.md` is also still an unfilled template, so no agent has a user model.
 3. **The departments are someone else's.** Business = agency clients, Content = a 202k-sub YouTube channel, Community = Skool/Discord, Personal = macros.
-   Owner's real work has no router: **Research** (4 corpus roots, UAP, frontier tech, Voltamachine), **Agent fleet** (OpenClaw, Hermes, OmniRoute, Honcho,
+   The owner's real work has no router: **Research** (4 corpus roots, UAP, frontier tech, Voltamachine), **Agent fleet** (OpenClaw, Hermes, OmniRoute, Honcho,
    LTM), **Creative** as it really is (documentary channels in Notion, Shorts, VANTA VECTOR music, Daily Briefing podcast, Studio renders), **Ventures**
    (Epsilon LLC, ARGUS, EPSILON). VOLTA's department list is hard-coded to the template's five (`src/types/os.ts:6`, `workspace/route.ts:11`).
 4. **Routines are fiction.** 8 template routines (3 "run by Hermes", which has zero cron jobs) vs **30 real** OpenClaw + launchd routines. Three are failing
    right now (Action Orchestrate Tier 2, `ai.hermes.gateway`, `com.omniroute.autostart`) and the podcast LaunchAgent is written but not loaded. None of that is in the workspace.
 5. **Applications describe the wrong stack.** Premiere CLI, MyFitnessPal, Slack, AWS, Excalidraw. Missing: OmniRoute, LM Studio, Notion API, Honcho,
    LTM, `claude -p`, HyperFrames/Remotion, Suno, xAI/ElevenLabs/Gemini TTS. 5 of 22 MCP servers fail to connect (agent-cards, auggie, funes, jetbrains, my-pieces-memory).
-6. **Skills are shadows.** 17 workspace `SKILL.md`s for skills that don't exist in `~/.claude/skills` (lead-research, proposal-writer…), while Owner's ~100 real
+6. **Skills are shadows.** 17 workspace `SKILL.md`s for skills that don't exist in `~/.claude/skills` (lead-research, proposal-writer…), while the owner's ~100 real
    user skills (video, music, research, ops) aren't mapped anywhere agents read. Editor "Apply & teach" and Generations "Promote" write RL lessons to the workspace
    copy, not the live skill (`apply-feedback/route.ts:4`).
 7. **No ops docs in the OS.** Storage map (SSD vs Windsor vs Voltamachina vs iCloud placeholders), the CloudKit leak, secrets policy and service runbooks exist,
@@ -36,7 +36,7 @@ Drafts: `docs/audits/workspace-drafts/` (same relative paths they would have in 
 8. **Template data also lives in code, not just files.** `src/lib/mock-data.ts` seeds (DEPT_FILES, SKILL_SEED, ROUTINES, CONNECTORS, ARTIFACT_SEED with BetaShares/Northwind,
    HOME_CLOCK = Sydney) still drive the Second Brain graph and artifact ring whatever the workspace holds. Deleting workspace files alone won't remove them from the graph.
    The "Applied Recos" blocks in 6 files are fossils: nothing in `src/` writes them any more.
-9. **Invented numbers.** Jev benchmarks, "$437/mo saved", 202k subs, client MRR — all conflict with Owner's "honest data, no invented numbers" rule.
+9. **Invented numbers.** Jev benchmarks, "$437/mo saved", 202k subs, client MRR — all conflict with the owner's "honest data, no invented numbers" rule.
 10. **Soon-applicable work isn't captured.** Evidence: OMNI_VEO 90-day channel plan, The Strangest Times master project and Shorts Batch 1 (Notion); Suno for VANTA
     VECTOR (blocked on the cookie); the iPhone capture inbox (HANDOFF next-up #5); ARGUS/EPSILON federal-positioning items closed today in `actions.md`; security backlog
     (LiteLLM scan, plaintext-secret migration, key rotation).
@@ -77,9 +77,9 @@ Fit: **yes** = applies as is · **adapt** = right idea, wrong content · **no** 
 | File | What it is | Fit | Why |
 |---|---|---|---|
 | `business.md` | Clients/sponsors/pricing router | no | No clients or pricing; Ventures (ARGUS/EPSILON) fits the slot. |
-| `content.md` | YouTube 202k / thumbnails / carousels router | adapt | Owner does make video, but documentary channels via Notion + Studio, plus music and podcast. |
+| `content.md` | YouTube 202k / thumbnails / carousels router | adapt | The owner does make video, but documentary channels via Notion + Studio, plus music and podcast. |
 | `product.md` | RUBRIC OS / /robo / Jev router | adapt | VOLTA OS is real; Jev and RUBRIC env vars are not. |
-| `personal.md` | Health, macros, travel | adapt | Slot is right; content is Jay's. Evidence for Owner: Notion Dreams, My Life Wiki. |
+| `personal.md` | Health, macros, travel | adapt | Slot is right; content is Jay's. Evidence for the owner: Notion Dreams, My Life Wiki. |
 | `community.md` | Skool 4,120 members, Discord FAQ | no | No community business. Signals (Discord archive, social monitor) belong under Research. |
 
 ### applications/
@@ -91,7 +91,7 @@ Fit: **yes** = applies as is · **adapt** = right idea, wrong content · **no** 
 | `cli-aws.md` | S3/Lambda | no | No evidence of AWS use. |
 | `cli-ffmpeg.md` | ffmpeg recipes | yes | Studio "ffmpeg Tools" preset. |
 | `cli-gh.md` | gh for RUBRIC repo | adapt | Real use: Launchpad repos `QRcode1337/*`. |
-| `cli-premiere.md` | premiere-cli | no | Owner edits in VOLTA Editor/HyperFrames/Remotion. |
+| `cli-premiere.md` | premiere-cli | no | The owner edits in VOLTA Editor/HyperFrames/Remotion. |
 | `mcp-excalidraw.md` | Excalidraw MCP (disabled) | no | Not configured. |
 | `mcp-gcal.md` | Google Calendar MCP | adapt? | A calendar connector exists in Claude sessions; unclear if agents should use it. Ask. |
 | `mcp-gmail.md` | Gmail MCP, drafts only | adapt? | Gmail connector exists in sessions; no digest routine. Ask. |
@@ -127,13 +127,13 @@ Fit: **yes** = applies as is · **adapt** = right idea, wrong content · **no** 
 | `thumbnails-log.md` | A/B CTR log | adapt | Useful once uploads start; feeds `/thumb`. |
 | `scripts/agentic-os-v3.md` | Jay's video script | no | Scripts live in Notion (VOLTA Scripts). |
 | `scripts/mods-deep-dive.md` | Jay's outline | no | — |
-| `carousels/post-14-arms.md` | Instagram carousel | no | Owner's decks are Shorts decks in Notion. |
+| `carousels/post-14-arms.md` | Instagram carousel | no | The owner's decks are Shorts decks in Notion. |
 
 ### personal/
 | File | Fit | Why |
 |---|---|---|
-| `goals-2026.md` | adapt→replace | Goals file is useful; content is Jay's (subs, MRR). Needs Owner. |
-| `health.md` | no (ask) | No evidence; keep only if Owner wants it. |
+| `goals-2026.md` | adapt→replace | Goals file is useful; content is Jay's (subs, MRR). Needs the owner. |
+| `health.md` | no (ask) | No evidence; keep only if the owner wants it. |
 | `macros-log.md` | no | — |
 | `travel.md` | no | — |
 
@@ -163,8 +163,8 @@ Fit: **yes** = applies as is · **adapt** = right idea, wrong content · **no** 
 |---|---|---|
 | `animate` | adapt | **Load-bearing** (Editor RL target). Rewrite body for HyperFrames/Remotion documentary motion; keep RL Log. |
 | `cut` | adapt | **Load-bearing**. Rewrite for VOLTA Editor NLE + ffmpeg; drop premiere-cli. |
-| `thumb` | adapt | **Load-bearing** (Generations Promote). Reset references to Owner's channels. |
-| `tone` | adapt | Voice database is valuable, but needs Owner's corpus (Notion scripts). |
+| `thumb` | adapt | **Load-bearing** (Generations Promote). Reset references to the owner's channels. |
+| `tone` | adapt | Voice database is valuable, but needs the owner's corpus (Notion scripts). |
 | `robo` | adapt | Real VOLTA design system. |
 | `wildcard` | adapt | 80/20 novelty rule matches "ambitious, experimental" preference. |
 | `clean-up` | adapt | Wire to `~/bin/disk-cleanup.sh` and the storage policy. |
@@ -178,13 +178,13 @@ Fit: **yes** = applies as is · **adapt** = right idea, wrong content · **no** 
 ### videos/
 | File | Fit | Why |
 |---|---|---|
-| `videos/clips/README.md` | adapt | Clip-bin note for Jay's master cut; repoint at Owner's active project and the NLE root (move off iCloud). |
+| `videos/clips/README.md` | adapt | Clip-bin note for Jay's master cut; repoint at the owner's active project and the NLE root (move off iCloud). |
 
 ---
 
-## 4. Owner's real world (evidence summary)
+## 4. The owner's real world (evidence summary)
 
-- **Identity:** Owner, Epsilon LLC (`mock-data.ts:35`), GitHub `QRcode1337`, US Eastern (host clock EDT; all OpenClaw crons `America/New_York`).
+- **Identity:** the owner, Epsilon LLC (`mock-data.ts:35`), GitHub `QRcode1337`, US Eastern (host clock EDT; all OpenClaw crons `America/New_York`).
 - **Agent stack:** OpenClaw gateway (agent `main` = ErisMorn; 15 crons), Hermes gateway (no cron jobs; status error), OmniRoute (combos agem/SmartSpread/codex-first/
   free-stack/top-tier/video), Honcho (`:8000`), LM Studio `qwen3.5-9b` (`:1234`), LTM/unvolta (launchd), claude-mem (`:37777`), Pieces-Vault, Tailscale, Aperture.
 - **Routines:** 30 (15 OpenClaw, 15 launchd) — full table in `workspace-drafts/routines/README.md`.
@@ -207,7 +207,7 @@ Fit: **yes** = applies as is · **adapt** = right idea, wrong content · **no** 
 
 ---
 
-## 5. Gap analysis (what a workspace for Owner needs)
+## 5. Gap analysis (what a workspace for the owner needs)
 
 | Area | Have | Need | Soon-applicable evidence |
 |---|---|---|---|
@@ -226,7 +226,7 @@ Fit: **yes** = applies as is · **adapt** = right idea, wrong content · **no** 
 ## 6. Proposal (workspace)
 
 Priority: (1) what the UI and `claude -p` read, (2) what agents use daily, (3) the rest.
-"Source" = what an ADD/REPLACE would be filled from. **Auto** = can be generated now from that source; **Input** = needs Owner.
+"Source" = what an ADD/REPLACE would be filled from. **Auto** = can be generated now from that source; **Input** = needs the owner.
 
 ### KEEP (1)
 | File | Note |
@@ -236,30 +236,30 @@ Priority: (1) what the UI and `claude -p` read, (2) what agents use daily, (3) t
 ### ADAPT (25)
 | File(s) | Change | Auto/Input |
 |---|---|---|
-| `skills/cut`, `skills/animate`, `skills/thumb` (P1, load-bearing) | Rewrite bodies for HyperFrames/Remotion/VOLTA Editor and Owner's channels; **keep the RL Log heading and existing entries** | Auto (from his real skills); thumb references need Input |
+| `skills/cut`, `skills/animate`, `skills/thumb` (P1, load-bearing) | Rewrite bodies for HyperFrames/Remotion/VOLTA Editor and the owner's channels; **keep the RL Log heading and existing entries** | Auto (from their real skills); thumb references need Input |
 | `departments/product.md` | VOLTA OS + Launchpad repos; drop RUBRIC env var, Jev tiers | Auto (HANDOFF, PATHFINDER) |
 | `departments/personal.md` | Dreams + My Life Wiki pointers, goals; private | Input |
 | `product/jev-router.md` | Describe the real Typesafe JEV (ranking/triage, telemetry on Windsor) | Auto (`src/lib/server/jev`) |
 | `product/robo-ui-library.md`, `product/second-brain-spec.md` | Point at `src/components/robo-ui`, Elements; drop the 424,846 fake | Auto |
 | `artifacts/robo/*.html` (2) | Re-tag as VOLTA design-system artifacts; verify tokens | Auto |
-| `content/thumbnails-log.md` | Empty table for Owner's uploads | Auto (empty) |
+| `content/thumbnails-log.md` | Empty table for the owner's uploads | Auto (empty) |
 | `routines/pattern.md`, `routines/recos.md`, `routines/yt-analytics.md` | Repoint to Curator / VOLTA Recos / future channel analytics | Auto |
-| `applications/api-youtube.md`, `cli-gh.md` | Owner's channel (soon) / `QRcode1337` repos | Auto + Input (channel id) |
+| `applications/api-youtube.md`, `cli-gh.md` | The owner's channel (soon) / `QRcode1337` repos | Auto + Input (channel id) |
 | `applications/mcp-gcal.md`, `mcp-gmail.md` | Keep with drafts-only rule **if** email/calendar are in scope | Input |
-| `skills/tone`, `robo`, `wildcard`, `clean-up`, `calibrate`, `note` | Retarget at Owner's voice corpus, design system, disk playbook, capture | Mixed (tone needs his corpus) |
+| `skills/tone`, `robo`, `wildcard`, `clean-up`, `calibrate`, `note` | Retarget at the owner's voice corpus, design system, disk playbook, capture | Mixed (tone needs their corpus) |
 | `videos/clips/README.md` | Active project clip bin; NLE root off iCloud | Auto |
 
 ### REPLACE (12)
 | File | With | Auto/Input | Draft |
 |---|---|---|---|
-| `CLAUDE.md` (P1) | Owner's router: real departments, real skills map, OmniRoute/no-API-billing, Windsor rules | Auto | ✓ |
+| `CLAUDE.md` (P1) | The owner's router: real departments, real skills map, OmniRoute/no-API-billing, Windsor rules | Auto | ✓ |
 | `AGENTS.md` | Real runner split (OpenClaw/launchd/Hermes/claude -p) | Auto | ✓ |
 | `MEMORY.md` | Cards pointing at real configs, wiki, audits | Auto | ✓ |
 | `departments/content.md` | Creative Studio router | Auto | ✓ |
 | `departments/business.md` | Ventures router (Epsilon LLC, ARGUS, EPSILON) | Mostly Input | ✓ |
 | `applications/api-media.md` | xAI, ElevenLabs, Gemini TTS, Runway, Replicate (quote first) | Auto | (in applications/README) |
 | `content/youtube-calendar.md` | `content/calendar.md` generated from Notion Video Production | Auto + Input | — |
-| `personal/goals-2026.md` | Owner's goals | Input | — |
+| `personal/goals-2026.md` | The owner's goals | Input | — |
 | `product/rubric-os-roadmap.md` | `product/volta-roadmap.md` from HANDOFF next-up + audits | Auto | — |
 | `routines/brandwatch.md`, `inbox.md`, `memory-compact.md` | Real routines (Sentinel/Social/Scout; Action tiers; COMPRESSOR) — or fold into `routines/README.md` | Auto | ✓ (README) |
 
@@ -304,7 +304,7 @@ Also strip the 6 "Applied Recos" fossil blocks from files that stay. Note: seede
 
 `MICRO_APPS_SPEC.md` is the template's spec for 6 apps (Editor, Recos, Generations, Carousels, Scripts, Elements) plus a 4-sub-agent build split.
 
-| Spec section | VOLTA today (feature #) | Built as specced? | Fits Owner | Verdict |
+| Spec section | VOLTA today (feature #) | Built as specced? | Fits the owner | Verdict |
 |---|---|---|---|---|
 | Title/intro "RUBRIC AGENTIC OS" | — | — | no | **REPLACE** with VOLTA intro and shared rules from HANDOFF |
 | §1 Sub-agent split & file ownership | superseded by INTEGRATION_CONTRACTS + PATHFINDER | n/a | no | **REMOVE** (build history) |
@@ -322,7 +322,7 @@ Also strip the 6 "Applied Recos" fossil blocks from files that stay. Note: seede
 | *proposals* | P1 capture inbox · P2 agent-built video presets · P3 VOLTA Cut · P4 agent console + cron controls · P5 channel desk · P6 teach live skills · P7 Dreams · P8 research assistant · P9 ventures board (if confirmed) | not built | soon | **ADD as proposals** (9) |
 
 **Spec totals: KEEP 1 · ADAPT 6 · REPLACE 1 · REMOVE 1 · ADD 13 shipped apps + 9 proposals.**
-Apps Owner uses most, judging by data volume and in-flight work: Tasks, Feeds, Systems, Podcast, Studio, Editor, Research, Search. None of these are in the template spec.
+Apps the owner uses most, judging by data volume and in-flight work: Tasks, Feeds, Systems, Podcast, Studio, Editor, Research, Search. None of these are in the template spec.
 Draft: `workspace-drafts/MICRO_APPS_SPEC.md` (real apps first, contracts kept, removals, proposals with evidence).
 
 ---
@@ -339,7 +339,7 @@ Draft: `workspace-drafts/MICRO_APPS_SPEC.md` (real apps first, contracts kept, r
 
 ---
 
-## 9. Questions for Owner
+## 9. Questions for the owner
 
 1. **Timezone and one-liner:** America/New_York? In one line, what do you do, and where should income come from over the next 6 months?
 2. **Departments:** approve Creative · Research · Agent fleet · VOLTA/builds · Ventures · Personal (Community removed)? OK to add `research`/`agents` to VOLTA's department list after the refactor?

@@ -242,7 +242,7 @@ function piecesRow(s: SlowProbes, ltmAvailable: boolean): MemorySource {
   };
 }
 
-/** "Today 6:00 PM" · "Tomorrow · all day" · "Sat Nov 7 6:00 PM" in the server's (= Owner's) local zone. */
+/** "Today 6:00 PM" · "Tomorrow · all day" · "Sat Nov 7 6:00 PM" in the server's (= the user's) local zone. */
 function whenLabel(e: CalendarEvent, nowMs = Date.now()): string {
   const start = new Date(e.start);
   const dayKey = (d: Date) => d.toLocaleDateString('en-CA');

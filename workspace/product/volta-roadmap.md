@@ -10,10 +10,10 @@
 4. **iPhone/iPad capture:** "Share to VOLTA" Shortcut → token-auth inbox route.
 5. **Agent-built video** presets in Studio.
 6. **VOLTA Cut:** Editor timeline → HyperFrames/Remotion project → Studio render.
-7. **Orchestra OS ports:** agent 1:1 chat, status cards, faster routine reads; cron Run-now/Pause needs Owner's OK.
+7. **Orchestra OS ports:** agent 1:1 chat, status cards, faster routine reads; cron Run-now/Pause needs the owner's OK.
 8. **Housekeeping:** `/api/cache-status` mock numbers; claude-mem observer credentials; dead tailnet link.
 
 ## From the 2026-10-28 workspace audit
-- Done 2026-10-28: workspace rebuilt for Owner; departments now Business·EPSILON, Content·TST, Research, Agent fleet, VOLTA, Personal; template seeds removed from `/api/workspace`.
+- Done 2026-10-28: workspace rebuilt for the owner; departments now Business·EPSILON, Content·TST, Research, Agent fleet, VOLTA, Personal; template seeds removed from `/api/workspace`.
 - Proposed: P5 channel desk (TST calendar + analytics), P9 ventures board (EPSILON pipeline + ARGUS), P6 teach live skills. See `~/Volta-OS/MICRO_APPS_SPEC.md` §4.
 - `src/app/api/skills/run/reports.ts` simulated reports still mention template clients.

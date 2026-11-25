@@ -1,6 +1,6 @@
 # VOLTA — Department Router
 
-> VOLTA OS itself (`~/Volta-OS`, `localhost:50000`) and Owner's other software builds. Keeps the `product.md` filename so
+> VOLTA OS itself (`~/Volta-OS`, `localhost:50000`) and the owner's other software builds. Keeps the `product.md` filename so
 > VOLTA's Second Brain files it under `product` (labelled "VOLTA").
 
 ## Files
@@ -19,4 +19,4 @@
 - The OS bridge only writes inside `./workspace`, `config/`, or `/Volumes/Windsor/VOLTA/**`.
 - Local-only guards, read-only data sources, no API billing for text, quote-before-spend, honest data (no fake numbers or seeds shown as real).
 - No hydration mismatches: deterministic seeds in render paths.
-- Finished batches: commit with a sensible message, push to main, then test (Owner's rule) — only when Owner asks for the commit.
+- Finished batches: commit with a sensible message, push to main, then test (the owner's rule) — only when the owner asks for the commit.

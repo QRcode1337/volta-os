@@ -9,7 +9,7 @@ category: artifact
 # /cut
 
 Assemble cuts for The Strangest Times (long-form) and Shorts. Input: narration audio with a word-level transcript
-(Owner's own voice or TTS), the episode's source ledger, and Studio renders / Generations clips. Output: a cut list
+(the owner's own voice or TTS), the episode's source ledger, and Studio renders / Generations clips. Output: a cut list
 markdown file plus a timeline VOLTA Editor (Edit mode) can load; heavy renders go through Studio (HyperFrames/Remotion/ffmpeg).
 
 ## When to use
@@ -45,7 +45,7 @@ CLIP 03 · The Document · 04:12 → 06:40
 ```
 
 ## Learned Preferences (RL Log)
-<!-- Appended by VOLTA Editor / Generations / Recos. Newest last. Entries dated before 2026-10-28 came from the template sample project ("Claude 5.5 Agentic OS" master cut) — treat them as generic motion/pacing defaults, not Owner-specific taste. -->
+<!-- Appended by VOLTA Editor / Generations / Recos. Newest last. Entries dated before 2026-10-28 came from the template sample project ("Claude 5.5 Agentic OS" master cut) — treat them as generic motion/pacing defaults, not the owner-specific taste. -->
 - 2026-10-18 · Dead-air threshold lowered to 0.6 s for screen walkthrough segments.
 - 2026-10-22 · Never cut on the word "so" at the start of a walkthrough line — it's the voice's signature.
 

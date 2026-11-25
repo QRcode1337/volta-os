@@ -6,7 +6,7 @@ export interface TrackMeta {
   /** Display title override (the filename-derived title is used when empty). */
   title?: string;
   lyrics?: string;
-  /** Who made it: "Owner", "Suno", "Seraphim of the Void", ... */
+  /** Who made it: the owner (OWNER_NAME), "Suno", "Seraphim of the Void", ... */
   credits?: string[];
   sunoUrl?: string;
   /** Mood / genre tags. */

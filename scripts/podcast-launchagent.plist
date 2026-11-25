@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: install with
+     sed "s|__HOME__|$HOME|g" scripts/podcast-launchagent.plist > ~/Library/LaunchAgents/com.epsilon.volta-podcast.plist -->
 <plist version="1.0">
 <dict>
 	<key>Label</key>
 	<string>com.epsilon.volta-podcast</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/Users/owner/.local/bin/node</string>
-		<string>/Users/owner/Volta-OS/scripts/podcast-run.mjs</string>
+		<string>__HOME__/.local/bin/node</string>
+		<string>__HOME__/Volta-OS/scripts/podcast-run.mjs</string>
 	</array>
 	<key>WorkingDirectory</key>
-	<string>/Users/owner/Volta-OS</string>
+	<string>__HOME__/Volta-OS</string>
 	<key>StartCalendarInterval</key>
 	<dict>
 		<key>Hour</key>
@@ -25,11 +27,11 @@
 	<key>EnvironmentVariables</key>
 	<dict>
 		<key>PATH</key>
-		<string>/Users/owner/.local/bin:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
+		<string>__HOME__/.local/bin:/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
 	</dict>
 	<key>StandardOutPath</key>
-	<string>/Users/owner/Library/Logs/volta-podcast.log</string>
+	<string>__HOME__/Library/Logs/volta-podcast.log</string>
 	<key>StandardErrorPath</key>
-	<string>/Users/owner/Library/Logs/volta-podcast.log</string>
+	<string>__HOME__/Library/Logs/volta-podcast.log</string>
 </dict>
 </plist>

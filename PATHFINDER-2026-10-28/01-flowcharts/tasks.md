@@ -1,7 +1,7 @@
 # 01 — Flowchart: tasks
 
 ## Purpose
-Live board over OpenClaw's `~/.openclaw/wiki/main/actions.md`. It parses the file into status columns and reads linked wiki notes. It also lets Owner act on an item: flip its status, add a note, or hand it to Claude Code in Terminal. All three actions edit the file inline, with a backup and an mtime guard.
+Live board over OpenClaw's `~/.openclaw/wiki/main/actions.md`. It parses the file into status columns and reads linked wiki notes. It also lets the owner act on an item: flip its status, add a note, or hand it to Claude Code in Terminal. All three actions edit the file inline, with a backup and an mtime guard.
 
 ## Sources consulted
 - `src/app/api/actions/route.ts:1-55` (all)

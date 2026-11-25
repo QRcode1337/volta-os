@@ -1,6 +1,6 @@
 # 04 — /make-plan handoff prompts (VOLTA OS, 2026-10-28)
 
-One prompt per unified system in `03-unified-proposal.md`, plus **U0** (bug patch, do first). Each is self-contained; paths are under `src/` in `/Users/owner/Volta-OS`. Evidence: `PATHFINDER-2026-10-28/02-duplication-report.md` (appendix entries named in each prompt).
+One prompt per unified system in `03-unified-proposal.md`, plus **U0** (bug patch, do first). Each is self-contained; paths are under `src/` in `~/Volta-OS`. Evidence: `PATHFINDER-2026-10-28/02-duplication-report.md` (appendix entries named in each prompt).
 
 Standing constraints for every plan: Next.js dev server under LaunchAgent stays `next dev`; type-check with `npx tsc --noEmit` (no ESLint config); never `git add .`; disk is near-full (flag >500 MB writes); verify in the running app at http://127.0.0.1:50000 after each phase.
 

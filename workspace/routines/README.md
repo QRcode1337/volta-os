@@ -46,7 +46,7 @@
 Event-driven, no schedule: X → Discord / Sheets / Docs / Evernote; QUANTUM_VAULT → Facebook Page. Status and failures: `applications/ifttt.md`.
 
 ## Written but not loaded
-- `com.epsilon.volta-podcast` — VOLTA Daily Briefing at 06:00. Waiting on Owner's OK.
+- `com.epsilon.volta-podcast` — VOLTA Daily Briefing at 06:00. Waiting on the owner's OK.
 
 ## Template routines this replaces
 | Template file | Fate | Real counterpart |

@@ -3,7 +3,7 @@
 
 export const AGENT_GROUND_RULES: readonly string[] = [
   "Read first (logs, configs, the item's sources), find the cause, then make the smallest change that fixes it. Re-check afterwards and say whether it cleared.",
-  'Ask Owner before anything destructive or outward-facing: deleting or moving data, sudo, system or security settings, credentials or .env secrets, git push, sending messages, spending money, installing packages or pulling models/images.',
+  'Ask the user before anything destructive or outward-facing: deleting or moving data, sudo, system or security settings, credentials or .env secrets, git push, sending messages, spending money, installing packages or pulling models/images.',
   'The boot SSD is nearly full: check `df -h /` before writing anything large, and keep bulky output off the boot disk.',
 ];
 

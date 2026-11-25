@@ -29,9 +29,15 @@ rm -rf "$STAGE"
 # Reuse the live build cache (moved, not copied, to save disk); it goes back if the build fails.
 [ -d .next/cache ] && mkdir -p "$STAGE" && mv .next/cache "$STAGE/cache"
 
-echo "deploy: building into $STAGE…"
+# tsconfig also type-checks .next/types; the live build's route types break the staging build whenever a route
+# was removed since. Park them outside the include glob for the build (runtime doesn't read them).
+[ -d .next/types ] && mv .next/types .next/types.live
+
+echo "deploy: building into ${STAGE}…"
 if ! NEXT_DIST_DIR="$STAGE" npx next build; then
   echo "deploy: build failed; the live server was not touched" >&2
+  [ -d .next/types.live ] && mv .next/types.live .next/types
+  [ -f next-env.d.ts ] && sed -i '' "s#\./$STAGE/#./.next/#g" next-env.d.ts
   [ -d "$STAGE/cache" ] && [ -d .next ] && mv "$STAGE/cache" .next/cache
   rm -rf "$STAGE"
   exit 1

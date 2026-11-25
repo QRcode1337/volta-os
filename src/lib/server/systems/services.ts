@@ -434,6 +434,30 @@ export function lmStudioService(ctx: Ctx, p: RuntimeProbe, sibling: RuntimeProbe
 /** Naive local "YYYY-MM-DDTHH:MM:SS" (LTM's format) → epoch ms in this machine's timezone. */
 const localMs = (ts: string) => new Date(ts.replace(' ', 'T')).getTime();
 
+/** The daemon ticks every ~5 min and logs "Skipped (duplicate …)" when the screen hasn't changed (no DB row). */
+const LTM_TICK_FRESH_MS = 15 * 60_000;
+
+/** True when the daemon's log ends in a recent duplicate-skip line: it is alive and the screen is simply unchanged. */
+function ltmSkippingDuplicates(logPath: string | null, now: number): boolean {
+  if (!logPath) return false;
+  const file = logPath.startsWith('~') ? path.join(HOME, logPath.slice(1)) : logPath;
+  let fd: number | null = null;
+  try {
+    const stat = fs.statSync(file);
+    if (now - stat.mtimeMs > LTM_TICK_FRESH_MS) return false;
+    const len = Math.min(stat.size, 2048);
+    const buf = Buffer.alloc(len);
+    fd = fs.openSync(file, 'r');
+    fs.readSync(fd, buf, 0, len, stat.size - len);
+    const lastLine = buf.toString('utf8').trimEnd().split('\n').pop() ?? '';
+    return lastLine.includes('Skipped (duplicate');
+  } catch {
+    return false; // unreadable log → fall back to the capture-age check
+  } finally {
+    if (fd != null) fs.closeSync(fd);
+  }
+}
+
 export function ltmDaemon(ctx: Ctx, st: LtmStatus): ServiceCheck {
   const s = base('ltm', 'unvolta-ltm capture', 'screen memory', true);
   s.launchAgents = agents(ctx, 'ltm');
@@ -447,6 +471,9 @@ export function ltmDaemon(ctx: Ctx, st: LtmStatus): ServiceCheck {
   } else if (!daemon.pid) {
     s.status = 'down';
     s.summary = `daemon not running${ageText ? ` · last capture ${ageText}` : ''}`;
+  } else if (ageMin != null && ageMin > 60 && ltmSkippingDuplicates(daemon.logPath, ctx.now)) {
+    s.status = 'up';
+    s.summary = `running · screen unchanged, last new capture ${ageText}`;
   } else if (ageMin != null && ageMin > 60) {
     s.status = 'degraded';
     s.summary = `running, but no capture for ${ageText?.replace(' ago', '')}`;

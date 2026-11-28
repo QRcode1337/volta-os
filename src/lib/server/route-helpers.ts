@@ -1,6 +1,5 @@
 import 'server-only';
 import fs from 'node:fs';
-import { gzipSync } from 'node:zlib';
 import { NextResponse } from 'next/server';
 import { HttpError } from './http-error';
 import { rejectNonLocalMutation, rejectNonLocalRead } from './local-only';
@@ -58,26 +57,19 @@ export function route<P extends Record<string, string> = Record<string, never>>(
       const params = ((await ctx?.params) ?? {}) as P;
       const out = await handler({ req, params, body, url: new URL(req.url) });
       if (out instanceof Response) return out;
-      return jsonResponse(req, opts.redact ? redactDeep(out) : out);
+      return jsonResponse(opts.redact ? redactDeep(out) : out);
     } catch (err) {
       return errorResponse(err, opts.tag);
     }
   };
 }
 
-/** Payloads above this are gzipped when the client accepts it (`next start` doesn't compress route handlers). */
-const GZIP_MIN_BYTES = 8 * 1024;
-
-function jsonResponse(req: Request, value: unknown): Response {
-  const text = JSON.stringify(value);
-  if (text === undefined) return NextResponse.json(null, { headers: NO_STORE });
-  const raw = Buffer.from(text, 'utf8');
-  const headers: Record<string, string> = { ...NO_STORE, 'Content-Type': 'application/json', Vary: 'Accept-Encoding' };
-  if (raw.length < GZIP_MIN_BYTES || !/\bgzip\b/.test(req.headers.get('accept-encoding') ?? '')) {
-    return new NextResponse(raw, { headers: { ...headers, 'Content-Length': String(raw.length) } });
-  }
-  const gz = gzipSync(raw, { level: 5 });
-  return new NextResponse(gz, { headers: { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': String(gz.length) } });
+/**
+ * JSON for a handler's return value. Never set Content-Encoding here: Next's sendResponse drops that header (and
+ * Content-Length) from route-handler responses, so a body gzipped by hand reaches the browser as raw gzip bytes.
+ */
+function jsonResponse(value: unknown): Response {
+  return NextResponse.json(value === undefined ? null : value, { headers: NO_STORE });
 }
 
 async function readJsonObject(req: Request, maxBytes: number): Promise<Record<string, unknown>> {

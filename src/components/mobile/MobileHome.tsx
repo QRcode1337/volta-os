@@ -5,6 +5,7 @@
 import { MobileHeader } from './home/MobileHeader';
 import { NeedsYouCard } from './home/NeedsYouCard';
 import { AwaitingCard } from './home/AwaitingCard';
+import { AppsCard } from './home/AppsCard';
 import { TodayCard } from './home/TodayCard';
 import { LtmCard } from './home/LtmCard';
 import { SourcesCard } from './home/SourcesCard';
@@ -20,6 +21,7 @@ export function MobileHome() {
       <main className="flex min-w-0 flex-col gap-3 px-4 pt-3 pb-4">
         <NeedsYouCard />
         <AwaitingCard />
+        <AppsCard />
         <TodayCard />
         <LtmCard />
         <SourcesCard />

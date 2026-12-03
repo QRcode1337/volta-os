@@ -1,18 +1,18 @@
 [
  {
   "applet": "Google Docs → Dropbox",
-  "failures": 261,
+  "failures": 256,
   "last_failure": "2026-11-23"
  },
  {
-  "applet": "Strangest Times link post → Discord",
-  "failures": 6,
-  "last_failure": "2026-11-02"
+  "applet": "Liked X posts → Google Docs",
+  "failures": 1,
+  "last_failure": "2026-12-01"
  },
  {
-  "applet": "Facebook photo backups",
-  "failures": 13,
-  "last_failure": "2026-10-29"
+  "applet": "Strangest Times link post → Discord",
+  "failures": 1,
+  "last_failure": "2026-11-02"
  },
  {
   "applet": "X posts → Google Sheets",

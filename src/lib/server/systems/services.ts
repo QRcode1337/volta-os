@@ -437,7 +437,7 @@ const localMs = (ts: string) => new Date(ts.replace(' ', 'T')).getTime();
 /** The daemon ticks every ~5 min and logs "Skipped (duplicate …)" when the screen hasn't changed (no DB row). */
 const LTM_TICK_FRESH_MS = 15 * 60_000;
 
-/** True when the daemon's log ends in a recent duplicate-skip line: it is alive and the screen is simply unchanged. */
+/** True when the daemon's log ends in a recent duplicate- or watching-skip line: it is alive and the screen is simply unchanged. */
 function ltmSkippingDuplicates(logPath: string | null, now: number): boolean {
   if (!logPath) return false;
   const file = logPath.startsWith('~') ? path.join(HOME, logPath.slice(1)) : logPath;
@@ -450,7 +450,8 @@ function ltmSkippingDuplicates(logPath: string | null, now: number): boolean {
     fd = fs.openSync(file, 'r');
     fs.readSync(fd, buf, 0, len, stat.size - len);
     const lastLine = buf.toString('utf8').trimEnd().split('\n').pop() ?? '';
-    return lastLine.includes('Skipped (duplicate');
+    // "Skipped (watching app:…)" is the same healthy state: a video is playing and only its first frame is kept.
+    return lastLine.includes('Skipped (duplicate') || lastLine.includes('Skipped (watching');
   } catch {
     return false; // unreadable log → fall back to the capture-age check
   } finally {

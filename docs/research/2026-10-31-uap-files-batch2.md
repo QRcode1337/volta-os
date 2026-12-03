@@ -180,7 +180,7 @@ This is a more even split than Batch 1, which skews 10/20 toward statements.
 
 **CARDS:** DEC 31 1956 · GUAM · F-86D · "SIZE OF A DIME" · ~10 MIN · BALLOON: INSUFFICIENT
 
-**Gate:** Pull the exact wording for "very reliable" and the balloon judgment. Keep the card unquoted until then.
+**Gate: cleared 2026-11-29.** p3: "observer considered very reliable"; p4 para 5: the balloon "could possibly explain" it only if it "malfunctioned and leveled off or descended". Rebuilt event-first (the dogfight from Part 2D carries the runtime; the draft's "New Year's Eve" was dropped for the file's date). **Built:** `/Volumes/Voltamachina/thestrangesttimes/tiktok/uap-files/s26-guam-light/renders/s26_final.mp4`.
 
 ### S27 — The sphere under the airliner
 

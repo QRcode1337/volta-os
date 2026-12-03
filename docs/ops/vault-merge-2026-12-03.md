@@ -88,3 +88,8 @@ All 24 same-name PDFs are in your own My Drive `VOLTA GRIMIORE` folder with iden
 - **Kept:** the outer `voltamachine_v3/` folder, which holds the setup docs, `scripts/`, `LLM-Wiki/` and `Research_Inbox/`.
 - **Not copied:** the `.smart-env` embeddings and the `.opencode/node_modules` from the copies. Both can be rebuilt.
 - **Trash emptied 2026-12-03:** the two copies (9.5 GB) are permanently deleted. Voltamachina free space went from 10 GB to 91 GB.
+- **Telegram media linked from Windsor (2026-12-03):**
+  - 4,020 files in `Pieces-Vault/Telegram Archive Media` matched their Windsor copies byte for byte (SHA-256). They are now symlinks to `/Volumes/Windsor/Quantum_VAULT_Telegram/media-by-topic/`, so the folder is 92 KB instead of 650 MB.
+  - 3 jpgs differ from Windsor and stay as local files.
+  - The local copies went to the Mac's Trash as `Telegram Archive Media (local copies 2026-12-03)`.
+  - Telegram media only opens while Windsor is mounted.

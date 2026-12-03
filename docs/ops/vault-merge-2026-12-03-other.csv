@@ -1,0 +1,521 @@
+path,bytes,copy_elsewhere
+.copilot/model-catalog-cache.json,6914186,
+.opencode/.gitignore,63,
+.opencode/package-lock.json,14634,
+.opencode/package.json,65,
+00-Meta/identity.yaml.bak-2026-11-02,15433,
+00-Meta/identity.yaml.bak-2026-11-03,16591,
+00-Meta/identity.yaml.bak-2026-11-05,16732,
+00-Meta/identity.yaml.bak-2026-11-10,16844,
+00-Meta/identity.yaml.bak-2026-11-11,17907,
+00-Meta/identity.yaml.bak-2026-11-16,19901,
+00-Meta/identity.yaml.bak-2026-11-18,20835,
+00-Meta/identity.yaml.bak-2026-11-23,21224,/Users/patrickgallowaypro/ErisMorn/memory/identity/identity.yaml.bak-2026-11-23
+00-Meta/identity.yaml.bak-2026-11-24,22023,/Users/patrickgallowaypro/ErisMorn/memory/identity/identity.yaml.bak-2026-11-24
+00-Meta/identity.yaml.bak-2026-11-26,22222,/Users/patrickgallowaypro/ErisMorn/memory/identity/identity.yaml.bak-2026-11-26
+00-Meta/identity.yaml.bak-2026-12-02,22893,/Users/patrickgallowaypro/ErisMorn/memory/identity/identity.yaml.bak-2026-12-02
+04-UAP/AARO-2026/_indexes/coordinates.geojson,73976,
+04-UAP/AARO-2026/_indexes/coordinates_vault.geojson,75506,
+04-UAP/AARO-2026/_indexes/dedup-cleanup-shells.sh,6488,
+04-UAP/AARO-2026/_indexes/dedup-suggest.sh,13190,
+05-Projects/Aliens and Angels/NHI_Documentary_Series_UPDATED_2026-08-27.zip,111649,/Volumes/Windsor/NHI_Documentary_Series_UPDATED_2026-08-27.zip
+05-Projects/Aliens and Angels/UFO Material Analysis_ Operation Laser Strike Peru 1997.pptx.mp4,7698980,/Volumes/Windsor/Quantum_VAULT_Telegram/media-by-topic/uap-ufology-space/uap-ufology-space__project-laser-strike-video__msg-6788__2026-11-01.mp4
+05-Projects/Aliens and Angels/download_showmeufos_release5.py,4091,/Volumes/Windsor/download_showmeufos_release5.py
+05-Projects/Aliens and Angels/editorial_MASTER_1793851245350.mp4,6894554,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/M-TH-01_v1_raw.mp4
+05-Projects/Aliens and Angels/editorial_MASTER_1793851495912.mp4,5714736,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/M-SNAIL-01.mp4
+05-Projects/Aliens and Angels/operation_laser_strike_crash_site.png,2702841,/Volumes/Voltamachina/q/Whistleblower_Leaks/Laser Strike Operation in Peru_ Narco Planes and UFO Crash-3/operation_laser_strike_crash_site.png
+05-Projects/Aliens and Angels/operation_laser_strike_marines_view.png,2664289,/Volumes/Voltamachina/q/Whistleblower_Leaks/Laser Strike Operation in Peru_ Narco Planes and UFO Crash-3/operation_laser_strike_marines_view.png
+05-Projects/Aliens and Angels/operation_laser_strike_object_detail.png,2501216,/Volumes/Voltamachina/q/Whistleblower_Leaks/Laser Strike Operation in Peru_ Narco Planes and UFO Crash-3/operation_laser_strike_object_detail.png
+05-Projects/Aliens and Angels/operation_laser_strike_ufo_object.png,2911969,/Volumes/Voltamachina/q/Whistleblower_Leaks/Laser Strike Operation in Peru_ Narco Planes and UFO Crash-3/operation_laser_strike_ufo_object.png
+05-Projects/Aliens and Angels/pleroma_code_v1.mp4,8176131,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/CODE/pleroma_code_v1.mp4
+05-Projects/Aliens and Angels/short2_v2_nsa_alien_messages.mp4,7257966,
+05-Projects/Aliens and Angels/ufo_material_scientific_diagram.png,2797375,/Volumes/Voltamachina/q/Whistleblower_Leaks/Laser Strike Operation in Peru_ Narco Planes and UFO Crash-3/ufo_material_scientific_diagram.png
+05-Projects/CAIMEO Ep3/compare_engines.cjs,2662,
+05-Projects/CAIMEO Ep3/sources/elizabot_upstream.js,11497,
+05-Projects/Projects and Tools/CAIMEO_Ep3_Evidence_Insert_Pack.zip,2813179,
+05-Projects/Projects and Tools/Cowork data 2026-10-25.zip,45546183,
+05-Projects/Projects and Tools/Downloads-Brief-2026-08-28.docx,7715,/Volumes/Windsor/Downloads-Brief-2026-08-28.docx
+05-Projects/Projects and Tools/Drude PTC Console/css/style.css,19132,/Volumes/Windsor/Drude PTC Console/css/style.css
+05-Projects/Projects and Tools/Drude PTC Console/js/app.js,38663,/Volumes/Windsor/Drude PTC Console/js/app.js
+05-Projects/Projects and Tools/Drude PTC Console/js/physics.js,18312,/Volumes/Windsor/Drude PTC Console/js/physics.js
+05-Projects/Projects and Tools/Drude PTC Console/js/plot.js,14704,/Volumes/Windsor/Drude PTC Console/js/plot.js
+05-Projects/Projects and Tools/age_of_discord_simulator.tsx,89929,
+05-Projects/Projects and Tools/argusweb.production.e55894fb-f89d-4a14-899e-9e458c3d272d.build.log,264,/Volumes/Windsor/argusweb.production.e55894fb-f89d-4a14-899e-9e458c3d272d.build.log
+05-Projects/Projects and Tools/dithyr-ux-patch.zip,18233,/Volumes/Windsor/dithyr-ux-patch.zip
+05-Projects/Projects and Tools/eval/analyze.py,5831,
+05-Projects/Projects and Tools/eval/items.py,2562,
+05-Projects/Projects and Tools/eval/out/hyp.jsonl,192591,
+05-Projects/Projects and Tools/eval/out/object.jsonl,15709,
+05-Projects/Projects and Tools/eval/out/run.log,976,
+05-Projects/Projects and Tools/eval/run.py,5859,
+05-Projects/Projects and Tools/grokbot_ref/ref_720.mp4,30724122,
+05-Projects/Projects and Tools/grokbot_ref/ref_VXy0iEONanc.f616.mp4,187933698,
+05-Projects/Projects and Tools/hypit_ref/ref_720.mp4,90029620,
+05-Projects/Projects and Tools/hypit_ref/ref_clip.mp4,5905653,
+05-Projects/Projects and Tools/index.ts,48403,/Volumes/Windsor/index.ts
+05-Projects/Projects and Tools/index_1.ts,40503,/Volumes/Windsor/index_1.ts
+05-Projects/Projects and Tools/memory-selfpred-eval.zip,24008,
+05-Projects/Projects and Tools/omniroute-mitm.crt,1114,/Volumes/Windsor/omniroute-mitm.crt
+05-Projects/Projects and Tools/omniroute-request-logs-24h-2026-09-25.json,76256990,
+05-Projects/Projects and Tools/openclaw-logs-visible-2026-10-20-04-25-38.log,159918,
+05-Projects/Projects and Tools/plugin.zip,2535322,
+05-Projects/Projects and Tools/recovery-period-reminder.ics,808,/Volumes/Windsor/recovery-period-reminder.ics
+05-Projects/Projects and Tools/video-distinct-still-archiver.skill,5377,/Volumes/Windsor/video-distinct-still-archiver.skill
+05-Projects/Projects and Tools/virtual_engine_interface.ipynb,53716,/Volumes/Windsor/virtual_engine_interface.ipynb
+05-Projects/The Rulers/TheRulers_v7_en.srt,23791,/Volumes/Voltamachina/thestrangesttimes/master_archive/04_Gnostic_Secret/exports/TheRulers_v7_en.srt
+05-Projects/The Rulers/rulers_qc/rulers_qc.tgz,40644058,
+Chats/New Chat.chat,108,
+Documents/AI/SWARMBRAIN-EMBODIED_AGENT_FOR_REAL-TIME_STRATEGY_GAME_STARCRAFT_II_VIA_LARGE_LANGUAGE_MODELS_figures/image-003.png,1605413,
+Documents/AI/SWARMBRAIN-EMBODIED_AGENT_FOR_REAL-TIME_STRATEGY_GAME_STARCRAFT_II_VIA_LARGE_LANGUAGE_MODELS_figures/image-004.png,1623270,
+Documents/AI/SWARMBRAIN-EMBODIED_AGENT_FOR_REAL-TIME_STRATEGY_GAME_STARCRAFT_II_VIA_LARGE_LANGUAGE_MODELS_figures/image-027.png,1274613,
+Documents/AI/SWARMBRAIN-EMBODIED_AGENT_FOR_REAL-TIME_STRATEGY_GAME_STARCRAFT_II_VIA_LARGE_LANGUAGE_MODELS_figures/image-028.png,1327882,
+Documents/AI/SWARMBRAIN-EMBODIED_AGENT_FOR_REAL-TIME_STRATEGY_GAME_STARCRAFT_II_VIA_LARGE_LANGUAGE_MODELS_figures/image-031.png,2032563,
+Documents/AI/SWARMBRAIN-EMBODIED_AGENT_FOR_REAL-TIME_STRATEGY_GAME_STARCRAFT_II_VIA_LARGE_LANGUAGE_MODELS_figures/image-034.png,2759329,
+Documents/AI/SWARMBRAIN-EMBODIED_AGENT_FOR_REAL-TIME_STRATEGY_GAME_STARCRAFT_II_VIA_LARGE_LANGUAGE_MODELS_figures/image-036.png,2210785,
+Documents/Science/01-Quantum_Physics_and_Computing/Demonstration_of_the_Casimir_Force_in_th_figures/image-000.ccitt,9069,
+Documents/Science/01-Quantum_Physics_and_Computing/Demonstration_of_the_Casimir_Force_in_th_figures/image-000.params,20,
+Documents/Science/01-Quantum_Physics_and_Computing/Demonstration_of_the_Casimir_Force_in_th_figures/image-001.ccitt,6002,
+Documents/Science/01-Quantum_Physics_and_Computing/Demonstration_of_the_Casimir_Force_in_th_figures/image-001.params,19,
+Documents/Science/01-Quantum_Physics_and_Computing/Demonstration_of_the_Casimir_Force_in_th_figures/image-002.ccitt,5624,
+Documents/Science/01-Quantum_Physics_and_Computing/Demonstration_of_the_Casimir_Force_in_th_figures/image-002.params,20,
+Documents/Science/01-Quantum_Physics_and_Computing/Demonstration_of_the_Casimir_Force_in_th_figures/image-003.ccitt,4856,
+Documents/Science/01-Quantum_Physics_and_Computing/Demonstration_of_the_Casimir_Force_in_th_figures/image-003.params,20,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-000.jp2,121879,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-001.jp2,785,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-002.jp2,80316,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-003.jp2,977,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-004.jp2,144853,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-005.jp2,591,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-006.jp2,150030,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-007.jp2,979,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-008.jp2,210278,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-009.jp2,1749,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-010.jp2,121457,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-011.jp2,593,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-012.jp2,135708,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-013.jp2,593,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-014.jp2,119655,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-015.jp2,1072,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-016.jp2,157847,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-017.jp2,1368,
+Documents/Science/07-Parapsychology/65th_Annual_Convention_of_the_Parapsychological_Association_figures/image-019.jp2,787,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-000.ccitt,5247,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-000.params,20,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-001.ccitt,17412,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-001.params,20,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-002.ccitt,40220,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-002.params,20,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-003.ccitt,42751,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-003.params,20,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-004.ccitt,32365,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-004.params,20,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-005.ccitt,38352,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-005.params,20,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-006.ccitt,38623,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-006.params,20,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-007.ccitt,44124,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-007.params,20,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-008.ccitt,32828,
+Documents/Science/07-Parapsychology/CIA_MARS_REMOTE_VIEW_2_figures/image-008.params,20,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-000.jb2e,12638,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-001.jb2e,14974,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-002.jb2e,15408,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-003.jb2e,14208,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-004.jb2e,18692,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-005.jb2e,16834,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-006.jb2e,16693,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-007.jb2e,14610,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-008.jb2e,16277,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-009.jb2e,18175,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-010.jb2e,21110,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-011.jb2e,17418,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-012.jb2e,14523,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-013.jb2e,14144,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-014.jb2e,18313,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-015.jb2e,16130,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-016.jb2e,19243,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-017.jb2e,15374,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-018.jb2e,18400,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-019.jb2e,15487,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-020.jb2e,14656,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-021.jb2e,17792,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-022.jb2e,14697,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-023.jb2e,13959,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-024.jb2e,13540,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-025.jb2e,16916,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-026.jb2e,15206,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-027.jb2e,16482,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-028.jb2e,15757,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-029.jb2e,15021,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-030.jb2e,14800,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-031.jb2e,15990,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-032.jb2e,18930,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-033.jb2e,15682,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-034.jb2e,13726,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-035.jb2e,17038,
+Documents/Science/07-Parapsychology/Supernatural_abductions_in_Japanese_folklore_figures/image-036.jb2e,8371,
+Documents/Science/07-Parapsychology/UFO_figures/image-000.ccitt,57733,
+Documents/Science/07-Parapsychology/UFO_figures/image-000.params,20,
+Documents/Science/07-Parapsychology/UFO_figures/image-001.ccitt,56305,
+Documents/Science/07-Parapsychology/UFO_figures/image-001.params,20,
+Documents/Science/07-Parapsychology/UFO_figures/image-002.ccitt,113334,
+Documents/Science/07-Parapsychology/UFO_figures/image-002.params,20,
+Documents/Science/07-Parapsychology/UFO_figures/image-003.ccitt,115818,
+Documents/Science/07-Parapsychology/UFO_figures/image-003.params,20,
+Documents/Science/07-Parapsychology/UFO_figures/image-004.ccitt,105107,
+Documents/Science/07-Parapsychology/UFO_figures/image-004.params,20,
+Documents/Science/07-Parapsychology/UFO_figures/image-005.ccitt,108333,
+Documents/Science/07-Parapsychology/UFO_figures/image-005.params,20,
+Documents/Science/07-Parapsychology/UFO_figures/image-006.ccitt,4143,
+Documents/Science/07-Parapsychology/UFO_figures/image-006.params,20,
+Documents/Science/11-Clinical_Health/Digital_twins_as_global_learning_health_and_diseas_figures/image-007.png,2510102,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-000.ccitt,178803,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-000.params,20,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-001.ccitt,217118,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-001.params,20,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-002.ccitt,184896,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-002.params,20,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-003.ccitt,292938,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-003.params,20,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-004.ccitt,260711,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-004.params,20,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-005.ccitt,315305,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-005.params,20,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-006.ccitt,291412,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-006.params,20,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-007.ccitt,257634,
+Documents/Science/12-Miscellaneous/Licklider_-_Man-Computer_Symbiosis_figures/image-007.params,20,
+Documents/Science/12-Miscellaneous/UAV DRONES IOT/image-006.png,1899962,
+Documents/Science/SourceFiles/Frontiers_of_Consciousness_III.docx,21649,/Volumes/Voltamachina/Science/02-Consciousness_Studies/Frontiers_of_Consciousness_III.docx
+Documents/Science/SourceFiles/IntelReport-Disclosure-UniversalSymbology.docx,37494,/Volumes/Voltamachina/Science/05-Mathematics/IntelReport-Disclosure-UniversalSymbology.docx
+Documents/Science/SourceFiles/Invocation_Science_Recursive_Intelligenc.docx,612656,/Volumes/Voltamachina/Science/02-Consciousness_Studies/Invocation_Science_Recursive_Intelligenc.docx
+Documents/Science/SourceFiles/Not_a_Prison_but_a_Mirror_How_Recursion.docx,20221,/Volumes/Voltamachina/Science/03-Philosophy_Metaphysics/Not_a_Prison_but_a_Mirror_How_Recursion.docx
+Documents/Science/SourceFiles/Quantum_vortices_and_quantum_evolution_a.docx,7244,/Volumes/Voltamachina/Science/01-Quantum_Physics_and_Computing/Quantum_vortices_and_quantum_evolution_a.docx
+Documents/Science/SourceFiles/Relazioni_Quantum_Omniverse.docx,17030,/Volumes/Voltamachina/Science/01-Quantum_Physics_and_Computing/Relazioni_Quantum_Omniverse.docx
+Documents/Science/SourceFiles/The_Layered_Map_of_Consciousness_A_Neuro.docx,38681,/Volumes/Voltamachina/Science/02-Consciousness_Studies/The_Layered_Map_of_Consciousness_A_Neuro.docx
+Documents/VOLTA GRIMIORE/B1C38C07-2899-4F3A-B4CB-C514ABC3ADE7.JPG,2900005,/Volumes/Voltamachina/VOLTA GRIMIORE/B1C38C07-2899-4F3A-B4CB-C514ABC3ADE7.JPG
+Documents/VOLTA GRIMIORE/D0F9921D-EB11-4E13-8AEE-7A3854678250.JPG,4047349,/Volumes/Voltamachina/VOLTA GRIMIORE/D0F9921D-EB11-4E13-8AEE-7A3854678250.JPG
+Documents/VOLTA GRIMIORE/EN_CONVERSATIONS_WITH_GOD_1/WORD/EN_CONVERSATIONS_WITH_GOD_1.doc,540672,
+Documents/VOLTA GRIMIORE/Elon Wins?.png,5371207,/Volumes/Voltamachina/VOLTA GRIMIORE/Elon Wins?.png
+Documents/VOLTA GRIMIORE/Incessance_Incesancia.docx,1281148,
+Documents/VOLTA GRIMIORE/MODULAR-VIRELLE-COURSEv1.2_1.docx,1268916,/Volumes/Voltamachina/VOLTA GRIMIORE/MODULAR-VIRELLE-COURSEv1.2_1.docx
+Documents/VOLTA GRIMIORE/MOORNING Roy Song.m4a,1914572,/Volumes/Voltamachina/VOLTA GRIMIORE/MOORNING Roy Song.m4a
+Documents/VOLTA GRIMIORE/NOV1-Tarotbooklet-med_figures/patch.py,1329,
+Documents/VOLTA GRIMIORE/Nicholas Booth - Lucifer Rising.epub,3195948,/Volumes/Voltamachina/VOLTA GRIMIORE/Nicholas Booth - Lucifer Rising.epub
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-000.jb2e,8675,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-001.jb2e,38290,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-002.jb2e,28344,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-003.jb2e,29698,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-004.jb2e,19574,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-005.jb2e,13490,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-006.jb2e,5863,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-007.jb2e,21774,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-008.jb2e,33457,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-009.jb2e,25751,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-010.jb2e,25366,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-011.jb2e,22809,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-012.jb2e,23936,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-013.jb2e,32986,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-014.jb2e,25529,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-015.jb2e,25947,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-016.jb2e,27401,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-017.jb2e,31447,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-018.jb2e,31816,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-019.jb2e,24118,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-020.jb2e,21299,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-021.jb2e,22377,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-022.jb2e,21238,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-023.jb2e,30471,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-024.jb2e,25570,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-025.jb2e,20990,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-026.jb2e,25734,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-027.jb2e,22502,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-028.jb2e,20441,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-029.jb2e,21126,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-030.jb2e,17889,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-031.jb2e,17505,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-032.jb2e,9793,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-033.jb2e,24035,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-034.jb2e,29406,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-035.jb2e,19551,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-036.jb2e,30404,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-037.jb2e,31493,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-038.jb2e,27625,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-039.jb2e,24761,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-040.jb2e,27004,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-041.jb2e,26403,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-042.jb2e,27839,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-043.jb2e,26710,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-044.jb2e,25669,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-045.jb2e,20154,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-046.jb2e,31544,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-047.jb2e,14757,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-048.jb2e,31371,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-049.jb2e,24333,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-050.jb2e,17630,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-051.jb2e,24479,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-052.jb2e,16335,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-053.jb2e,21695,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-054.jb2e,19951,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-055.jb2e,17563,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-056.jb2e,20048,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-057.jb2e,19123,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-058.jb2e,18080,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-059.jb2e,32894,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-060.jb2e,26692,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-061.jb2e,18112,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-062.jb2e,29502,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-063.jb2e,29449,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-064.jb2e,31468,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-065.jb2e,30107,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-066.jb2e,34792,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-067.jb2e,32176,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-068.jb2e,34217,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-069.jb2e,33776,
+Documents/VOLTA GRIMIORE/Shivas_Dance_Playwriting_as_Process_An_figures/image-070.jb2e,25517,
+Documents/VOLTA GRIMIORE/Soldat_X.bibtex,226,/Volumes/Voltamachina/VOLTA GRIMIORE/Soldat_X.bibtex
+Documents/VOLTA GRIMIORE/The Law Of One/the-law-of-one-study-guide-v2.1.docx,523701,/Volumes/Voltamachina/backups/pre-iCloud-20261119/Desktop/Desktop Pro/Chrome/the-law-of-one-study-guide-v2.docx
+Documents/VOLTA GRIMIORE/The_Varieties_of_Ecstasy_Experience_An_E.docx,381685,
+Documents/VOLTA GRIMIORE/The_Varieties_of_Ecstasy_Experience_An_E.pages,1110836,/Volumes/Voltamachina/VOLTA GRIMIORE/The_Varieties_of_Ecstasy_Experience_An_E.pages
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-000.jpg,1936949,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-001.jpg,3610462,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-002.jpg,1257433,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-003.jpg,3955200,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-004.jpg,3293044,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-005.jpg,3190257,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-006.jpg,3839832,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-007.jpg,3284095,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-008.jpg,3625676,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-009.jpg,4193041,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-010.jpg,2372584,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-012.jpg,3486479,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-013.jpg,3203717,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-014.jpg,4043670,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-015.jpg,3543666,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-016.jpg,4232652,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-017.jpg,3391903,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-018.jpg,3385132,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-019.jpg,1895264,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-020.jpg,1655454,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-021.jpg,4516415,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-022.jpg,3691949,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-023.jpg,4451249,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-024.jpg,2729131,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-025.jpg,4932599,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-026.jpg,4764382,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-027.jpg,4606430,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-028.jpg,3996114,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-029.jpg,3657282,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-030.jpg,3262540,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-031.jpg,2910185,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-032.jpg,1670490,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-033.jpg,4193090,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-034.jpg,3090030,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-035.jpg,4302907,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-036.jpg,3740735,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-037.jpg,4703014,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-038.jpg,4775495,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-039.jpg,4433533,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-040.jpg,4440017,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-041.jpg,2806836,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-042.jpg,4679879,
+Documents/VOLTA GRIMIORE/The_psychonaut_field_manual_figures/image-043.jpg,2543412,
+Documents/VOLTA GRIMIORE/note.enex,1694862,/Volumes/Voltamachina/VOLTA GRIMIORE/note.enex
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-000.jp2,525336,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-001.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-002.jp2,465039,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-003.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-004.jp2,480969,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-005.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-006.jp2,412358,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-007.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-008.jp2,459856,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-009.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-010.jp2,369509,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-011.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-012.jp2,484634,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-013.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-014.jp2,552595,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-015.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-016.jp2,402856,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-017.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-018.jp2,653807,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-019.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-020.jp2,542721,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-021.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-022.jp2,300389,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-023.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-024.jp2,472693,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-025.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-026.jp2,446414,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-027.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-028.jp2,400733,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-029.jp2,322,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-030.jp2,490545,
+Documents/VOLTA GRIMIORE/ritual-of-opening_figures/image-031.jp2,322,
+Documents/VOLTA GRIMIORE/the_greater_Key_of_Solomon.zip,1291949,/Volumes/Voltamachina/VOLTA GRIMIORE/the_greater_Key_of_Solomon.zip
+Media/Downloads-2026-11-10/Angel_rising_under_light_beam_5e4754bb_1080p.mp4,6621194,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/M-TH-01_v4_grid_1080p_raw.mp4
+Media/Downloads-2026-11-10/Angel_rising_under_light_beam_a25e8547_1080p.mp4,6443573,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/M-TH-01_v3_grid_1080p.mp4
+Media/Downloads-2026-11-10/Audio and Video/Clerk-kings_standing_in_row_9e7e6131.mp4,2203237,
+Media/Downloads-2026-11-10/Audio and Video/Electric ⚡️ Roads.mp3,7172362,
+Media/Downloads-2026-11-10/Audio and Video/Electric ⚡️ Roads.wav,63304730,
+Media/Downloads-2026-11-10/Audio and Video/Rhodes & Crackle (1).m4a,2924392,
+Media/Downloads-2026-11-10/Audio and Video/Rhodes & Crackle.m4a,2924392,
+Media/Downloads-2026-11-10/Audio and Video/TheRulers_v7_en.srt,23791,/Volumes/Voltamachina/thestrangesttimes/master_archive/04_Gnostic_Secret/exports/TheRulers_v7_en.srt
+Media/Downloads-2026-11-10/Audio and Video/Wave.wav,6841360,
+Media/Downloads-2026-11-10/Audio and Video/_users_ada9dc23-280f-4017-b55e-a9f17dafb56e_generated_08223650-ec0d-4ed8-bf91-597e3e7fddbf_generated_video.MP4,2332453,/Volumes/Voltamachina/thestrangesttimes/master_archive/04_Gnostic_Secret/assets/new_2026-11-02/_users_ada9dc23-280f-4017-b55e-a9f17dafb56e_generated_08223650-ec0d-4ed8-bf91-597e3e7fddbf_generated_video.MP4
+Media/Downloads-2026-11-10/Audio and Video/_users_ada9dc23-280f-4017-b55e-a9f17dafb56e_generated_b614e355-0659-4953-9726-7005182dd2b4_generated_video.MP4,3404678,/Volumes/Voltamachina/thestrangesttimes/master_archive/04_Gnostic_Secret/assets/new_2026-11-02/_users_ada9dc23-280f-4017-b55e-a9f17dafb56e_generated_b614e355-0659-4953-9726-7005182dd2b4_generated_video.MP4
+Media/Downloads-2026-11-10/Audio and Video/_users_ada9dc23-280f-4017-b55e-a9f17dafb56e_generated_bdaba936-7554-497d-a53c-aa219a774140_generated_video.MP4,3689037,/Volumes/Voltamachina/thestrangesttimes/master_archive/04_Gnostic_Secret/assets/new_2026-11-02/_users_ada9dc23-280f-4017-b55e-a9f17dafb56e_generated_bdaba936-7554-497d-a53c-aa219a774140_generated_video.MP4
+Media/Downloads-2026-11-10/Audio and Video/_users_ada9dc23-280f-4017-b55e-a9f17dafb56e_generated_fa2002b6-1227-4f5f-8d45-9d5c8de31519_generated_video.MP4,2790497,/Volumes/Voltamachina/thestrangesttimes/master_archive/04_Gnostic_Secret/assets/new_2026-11-02/_users_ada9dc23-280f-4017-b55e-a9f17dafb56e_generated_fa2002b6-1227-4f5f-8d45-9d5c8de31519_generated_video.MP4
+Media/Downloads-2026-11-10/Audio and Video/audio_master_90sec (1).wav,25920102,
+Media/Downloads-2026-11-10/Audio and Video/audio_master_90sec.wav,25920102,
+Media/Downloads-2026-11-10/Audio and Video/volta_beat_0.2_speed0.8.wav,1476648,
+Media/Downloads-2026-11-10/Clay_oil_lamp_in_room_295a456b_1080p.mp4,13180442,
+Media/Downloads-2026-11-10/DFDD.png,2459644,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/XAI/fix_sheet.png
+Media/Downloads-2026-11-10/DFG.png,3889832,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/XAI/xai_stills_sheet_3.png
+Media/Downloads-2026-11-10/DFGDSDD.png,1565295,
+Media/Downloads-2026-11-10/DFGGFD.png,4967068,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/XAI/xai_stills_sheet_1.png
+Media/Downloads-2026-11-10/GFD.png,4108218,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/XAI/xai_stills_sheet_2.png
+Media/Downloads-2026-11-10/Images and Art/Confluence of Stars and Friendship.png,3870482,
+Media/Downloads-2026-11-10/Images and Art/Gemini_Generated_Image_6lp1fw6lp1fw6lp1.jpg,2984415,
+Media/Downloads-2026-11-10/Images and Art/IMG_1092.HEIC,3039828,
+Media/Downloads-2026-11-10/Images and Art/IMG_1094.HEIC,2879921,
+Media/Downloads-2026-11-10/Images and Art/Image.pxd,2064787,
+Media/Downloads-2026-11-10/Images and Art/Rainy Day Water Cycle Adventure.png,2717864,
+"Media/Downloads-2026-11-10/Images and Art/Thunder Adventures_ Flash, Boom, and Discovery.png",2551825,
+Media/Downloads-2026-11-10/Images and Art/Thunder Explained in Kawaii Style.png,2452754,
+Media/Downloads-2026-11-10/Images and Art/Thunder and Lightning_ A Bright Science Adventure.png,2284306,
+Media/Downloads-2026-11-10/Images and Art/Veda’s Thunder Science Adventure.png,2489994,
+Media/Downloads-2026-11-10/Images and Art/You need create title. Need locale en-US. Succinct _=7 words. Capture essence_ colorful children's tornado science page. Maybe _What Is a Tornado_ Kids’ Science Guide_ 7_ What Is a Tornado_ Kids' Science Page = 7_ What1 Is2 a3 Tornado4 Ki.png,2583805,
+Media/Downloads-2026-11-10/Images and Art/You need to provide a title for the image described.png,2698282,
+Media/Downloads-2026-11-10/Images and Art/file_000000000c1071f592aabd088aaff7014800607165559994368.png,1986885,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/stills/inbox_2026-11-09/DATAPLEX_ai-document_do-not-use.png
+Media/Downloads-2026-11-10/Images and Art/file_000000001fb471f5ae06251db1537fcc8327509169892212492.png,2181348,/Volumes/Windsor/Quantum_VAULT_Telegram/media-by-topic/uncategorized-review/uncategorized-review__file-000000001fb471f5ae06251db1537fcc8327509169892212492__msg-6739__2026-10-16.png
+Media/Downloads-2026-11-10/Images and Art/generated-image-1.png,3218475,
+Media/Downloads-2026-11-10/Images and Art/index-4-779s.png,1602833,
+Media/Downloads-2026-11-10/Images and Art/material_comparison_chart.png,2020528,/Volumes/Voltamachina/q/Whistleblower_Leaks/Laser Strike Operation in Peru_ Narco Planes and UFO Crash-3/material_comparison_chart.png
+Media/Downloads-2026-11-10/M-I-02-1.mp4,5945656,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/M-I-02_v2.mp4
+Media/Downloads-2026-11-10/M-I-04-2.mp4,8955834,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/M-I-04_v2.mp4
+Media/Downloads-2026-11-10/M-I-04.mp4,6580938,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/M-I-04_v1.mp4
+Media/Downloads-2026-11-10/M-I-05.mp4,11805989,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/M-I-05.mp4
+Media/Downloads-2026-11-10/M-LOOK-01.mp4,7295435,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/M-LOOK-01.mp4
+Media/Downloads-2026-11-10/M-LOOK-03.mp4,8705630,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/M-LOOK-03_v4.mp4
+Media/Downloads-2026-11-10/M-LOOK-03_V2.mp4,10323373,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/M-LOOK-03_v3.mp4
+Media/Downloads-2026-11-10/M-TH-01.mp4,7935253,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/Angel_holding_page_under_craft_4e097991.mp4
+Media/Downloads-2026-11-10/M-TH-02.mp4,7156426,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/M-I-02_v1_grid.mp4
+Media/Downloads-2026-11-10/M-TH-03.mp4,10357615,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/M-I-03_v1_pure.mp4
+Media/Downloads-2026-11-10/Other/Archives/Coded (Remastered) Stems.zip,277387173,
+Media/Downloads-2026-11-10/Other/Archives/Demo Examples for Conspiracy Carousel Instagram Skill.zip,104131928,/Volumes/Windsor/Demo Examples for Conspiracy Carousel Instagram Skill.zip
+Media/Downloads-2026-11-10/Other/Archives/How to Extract Frames from an Online Video_.zip,36415,/Volumes/Windsor/How to Extract Frames from an Online Video_.zip
+Media/Downloads-2026-11-10/Other/Archives/Oct 01 - 23_30.zip,9973187,
+Media/Downloads-2026-11-10/Other/Archives/Oct 02 - 01_13.zip,10382566,
+Media/Downloads-2026-11-10/Other/Archives/Sep 18 - 13_00.zip,136183870,/Volumes/Voltamachina/thestrangesttimes/master_archive/ASSETS/Sep 18 - 13_00.zip
+Media/Downloads-2026-11-10/Other/Archives/Untitled Scene 10-31 17_34_29.zip,16247483,
+Media/Downloads-2026-11-10/Other/Archives/artifacts.zip,3939289,/Volumes/Windsor/artifacts.zip
+Media/Downloads-2026-11-10/Other/Archives/imagine_images-2.zip,27912706,
+Media/Downloads-2026-11-10/Other/Archives/imagine_images.zip,9890359,
+Media/Downloads-2026-11-10/Other/Archives/imagine_videos.zip,12999780,
+Media/Downloads-2026-11-10/Other/Archives/segments-2.zip,1184852,/Volumes/Windsor/segments-2.zip
+Media/Downloads-2026-11-10/Other/Archives/segments-3.zip,1109725,/Volumes/Windsor/segments-3.zip
+Media/Downloads-2026-11-10/Other/Archives/segments-4.zip,2078269,/Volumes/Windsor/segments-4.zip
+Media/Downloads-2026-11-10/Other/Archives/segments-5.zip,2883263,/Volumes/Windsor/segments-5.zip
+Media/Downloads-2026-11-10/Other/Archives/segments-6.zip,3561847,/Volumes/Windsor/segments-6.zip
+Media/Downloads-2026-11-10/Other/Archives/segments-7.zip,491554,/Volumes/Windsor/segments-7.zip
+Media/Downloads-2026-11-10/Other/Archives/segments.zip,1248016,/Volumes/Windsor/segments.zip
+Media/Downloads-2026-11-10/Other/Code and Data/DeepSeek-V4.1-Flash-1017-UD-IQ2_XXS-00001-of-00006.gguf,5780923,
+Media/Downloads-2026-11-10/Other/Code and Data/US-and-Canada_aggregated_data_up_to_week_of-2026-08-29.xlsx,1084182,/Volumes/Windsor/US-and-Canada_aggregated_data_up_to_week_of-2026-08-29.xlsx
+Media/Downloads-2026-11-10/Other/Code and Data/a23f36b8-819a-47e9-a2c8-4c2980820c8e.pb.enc,4398795,/Volumes/Windsor/a23f36b8-819a-47e9-a2c8-4c2980820c8e.pb.enc
+Media/Downloads-2026-11-10/Other/The Shortlist_ September Founder Showcase.ics,1234,/Volumes/Windsor/The Shortlist_ September Founder Showcase.ics
+Media/Downloads-2026-11-10/Other/download-2.zip,13393399,
+Media/Downloads-2026-11-10/Other/download.zip,7913091,
+Media/Downloads-2026-11-10/Other/final-cut-pro-playbooks/scripts/preflight_fcpxml.py,3014,
+Media/Downloads-2026-11-10/Other/final-cut-pro-playbooks/scripts/preflight_srt.py,3171,
+Media/Downloads-2026-11-10/Other/gemini-code-1794364182306.ts,6910,
+Media/Downloads-2026-11-10/Other/illustrator-playbooks/scripts/preflight.py,16129,
+Media/Downloads-2026-11-10/Other/logic-pro-playbooks/scripts/inspect_wav_midi.py,8569,
+Media/Downloads-2026-11-10/Other/logic-pro-playbooks/scripts/prepare_scripter_transpose.py,2888,
+Media/Downloads-2026-11-10/Other/organize_downloads.sh,5022,
+Media/Downloads-2026-11-10/Other/rename_jpgs.sh,6595,
+Media/Downloads-2026-11-10/S-I-04.mp4,7067676,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/S-III-03_check1.mp4
+Media/Downloads-2026-11-10/S-I-04_1080p.mp4,14001187,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/S-I-04_SELECT.mp4
+Media/Downloads-2026-11-10/S-I-06.mp4,11740605,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/S-I-06.mp4
+Media/Downloads-2026-11-10/S-V-34.mp4,11983234,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/S-V-34_v1_shotmaker.mp4
+Media/Downloads-2026-11-10/S-V-35.mp4,9350599,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/S-V-35_v1_shotmaker.mp4
+Media/Downloads-2026-11-10/S-V-35_MARATHON.mp4,5502565,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/S-V-35_MARATHON.mp4
+Media/Downloads-2026-11-10/S-V-36.mp4,11989675,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/Figures_moving_plate_between_doors_dd3b7397.mp4
+Media/Downloads-2026-11-10/S-V-36_MARATHON.mp4,5894961,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/S-V-36_MARATHON.mp4
+Media/Downloads-2026-11-10/S-V-37.mp4,10829770,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/Spiral_galaxy_engraving_with_sun_1865c64c.mp4
+Media/Downloads-2026-11-10/Star-reader_gazing_at_sky_d56575a9_1080p.mp4,8533452,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/M-I-02_v2_1080p.mp4
+"Media/Downloads-2026-11-10/Untitled Scene 10-31 17_34_29/On-Screen_Text:_""Tiny_chip._Massive_cc89b440.mp4",5206251,
+Media/Downloads-2026-11-10/Untitled Scene 10-31 17_34_29/Scene-by-Scene_Omni_Video_Prompts_(3Blue1Brown_4ba0c129.mp4,3247783,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/Oct 31 - 13_25/Mathematical_animation_showing_r…_4b645b5c.mp4
+Media/Downloads-2026-11-10/Untitled Scene 10-31 17_34_29/Scene_2:_The_Quantum_Memristor_a7c02987.mp4,2917804,
+Media/Downloads-2026-11-10/Untitled Scene 10-31 17_34_29/Scene_4:_Neuromorphic_BCI_—_610baf9c.mp4,4874833,
+Media/Downloads-2026-11-10/_users_ada9dc23-280f-4017-b55e-a9f17dafb56e_generated_579d2f0d-82a8-46ea-aed9-97a7fee9ea94_generated_video.MP4,11743638,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/SHADOW_WALL_ANGEL_GREY.MP4
+Media/Downloads-2026-11-10/dfgd.png,4122086,/Volumes/Voltamachina/thestrangesttimes/ALIENS_ANGELS/clips/XAI/xai_stills_sheet_4.png
+Media/Downloads-2026-11-10/segments/segments-4/black-background.png,1471078,/Volumes/Windsor/segments/segments-4/black-background.png
+SourceFiles/Frontiers_of_Consciousness_III.docx,21649,/Volumes/Voltamachina/Science/02-Consciousness_Studies/Frontiers_of_Consciousness_III.docx
+SourceFiles/IntelReport-Disclosure-UniversalSymbology.docx,37494,/Volumes/Voltamachina/Science/05-Mathematics/IntelReport-Disclosure-UniversalSymbology.docx
+SourceFiles/Invocation_Science_Recursive_Intelligenc.docx,612656,/Volumes/Voltamachina/Science/02-Consciousness_Studies/Invocation_Science_Recursive_Intelligenc.docx
+SourceFiles/Not_a_Prison_but_a_Mirror_How_Recursion.docx,20221,/Volumes/Voltamachina/Science/03-Philosophy_Metaphysics/Not_a_Prison_but_a_Mirror_How_Recursion.docx
+SourceFiles/Quantum_vortices_and_quantum_evolution_a.docx,7244,/Volumes/Voltamachina/Science/01-Quantum_Physics_and_Computing/Quantum_vortices_and_quantum_evolution_a.docx
+SourceFiles/Relazioni_Quantum_Omniverse.docx,17030,/Volumes/Voltamachina/Science/01-Quantum_Physics_and_Computing/Relazioni_Quantum_Omniverse.docx
+SourceFiles/The_Layered_Map_of_Consciousness_A_Neuro.docx,38681,/Volumes/Voltamachina/Science/02-Consciousness_Studies/The_Layered_Map_of_Consciousness_A_Neuro.docx
+Untitled.base,38,
+Untitled.canvas,569,
+_archive/IRS_misfiles/Clean_title_figures/image-000.ccitt,5247,
+_archive/IRS_misfiles/Clean_title_figures/image-001.ccitt,17412,
+_archive/IRS_misfiles/Clean_title_figures/image-002.ccitt,40220,
+_archive/IRS_misfiles/Clean_title_figures/image-003.ccitt,42751,
+_archive/IRS_misfiles/Clean_title_figures/image-004.ccitt,32365,
+_archive/IRS_misfiles/Clean_title_figures/image-005.ccitt,38352,
+_archive/IRS_misfiles/Clean_title_figures/image-006.ccitt,38623,
+_archive/IRS_misfiles/Clean_title_figures/image-007.ccitt,44124,
+_archive/IRS_misfiles/Clean_title_figures/image-008.ccitt,32828,
+_archive/perpetual-processing.log,12460111,
+_archive/processing-state.json.backup,10273,
+_archive/processing.log,22190,
+_processing/CIA_MARS_REMOTE_VIEW/image-000.ccitt,5247,
+_processing/CIA_MARS_REMOTE_VIEW/image-001.ccitt,17412,
+_processing/CIA_MARS_REMOTE_VIEW/image-002.ccitt,40220,
+_processing/CIA_MARS_REMOTE_VIEW/image-003.ccitt,42751,
+_processing/CIA_MARS_REMOTE_VIEW/image-004.ccitt,32365,
+_processing/CIA_MARS_REMOTE_VIEW/image-005.ccitt,38352,
+_processing/CIA_MARS_REMOTE_VIEW/image-006.ccitt,38623,
+_processing/CIA_MARS_REMOTE_VIEW/image-007.ccitt,44124,
+_processing/CIA_MARS_REMOTE_VIEW/image-008.ccitt,32828,
+_processing/CIA_MARS_REMOTE_VIEW_2/image-000.ccitt,5247,
+_processing/CIA_MARS_REMOTE_VIEW_2/image-001.ccitt,17412,
+_processing/CIA_MARS_REMOTE_VIEW_2/image-002.ccitt,40220,
+_processing/CIA_MARS_REMOTE_VIEW_2/image-003.ccitt,42751,
+_processing/CIA_MARS_REMOTE_VIEW_2/image-004.ccitt,32365,
+_processing/CIA_MARS_REMOTE_VIEW_2/image-005.ccitt,38352,
+_processing/CIA_MARS_REMOTE_VIEW_2/image-006.ccitt,38623,
+_processing/CIA_MARS_REMOTE_VIEW_2/image-007.ccitt,44124,
+_processing/CIA_MARS_REMOTE_VIEW_2/image-008.ccitt,32828,
+_processing/Demonstration_of_the_Casimir_Force_in_th/image-000.ccitt,9069,
+_processing/Demonstration_of_the_Casimir_Force_in_th/image-000.params,20,
+_processing/Demonstration_of_the_Casimir_Force_in_th/image-001.ccitt,6002,
+_processing/Demonstration_of_the_Casimir_Force_in_th/image-001.params,19,
+_processing/Demonstration_of_the_Casimir_Force_in_th/image-002.ccitt,5624,
+_processing/Demonstration_of_the_Casimir_Force_in_th/image-002.params,20,
+_processing/Demonstration_of_the_Casimir_Force_in_th/image-003.ccitt,4856,
+_processing/Demonstration_of_the_Casimir_Force_in_th/image-003.params,20,
+_processing/futureinternet-15-00094-with-cover/image-005.tif,332792,
+_processing/futureinternet-15-00094-with-cover/image-006.tif,332792,
+_processing/futureinternet-15-00094-with-cover/image-007.tif,332792,
+_processing/futureinternet-15-00094-with-cover/image-008.tif,332792,
+_processing/futureinternet-15-00094-with-cover/image-011.jpg,1232701,
+copilot/skills/copilot-fetch-x/fetch-x.cmd,219,
+copilot/skills/copilot-fetch-x/fetch-x.ps1,5109,
+copilot/skills/copilot-fetch-x/fetch-x.sh,3115,
+copilot/skills/copilot-web-fetch/web-fetch.cmd,221,
+copilot/skills/copilot-web-fetch/web-fetch.ps1,5352,
+copilot/skills/copilot-web-fetch/web-fetch.sh,3365,
+copilot/skills/copilot-web-search/web-search.cmd,222,
+copilot/skills/copilot-web-search/web-search.ps1,5732,
+copilot/skills/copilot-web-search/web-search.sh,3859,
+copilot/skills/copilot-youtube-transcript/youtube-transcript.cmd,230,
+copilot/skills/copilot-youtube-transcript/youtube-transcript.ps1,5120,
+copilot/skills/copilot-youtube-transcript/youtube-transcript.sh,3126,
+copilot/skills/json-canvas/LICENSE,1077,
+copilot/skills/obsidian-bases/LICENSE,1077,
+copilot/skills/obsidian-markdown/LICENSE,1077,

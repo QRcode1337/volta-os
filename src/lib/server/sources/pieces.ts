@@ -83,7 +83,10 @@ async function loadWatermark(): Promise<LtmSummaryWatermark> {
   await Promise.all(
     files.map(async (f) => {
       try {
-        newest = Math.max(newest, (await fsp.stat(f.abs)).mtimeMs);
+        // Await first: `Math.max(newest, await …)` would read `newest` before the stat resolves, so parallel
+        // callbacks overwrite each other and the last stat to finish wins instead of the newest mtime.
+        const mtime = (await fsp.stat(f.abs)).mtimeMs;
+        newest = Math.max(newest, mtime);
       } catch {
         // vanished
       }
